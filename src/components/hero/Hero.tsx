@@ -6,7 +6,7 @@ import { useScrollTimeline } from '../../hooks/useScrollTimeline';
 import { HeroBackdrop } from '../three/HeroBackdrop';
 import { SplitHeading } from '../ui/Reveal';
 import { PulseDot } from '../ui/primitives';
-import { PortraitCard } from './PortraitCard';
+import { LanyardBadge } from './lanyard/LanyardBadge';
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 const container: Variants = { hidden: {}, visible: { transition: { staggerChildren: 0.09, delayChildren: 0.15 } } };
@@ -149,7 +149,7 @@ export function Hero() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ duration: 1.2, delay: 0.45, ease: EASE }}
           >
-            <PortraitCard />
+            <LanyardBadge />
           </motion.div>
           </div>
 

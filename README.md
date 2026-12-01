@@ -82,6 +82,13 @@ A floating chat (`src/components/chat/`) that answers in English, French or Arab
   API (e.g. Firefox) just don't show the button. Some browsers send the audio to their vendor's speech service.
   `npm run test:voice` (with the dev server running) tests it with a simulated engine.
 
+## Hero badge
+
+The portrait is a badge hanging from a lanyard (`src/components/hero/lanyard/`): drawn in CSS 3D, swinging under
+two-pendulum physics, draggable with mouse or finger, flicking spins it, a tap (or the Flip button, or Enter) turns
+it over to the contact side, and arrow keys push it. It stands still for visitors who prefer reduced motion.
+The photo is `public/images/portrait-studio.webp`; the old tilting card is still in `PortraitCard.tsx`.
+
 ## Light / dark theme
 
 Light is the default; the Sun/Moon button in the header (inside the menu on small phones) switches theme and the choice

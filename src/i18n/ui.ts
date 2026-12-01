@@ -59,6 +59,15 @@ const en = {
     ribbon: (place: string) => `${place} · Open to freelance projects and collaborations`,
     keyTech: 'Key technologies',
     portraitAlt: (name: string) => `${name} at a desk, with code on the monitor behind`,
+    badge: {
+      aria: 'Interactive badge. Drag it to make it swing, tap or press Enter to turn it over.',
+      tag: 'Portfolio 2026',
+      hint: 'Drag me · tap to flip',
+      flip: 'Flip the badge',
+      backTitle: 'Let’s work together',
+      backText: 'Websites, web apps and automations. Write to me or find me here.',
+      backHint: 'Tap to flip back',
+    },
   },
   work: {
     heading: 'A selection of things I’ve built.',
@@ -219,6 +228,15 @@ const fr: Dict = {
     ribbon: (place: string) => `${place} · Ouvert aux missions freelance et aux collaborations`,
     keyTech: 'Technologies clés',
     portraitAlt: (name: string) => `${name} à son bureau, avec du code sur l’écran derrière lui`,
+    badge: {
+      aria: 'Badge interactif. Faites-le glisser pour le balancer, touchez-le ou appuyez sur Entrée pour le retourner.',
+      tag: 'Portfolio 2026',
+      hint: 'Glisse-moi · touche pour retourner',
+      flip: 'Retourner le badge',
+      backTitle: 'Travaillons ensemble',
+      backText: 'Sites web, applications et automatisations. Écrivez-moi ou retrouvez-moi ici.',
+      backHint: 'Touchez pour retourner',
+    },
   },
   work: {
     heading: 'Une sélection de ce que j’ai réalisé.',
