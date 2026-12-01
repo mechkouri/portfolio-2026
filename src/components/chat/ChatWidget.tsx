@@ -91,7 +91,7 @@ export function ChatWidget() {
         whileHover={{ y: -3 }}
         whileTap={{ scale: 0.92 }}
         transition={{ type: 'spring', stiffness: 380, damping: 24 }}
-        className={`dark fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-50 flex h-14 w-14 items-center justify-center rounded-full border border-red-500/40 bg-slate-50 text-slate-900 shadow-xl shadow-black/30 transition-[border-color,box-shadow] duration-300 hover:border-red-500 hover:shadow-red-600/25 sm:right-6 sm:bottom-6 ${open ? 'max-sm:hidden' : ''}`}
+        className={`fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-50 flex h-14 w-14 items-center justify-center rounded-full border border-[#ffffff59] bg-gradient-to-br from-indigo-600 to-blue-600 text-white shadow-xl shadow-indigo-600/30 transition-shadow duration-300 hover:shadow-indigo-600/50 sm:right-6 sm:bottom-6 ${open ? 'max-sm:hidden' : ''}`}
       >
         <AnimatePresence mode="wait" initial={false}>
           <motion.span
@@ -104,7 +104,7 @@ export function ChatWidget() {
             {open ? <X aria-hidden="true" size={22} /> : <Robot className="h-11 w-11" />}
           </motion.span>
         </AnimatePresence>
-        {!open && <span aria-hidden="true" className="absolute top-1 right-1 h-2.5 w-2.5 rounded-full border-2 border-slate-50 bg-red-500" />}
+        {!open && <span aria-hidden="true" className="absolute top-1 right-1 h-2.5 w-2.5 rounded-full border-2 border-indigo-600 bg-cyan-300" />}
       </motion.button>
     </>
   );

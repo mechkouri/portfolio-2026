@@ -15,7 +15,7 @@ export function LanyardBadge() {
   const b = t.hero.badge;
   const still = Boolean(useReducedMotion());
   const { frame, strap, side, touched, flip, nudge, values, handlers } = useLanyard(still);
-  const { strapRotate, cardRotate, cardX, cardY, rotateY, rotateX, sheen, parallax } = values;
+  const { strapRotate, cardRotate, cardX, cardY, rotateY, rotateX, sheen, parallax, stretchY, stretchX } = values;
 
   const sheenPosition = useMotionTemplate`${sheen}% 0`;
   const strapLabel = `${site.name.toUpperCase()} · `.repeat(8);
@@ -49,25 +49,25 @@ export function LanyardBadge() {
       <div
         ref={frame}
         // The strap's length and the card's width come from these variables; the physics reads the strap's real height.
-        className="relative w-[var(--w)] [--strap:6.5rem] [--w:15rem] h-[calc(var(--strap)+var(--w)*1.6+1.5rem)] sm:[--strap:8.5rem] sm:[--w:18rem]"
+        className="relative w-[var(--w)] [--strap:7.5rem] [--w:15rem] h-[calc(var(--strap)+var(--w)*1.6+1.5rem)] sm:[--strap:10.5rem] sm:[--w:18rem]"
       >
-        {/* Lanyard strap: swings from the mount */}
+        {/* Lanyard strap: swings from a point behind the site header, so it seems to hang from the bar */}
         <motion.div
           ref={strap}
           aria-hidden="true"
           style={{ rotate: strapRotate, transformOrigin: '50% 0' }}
-          className="absolute top-0 left-1/2 -ml-[17px] h-[var(--strap)] w-[34px] overflow-hidden rounded-b-[3px] bg-gradient-to-r from-[#4338ca] via-[#6366f1] to-[#2563eb] shadow-[inset_2px_0_0_rgba(255,255,255,0.25),inset_-2px_0_0_rgba(0,0,0,0.2)]"
+          className="absolute top-0 left-1/2 -ml-[17px] h-[var(--strap)] w-[34px]"
         >
-          <span className="absolute inset-0 flex items-center justify-center overflow-hidden font-mono text-[9px] font-bold tracking-[0.18em] whitespace-pre text-[#ffffffe6] [text-orientation:mixed] [writing-mode:vertical-rl] rotate-180">
-            {strapLabel}
-          </span>
+          {/* The elastic: this inner layer stretches along the strap (and thins), the outer one swings */}
+          <motion.div
+            style={{ scaleY: stretchY, scaleX: stretchX, transformOrigin: '50% 0' }}
+            className="h-full w-full overflow-hidden rounded-b-[3px] bg-gradient-to-r from-[#4338ca] via-[#6366f1] to-[#2563eb] shadow-[inset_2px_0_0_rgba(255,255,255,0.25),inset_-2px_0_0_rgba(0,0,0,0.2)]"
+          >
+            <span className="absolute inset-0 flex items-center justify-center overflow-hidden font-mono text-[9px] font-bold tracking-[0.18em] whitespace-pre text-[#ffffffe6] [text-orientation:mixed] [writing-mode:vertical-rl] rotate-180">
+              {strapLabel}
+            </span>
+          </motion.div>
         </motion.div>
-
-        {/* Wall mount */}
-        <span aria-hidden="true" className="absolute top-0 left-1/2 z-30 h-5 w-16 -translate-x-1/2 -translate-y-1/2 rounded-md bg-gradient-to-b from-zinc-100 to-zinc-400 shadow-md shadow-black/30">
-          <span className="absolute top-1/2 left-2 h-1.5 w-1.5 -translate-y-1/2 rounded-full bg-zinc-500" />
-          <span className="absolute top-1/2 right-2 h-1.5 w-1.5 -translate-y-1/2 rounded-full bg-zinc-500" />
-        </span>
 
         {/* The card hangs from the end of the strap */}
         <motion.div style={{ x: cardX, y: cardY }} className="absolute top-[var(--strap)] left-0 w-full will-change-transform">

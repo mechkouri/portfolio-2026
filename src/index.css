@@ -231,6 +231,13 @@
   }
 }
 
+/* Blinking caret of the hero typewriter (components/hero/Typewriter.tsx). */
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
 @utility text-gradient {
   @apply bg-gradient-to-r from-indigo-600 via-blue-600 to-cyan-500 bg-clip-text text-transparent;
 }

@@ -18,6 +18,12 @@ const FLIP_STIFFNESS = 70;
 const FLIP_DAMPING = 8;
 const MAX_ANGLE = 62;
 const MAX_SPIN = 1100;
+// The strap is elastic: it stretches when pulled or when the badge swings hard, then recoils with a bounce.
+const STRETCH_SPRING = 60;
+const STRETCH_DAMPING = 2.4;
+const STRETCH_PULL = 0.9;
+const MAX_STRETCH = 1.1;
+const MAX_SQUASH = 0.14;
 const TAP_MS = 350;
 const MOVE_THRESHOLD = 6;
 
@@ -32,6 +38,8 @@ interface Pointer {
   lastAt: number;
   /** Where the badge hung relative to the hand when it was picked up, so nothing jumps. */
   offset: number;
+  /** Distance from the mount to the hand when the badge was picked up. */
+  reach: number;
   moved: boolean;
 }
 
@@ -50,24 +58,31 @@ export function useLanyard(still: boolean) {
   const rotateX = useMotionValue(0);
   const sheen = useMotionValue(50);
   const parallax = useMotionValue(0);
+  const stretchY = useMotionValue(1);
+  const stretchX = useMotionValue(1);
 
-  const state = useRef({ a: 0, av: 0, b: 0, bv: 0, yaw: 0, yawv: 0, target: 0, dragging: false, time: 0 });
+  const state = useRef({ a: 0, av: 0, b: 0, bv: 0, r: 0, rv: 0, yaw: 0, yawv: 0, target: 0, dragging: false, time: 0 });
   const length = useRef(120);
   const pointer = useRef<Pointer | null>(null);
 
   const render = useCallback(() => {
     const s = state.current;
     const a = s.a * RAD;
+    const stretched = length.current + s.r;
     strapRotate.set(-s.a);
     cardRotate.set(-s.b);
-    cardX.set(length.current * Math.sin(a));
-    cardY.set(length.current * (Math.cos(a) - 1));
+    cardX.set(stretched * Math.sin(a));
+    cardY.set(stretched * Math.cos(a) - length.current);
+    // The band gets longer and thinner as it stretches, like real elastic.
+    const along = stretched / length.current;
+    stretchY.set(along);
+    stretchX.set(1 / Math.sqrt(Math.max(0.5, along)));
     rotateY.set(s.yaw);
     rotateX.set(clamp(s.bv * 0.07, -12, 12));
     const turn = Math.sin(s.yaw * RAD);
     sheen.set(50 + turn * 90);
     parallax.set(turn * 10);
-  }, [strapRotate, cardRotate, cardX, cardY, rotateY, rotateX, sheen, parallax]);
+  }, [strapRotate, cardRotate, cardX, cardY, rotateY, rotateX, sheen, parallax, stretchY, stretchX]);
 
   const updateSide = useCallback(() => {
     setSide(Math.abs(Math.round(state.current.target / 180)) % 2 === 1 ? 'back' : 'front');
@@ -102,6 +117,10 @@ export function useLanyard(still: boolean) {
         s.a = clamp(s.a + s.av * dt, -MAX_ANGLE, MAX_ANGLE);
         s.yawv += (-FLIP_STIFFNESS * (s.yaw - s.target) - FLIP_DAMPING * s.yawv) * dt;
         s.yaw += s.yawv * dt;
+        // Spring back to rest length; a fast swing pulls the strap longer (centripetal force).
+        const swing = s.av * RAD;
+        s.rv += (-STRETCH_SPRING * s.r - STRETCH_DAMPING * s.rv + swing * swing * length.current * 0.5) * dt;
+        s.r = clamp(s.r + s.rv * dt, -MAX_SQUASH * length.current, MAX_STRETCH * length.current);
       }
       s.bv += (-CARD_GRAVITY * s.b - CARD_DAMPING * s.bv - COUPLING * (s.b - s.a)) * dt;
       s.b += s.bv * dt;
@@ -132,6 +151,7 @@ export function useLanyard(still: boolean) {
         kicked = true;
         state.current.av = -120;
         state.current.yawv = 0;
+        state.current.r = length.current * 0.55; // drops in on the elastic, then bounces
       }
       run();
     });
@@ -178,6 +198,11 @@ export function useLanyard(still: boolean) {
     return Math.atan2(x - p.x, Math.max(40, y - p.y)) / RAD;
   };
 
+  const reach = (x: number, y: number) => {
+    const p = pivot();
+    return Math.hypot(x - p.x, y - p.y);
+  };
+
   const onPointerDown = (e: ReactPointerEvent<HTMLElement>) => {
     if (still || e.button > 0 || pointer.current) return;
     // Links and buttons on the badge keep working as normal.
@@ -191,6 +216,7 @@ export function useLanyard(still: boolean) {
       lastX: e.clientX,
       lastAt: performance.now(),
       offset: s.a - handAngle(e.clientX, e.clientY),
+      reach: reach(e.clientX, e.clientY) - s.r,
       moved: false,
     };
     e.currentTarget.setPointerCapture(e.pointerId);
@@ -213,6 +239,10 @@ export function useLanyard(still: boolean) {
     // Velocities are smoothed, so a release carries the real speed of the hand.
     s.av += ((angle - s.a) / dt - s.av) * 0.5;
     s.yawv += (turn / dt - s.yawv) * 0.5;
+    // Pulling the hand further from the mount stretches the strap.
+    const stretch = clamp((reach(e.clientX, e.clientY) - ptr.reach) * STRETCH_PULL, -MAX_SQUASH * length.current, MAX_STRETCH * length.current);
+    s.rv += ((stretch - s.r) / dt - s.rv) * 0.5;
+    s.r = stretch;
     s.a = angle;
     s.yaw += turn;
     ptr.lastX = e.clientX;
@@ -233,6 +263,7 @@ export function useLanyard(still: boolean) {
     s.dragging = false;
     s.av = clamp(s.av, -600, 600);
     s.yawv = clamp(s.yawv, -MAX_SPIN, MAX_SPIN);
+    s.rv = clamp(s.rv, -900, 900);
     // A flick spins it further; a gentle drag falls back to whichever face is nearer.
     s.target = Math.round((s.yaw + s.yawv * 0.15) / 180) * 180;
     updateSide();
@@ -245,7 +276,7 @@ export function useLanyard(still: boolean) {
     touched,
     flip,
     nudge,
-    values: { strapRotate, cardRotate, cardX, cardY, rotateY, rotateX, sheen, parallax },
+    values: { strapRotate, cardRotate, cardX, cardY, rotateY, rotateX, sheen, parallax, stretchY, stretchX },
     handlers: { onPointerDown, onPointerMove, onPointerUp: release, onPointerCancel: release },
   };
 }

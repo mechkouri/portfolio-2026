@@ -37,7 +37,7 @@ function link(href: string, label: string, key: number): ReactNode {
       href={href}
       dir="auto"
       {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-      className="font-medium break-all text-indigo-700 underline decoration-red-500/50 underline-offset-2 hover:decoration-red-400"
+      className="font-medium break-all text-indigo-700 underline decoration-indigo-400/50 underline-offset-2 hover:decoration-indigo-600"
     >
       {label}
     </a>
@@ -81,7 +81,7 @@ export function RichText({ text }: { text: string }) {
     <div className="space-y-2">
       {blocks.map((block, i) =>
         block.list ? (
-          <ul key={i} dir="auto" className="list-disc space-y-1 ps-4 marker:text-red-400">
+          <ul key={i} dir="auto" className="list-disc space-y-1 ps-4 marker:text-indigo-500">
             {block.lines.map((line, j) => (
               <li key={j}>{inline(line)}</li>
             ))}

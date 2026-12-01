@@ -42,7 +42,7 @@ export function VoiceControls({ lang, voiceLang, status, disabled, onLanguage, o
             <motion.span
               key={delay}
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 rounded-pill border border-red-500"
+              className="pointer-events-none absolute inset-0 rounded-pill border border-indigo-500"
               initial={{ scale: 1, opacity: 0.8 }}
               animate={{ scale: 1.6, opacity: 0 }}
               transition={{ duration: 1.2, repeat: Infinity, delay, ease: 'easeOut' }}
@@ -57,7 +57,7 @@ export function VoiceControls({ lang, voiceLang, status, disabled, onLanguage, o
           aria-pressed={active}
           title={label}
           className={`relative flex h-9 w-9 items-center justify-center rounded-pill transition-colors disabled:pointer-events-none disabled:opacity-30 ${
-            active ? 'bg-red-600 text-white' : 'text-slate-500 hover:bg-slate-100 hover:text-red-400'
+            active ? 'bg-indigo-600 text-white' : 'text-slate-500 hover:bg-slate-100 hover:text-indigo-600'
           }`}
         >
           {status === 'processing' ? (
@@ -87,7 +87,7 @@ export function VoiceStatusLine({ lang, status, error, onDismiss }: { lang: Chat
               {[0, 1, 2, 3, 4].map((i) => (
                 <motion.span
                   key={i}
-                  className="w-0.5 rounded-full bg-red-400"
+                  className="w-0.5 rounded-full bg-indigo-500"
                   animate={{ height: status === 'listening' ? [4, 14, 6, 11, 4] : 4 }}
                   transition={{ duration: 0.9, repeat: status === 'listening' ? Infinity : 0, delay: i * 0.1 }}
                 />

@@ -61,7 +61,7 @@ export function Greeting({ text, dismissLabel, rtl, chatOpen, onOpen }: Props) {
           animate={{ opacity: 1, x: 0, scale: 1 }}
           exit={{ opacity: 0, x: 8, scale: 0.9 }}
           transition={{ type: 'spring', stiffness: 360, damping: 22 }}
-          className="dark fixed right-20 bottom-[calc(max(1rem,env(safe-area-inset-bottom))+0.375rem)] z-50 flex max-w-[calc(100vw-6rem)] origin-right items-center gap-1 rounded-2xl rounded-ee-md border border-red-500/40 bg-slate-50 py-1.5 ps-3.5 pe-1.5 text-slate-900 shadow-xl shadow-black/25 sm:right-[5.75rem] sm:bottom-[1.875rem]"
+          className="fixed right-20 bottom-[calc(max(1rem,env(safe-area-inset-bottom))+0.375rem)] z-50 flex max-w-[calc(100vw-6rem)] origin-right items-center gap-1 rounded-2xl rounded-ee-md border border-indigo-200 bg-white py-1.5 ps-3.5 pe-1.5 text-slate-900 shadow-xl shadow-indigo-500/15 sm:right-[5.75rem] sm:bottom-[1.875rem]"
         >
           <button
             type="button"

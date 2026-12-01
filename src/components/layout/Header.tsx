@@ -72,7 +72,6 @@ export function Header() {
             <span className="font-display text-xs leading-tight font-bold tracking-wide text-slate-900 transition-colors group-hover:text-indigo-600 sm:text-sm">
               {site.name}
             </span>
-            <span className="font-mono text-[10px] tracking-widest whitespace-nowrap text-slate-500 uppercase max-[400px]:hidden lg:max-[1439px]:hidden">{site.tagline}</span>
           </span>
         </a>
 

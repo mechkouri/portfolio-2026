@@ -1,4 +1,4 @@
-import { Fragment, useRef } from 'react';
+import { useRef } from 'react';
 import { motion, type Variants } from 'motion/react';
 import { CalendarClock, Play, Terminal } from 'lucide-react';
 import { useLang } from '../../i18n/LangProvider';
@@ -7,6 +7,7 @@ import { HeroBackdrop } from '../three/HeroBackdrop';
 import { SplitHeading } from '../ui/Reveal';
 import { PulseDot } from '../ui/primitives';
 import { LanyardBadge } from './lanyard/LanyardBadge';
+import { Typewriter } from './Typewriter';
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 const container: Variants = { hidden: {}, visible: { transition: { staggerChildren: 0.09, delayChildren: 0.15 } } };
@@ -35,7 +36,7 @@ export function Hero() {
       ref={root}
       id="top"
       aria-labelledby="hero-title"
-      className="relative flex min-h-[92vh] w-full flex-col justify-between overflow-hidden px-4 pt-10 pb-8 sm:px-8 lg:px-16 min-[1536px]:pr-28!"
+      className="relative flex min-h-[92vh] w-full flex-col justify-between overflow-hidden px-4 pt-2 pb-8 sm:px-8 lg:px-16 min-[1536px]:pr-28!"
     >
       {/* Ambient light glows */}
       <div aria-hidden="true" className="pointer-events-none absolute -top-24 left-1/4 h-[600px] w-[600px] rounded-full bg-indigo-500/10 blur-[140px]" />
@@ -52,31 +53,8 @@ export function Hero() {
       </div>
 
       <motion.div variants={container} initial="hidden" animate="visible" className="relative z-10 flex flex-1 flex-col justify-between">
-        {/* Telemetry row */}
-        <motion.div variants={item} className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/80 pt-2 pb-4">
-          <div className="flex items-center gap-3">
-            <div className="inline-flex items-center gap-2 whitespace-nowrap rounded-pill border border-indigo-200 bg-white px-3 py-1 shadow-sm">
-              <span aria-hidden="true" className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-indigo-600 opacity-75" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-indigo-600" />
-              </span>
-              <span className="font-mono text-xs font-semibold tracking-widest text-indigo-700 uppercase">SAID MECHKOURI // DEV.ENGINE</span>
-            </div>
-            <span className="hidden font-mono text-xs tracking-widest text-slate-400 uppercase sm:inline">{t.hero.since}</span>
-          </div>
-          <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-            <span className="whitespace-nowrap rounded-pill border border-slate-200 bg-white px-2.5 py-1 font-mono text-[11px] tracking-wider text-slate-600 uppercase shadow-sm">
-              {t.hero.tagsPill}
-            </span>
-            <span className="flex items-center gap-1.5 whitespace-nowrap rounded-pill border border-emerald-200 bg-emerald-50 px-2.5 py-1 font-mono text-[11px] font-semibold tracking-wider text-emerald-700 uppercase shadow-sm">
-              <PulseDot className="bg-emerald-600" />
-              {t.hero.openToProjects}
-            </span>
-          </div>
-        </motion.div>
-
         {/* Main layout: copy · portrait card · expertise panel */}
-        <div className="my-auto grid grid-cols-1 items-center gap-10 py-8 lg:grid-cols-12 lg:gap-6">
+        <div className="mb-auto grid grid-cols-1 items-center gap-6 py-2 lg:grid-cols-12 lg:gap-6">
           <div data-hero-copy className="space-y-6 lg:col-span-6">
             <motion.div variants={item} className="inline-flex items-center gap-2.5">
               <span className="whitespace-nowrap rounded-pill border border-indigo-200 bg-indigo-100 px-2.5 py-0.5 font-mono text-xs font-bold tracking-wider text-indigo-700 uppercase shadow-sm">
@@ -97,13 +75,8 @@ export function Hero() {
               {site.name}: {site.positioning}
             </span>
 
-            <motion.p variants={item} aria-hidden="true" className="font-mono text-xs leading-relaxed tracking-wide text-slate-600 sm:text-[13px]">
-              {positioningParts.map((part, i) => (
-                <Fragment key={part}>
-                  {i > 0 && <span className="mx-2 text-indigo-300">·</span>}
-                  <span className={i === 0 ? 'font-semibold text-slate-900' : undefined}>{part}</span>
-                </Fragment>
-              ))}
+            <motion.p variants={item} aria-hidden="true" className="font-mono text-sm leading-relaxed tracking-wide text-slate-600 sm:text-base">
+              <Typewriter phrases={positioningParts} />
             </motion.p>
 
             <motion.div variants={item} className="flex flex-wrap items-center gap-2.5 pt-1 font-mono text-xs">
@@ -143,7 +116,7 @@ export function Hero() {
             </motion.div>
           </div>
 
-          <div data-hero-card className="lg:col-span-4">
+          <div data-hero-card className="order-first -mt-12 lg:order-none lg:col-span-4">
           <motion.div
             initial={{ opacity: 0, scale: 0.92, y: 40 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}

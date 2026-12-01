@@ -31,12 +31,12 @@ export function Robot({ className }: { className?: string }) {
       <path d="M15 22 12.5 8M49 22 51.5 8" stroke="#9aa8bd" strokeWidth="2" strokeLinecap="round" />
       <circle cx="12.3" cy="7" r="2.8" fill={`url(#${shell})`} />
       <circle cx="51.7" cy="7" r="2.8" fill={`url(#${shell})`} />
-      <circle className="robot-light" cx="32" cy="11" r="3.4" fill="#ef4444" />
+      <circle className="robot-light" cx="32" cy="11" r="3.4" fill="#6366f1" />
 
       {/* Body and hands */}
       <path d="M22 48h20c0 8-4 13-10 13s-10-5-10-13Z" fill={`url(#${shell})`} />
       <circle cx="17" cy="52" r="3.6" fill={`url(#${shell})`} />
-      <circle cx="32" cy="54" r="2" fill="#ef4444" />
+      <circle cx="32" cy="54" r="2" fill="#22d3ee" />
 
       {/* Head, headphones and face screen */}
       <rect x="11" y="13" width="42" height="37" rx="18" fill={`url(#${shell})`} />

@@ -14,7 +14,7 @@ const CV_URL = '/cv/Said-Mechkouri-CV.pdf';
 const PHONE_QUERY = '(max-width: 639px)';
 
 const chip =
-  'inline-flex items-center gap-1.5 rounded-pill border border-slate-200 bg-slate-100/60 px-2.5 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:border-red-500/50 hover:text-slate-900';
+  'inline-flex items-center gap-1.5 rounded-pill border border-slate-200 bg-slate-100/60 px-2.5 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:border-indigo-400 hover:text-slate-900';
 const iconButton =
   'flex h-9 w-9 shrink-0 items-center justify-center rounded-pill text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 disabled:pointer-events-none disabled:opacity-30';
 
@@ -52,7 +52,7 @@ function TypingDots({ label }: { label: string }) {
         <motion.span
           key={i}
           aria-hidden="true"
-          className="h-1.5 w-1.5 rounded-full bg-red-400"
+          className="h-1.5 w-1.5 rounded-full bg-indigo-500"
           animate={{ opacity: [0.3, 1, 0.3], y: [0, -3, 0] }}
           transition={{ duration: 1, repeat: Infinity, delay: i * 0.15 }}
         />
@@ -169,13 +169,13 @@ export default function ChatPanel({ lang, onLangChange, onClose }: Props) {
         else onClose();
       }}
       style={box ? { top: box.top, height: box.height } : undefined}
-      // "dark" re-points the site's colour tokens for this subtree, whatever the page theme is.
-      className="dark fixed inset-x-0 top-0 z-[60] flex h-dvh origin-bottom-right flex-col overflow-hidden bg-slate-50 text-slate-800 sm:inset-x-auto sm:top-auto sm:right-6 sm:bottom-24 sm:h-[min(640px,calc(100dvh-8rem))] sm:w-[400px] sm:[@media(max-height:560px)]:bottom-3 sm:[@media(max-height:560px)]:h-[calc(100dvh-1.5rem)] sm:rounded-[1.25rem] sm:border sm:border-slate-200 sm:shadow-2xl sm:shadow-black/40"
+      // Uses the site's own colour tokens, so it follows the light / dark theme.
+      className="fixed inset-x-0 top-0 z-[60] flex h-dvh origin-bottom-right flex-col overflow-hidden bg-slate-50 text-slate-800 sm:inset-x-auto sm:top-auto sm:right-6 sm:bottom-24 sm:h-[min(640px,calc(100dvh-8rem))] sm:w-[400px] sm:[@media(max-height:560px)]:bottom-3 sm:[@media(max-height:560px)]:h-[calc(100dvh-1.5rem)] sm:rounded-[1.25rem] sm:border sm:border-slate-200 sm:shadow-2xl sm:shadow-black/40"
     >
-      <div aria-hidden="true" className="h-px shrink-0 bg-gradient-to-r from-transparent via-red-500 to-transparent" />
+      <div aria-hidden="true" className="h-px shrink-0 bg-gradient-to-r from-transparent via-indigo-500 to-transparent" />
 
       <header className="flex shrink-0 items-center gap-2 border-b border-slate-200 bg-white px-3 py-2.5">
-        <span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-pill border border-red-500/30 bg-red-500/10">
+        <span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-pill bg-gradient-to-br from-indigo-600 to-blue-600 shadow-md shadow-indigo-600/25">
           <Robot className="h-8 w-8" />
           <span aria-hidden="true" className="absolute -end-0.5 -bottom-0.5 h-2.5 w-2.5 rounded-full border-2 border-white bg-emerald-400" />
         </span>
@@ -201,7 +201,7 @@ export default function ChatPanel({ lang, onLangChange, onClose }: Props) {
       <div className="flex shrink-0 items-center justify-between gap-2 border-b border-slate-200 px-3 py-2">
         <nav aria-label={s.linksLabel} className="flex flex-wrap gap-1.5">
           <a href={CV_URL} target="_blank" rel="noopener noreferrer" className={chip} title={s.cv}>
-            <FileText aria-hidden="true" size={13} className="text-red-400" /> CV
+            <FileText aria-hidden="true" size={13} className="text-indigo-600" /> CV
           </a>
           <a href={site.linkedin} target="_blank" rel="noopener noreferrer" className={chip}>
             LinkedIn
@@ -221,7 +221,7 @@ export default function ChatPanel({ lang, onLangChange, onClose }: Props) {
               onClick={() => onLangChange(l.code)}
               aria-pressed={lang === l.code}
               aria-label={l.name}
-              className={`min-w-7 rounded-pill px-1.5 py-1 font-mono text-[11px] font-bold transition-colors ${lang === l.code ? 'bg-red-600 text-white' : 'text-slate-500 hover:text-slate-900'}`}
+              className={`min-w-7 rounded-pill px-1.5 py-1 font-mono text-[11px] font-bold transition-colors ${lang === l.code ? 'bg-indigo-600 text-white' : 'text-slate-500 hover:text-slate-900'}`}
             >
               {l.label}
             </button>
@@ -272,7 +272,7 @@ export default function ChatPanel({ lang, onLangChange, onClose }: Props) {
           >
             <div
               className={`max-w-[88%] min-w-0 rounded-2xl px-3.5 py-2.5 break-words ${
-                m.role === 'user' ? 'rounded-ee-md bg-gradient-to-br from-red-600 to-red-800 text-white' : 'rounded-ss-md border border-slate-200 bg-white'
+                m.role === 'user' ? 'rounded-ee-md bg-gradient-to-br from-indigo-600 to-blue-600 text-white' : 'rounded-ss-md border border-slate-200 bg-white'
               }`}
             >
               <span className="sr-only">{m.role === 'user' ? s.you : s.assistant}: </span>
@@ -306,7 +306,7 @@ export default function ChatPanel({ lang, onLangChange, onClose }: Props) {
       <form onSubmit={onSubmit} className="shrink-0 border-t border-slate-200 bg-white px-3 pt-2.5 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
         <VoiceStatusLine lang={lang} status={voice.status} error={voice.error} onDismiss={voice.dismissError} />
         <div
-          className={`flex items-end gap-1.5 rounded-2xl border bg-slate-50 p-1.5 transition-colors focus-within:border-red-500/60 ${recording ? 'border-red-500/70' : 'border-slate-300'}`}
+          className={`flex items-end gap-1.5 rounded-2xl border bg-slate-50 p-1.5 transition-colors focus-within:border-indigo-500/60 ${recording ? 'border-indigo-500/70' : 'border-slate-300'}`}
         >
           <textarea
             ref={input}
@@ -348,7 +348,7 @@ export default function ChatPanel({ lang, onLangChange, onClose }: Props) {
               whileTap={{ scale: 0.9 }}
               aria-label={s.send}
               title={s.send}
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-pill bg-red-600 text-white transition-colors hover:bg-red-500 disabled:opacity-35"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-pill bg-indigo-600 text-white transition-colors hover:bg-indigo-700 disabled:opacity-35"
             >
               <ArrowUp aria-hidden="true" size={17} strokeWidth={2.5} />
             </motion.button>
