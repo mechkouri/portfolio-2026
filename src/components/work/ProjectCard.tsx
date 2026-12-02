@@ -57,9 +57,9 @@ export const ProjectCard = memo(function ProjectCard({ project }: { project: Pro
 
       <div className="flex h-9 shrink-0 items-center justify-between border-b border-slate-200 bg-slate-100 px-3.5">
         <div aria-hidden="true" className="flex items-center gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-full bg-rose-400" />
-          <span className="h-2.5 w-2.5 rounded-full bg-amber-400" />
-          <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
+          <span className="h-2.5 w-2.5 rounded-full bg-slate-300" />
+          <span className="h-2.5 w-2.5 rounded-full bg-slate-300" />
+          <span className="h-2.5 w-2.5 rounded-full bg-slate-300" />
         </div>
         <span className="max-w-[190px] truncate rounded-pill border border-slate-200 bg-white px-3 py-0.5 font-mono text-[10px] text-slate-600 shadow-xs">
           {project.label}

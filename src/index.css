@@ -1,3 +1,11 @@
+/*
+ * COLOUR SYSTEM (keep it this small)
+ *  - Neutrals ......... slate: every surface, border and text colour
+ *  - Brand ............ indigo: buttons, links, icons, highlights, selected states
+ *  - Secondary ........ cyan: only as the end of the indigo-to-cyan gradient (headings, progress)
+ *  - Status only ...... emerald = available / success, red = error. Never decoration.
+ * Components read brand colours from lib/accents.ts. Dark mode swaps the scales below, so nothing is styled twice.
+ */
 @import 'tailwindcss';
 
 /* Design tokens from the Stitch "Precision Engineering" system (DESIGN.md). */
@@ -133,15 +141,6 @@
   --color-indigo-800: #c7cbff;
   --color-indigo-900: #e0e3ff;
 
-  --color-sky-50: #0c2437;
-  --color-sky-100: #11314c;
-  --color-sky-200: #1c4c70;
-  --color-sky-400: #38bdf8;
-  --color-sky-500: #38b3f3;
-  --color-sky-600: #4db8f5;
-  --color-sky-700: #8fd3fa;
-  --color-sky-800: #bfe6fd;
-
   --color-emerald-50: #0a2b22;
   --color-emerald-100: #0f3b2f;
   --color-emerald-200: #18563f;
@@ -151,19 +150,10 @@
   --color-emerald-700: #7fe5bd;
   --color-emerald-800: #b5f1d8;
 
-  --color-amber-50: #2e2208;
-  --color-amber-100: #3e2c0a;
-  --color-amber-200: #5b4010;
-  --color-amber-400: #fbbf24;
-  --color-amber-500: #f5b021;
-  --color-amber-600: #f6b43a;
-  --color-amber-700: #fcd57a;
-  --color-amber-800: #fde5a8;
-
-  --color-blue-600: #4d8dff;
+  /* Status colours only: red for errors. */
+  --color-red-400: #f87171;
+  --color-red-700: #fca5a5;
   --color-cyan-500: #22d3ee;
-  --color-rose-400: #fb7185;
-  --color-rose-700: #fda4af;
 }
 
 /* Things the colour swap above cannot express on its own. */
@@ -179,8 +169,11 @@
 .dark img.invert {
   filter: brightness(0);
 }
+.dark .bg-indigo-600 {
+  background-color: #4f46e5;
+}
 .dark .hover\:bg-indigo-700:hover {
-  background-color: #5a62dc;
+  background-color: #4338ca;
 }
 .dark body {
   background-image: radial-gradient(rgba(148, 163, 184, 0.1) 1px, transparent 1px);
@@ -231,6 +224,31 @@
   }
 }
 
+/* Twinkling stars in the flat hero backdrop (components/three/HeroBackdrop.tsx). */
+@keyframes star-twinkle {
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: scale(0.8) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12) rotate(14deg);
+  }
+}
+.star-twinkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: star-twinkle 3.4s ease-in-out infinite;
+}
+
+/* Two rows of tools drifting in opposite directions (sections/Services.tsx). */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
 /* Blinking caret of the hero typewriter (components/hero/Typewriter.tsx). */
 @keyframes caret-blink {
   50% {
@@ -239,7 +257,7 @@
 }
 
 @utility text-gradient {
-  @apply bg-gradient-to-r from-indigo-600 via-blue-600 to-cyan-500 bg-clip-text text-transparent;
+  @apply bg-gradient-to-r from-indigo-600 to-cyan-500 bg-clip-text text-transparent;
 }
 
 @utility preserve-3d {

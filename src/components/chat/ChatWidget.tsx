@@ -91,7 +91,7 @@ export function ChatWidget() {
         whileHover={{ y: -3 }}
         whileTap={{ scale: 0.92 }}
         transition={{ type: 'spring', stiffness: 380, damping: 24 }}
-        className={`fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-50 flex h-14 w-14 items-center justify-center rounded-full border border-[#ffffff59] bg-gradient-to-br from-indigo-600 to-blue-600 text-white shadow-xl shadow-indigo-600/30 transition-shadow duration-300 hover:shadow-indigo-600/50 sm:right-6 sm:bottom-6 ${open ? 'max-sm:hidden' : ''}`}
+        className={`fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-50 flex h-14 w-14 items-center justify-center rounded-full border border-[#ffffff59] bg-indigo-600 text-white shadow-xl shadow-indigo-600/30 transition-shadow duration-300 hover:shadow-indigo-600/50 sm:right-6 sm:bottom-6 ${open ? 'max-sm:hidden' : ''}`}
       >
         <AnimatePresence mode="wait" initial={false}>
           <motion.span

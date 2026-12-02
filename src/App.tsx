@@ -14,7 +14,6 @@ import { AiEngineering } from './sections/AiEngineering';
 import { Services } from './sections/Services';
 import { Automation } from './sections/Automation';
 import { About } from './sections/About';
-import { Skills } from './sections/Skills';
 import { Education } from './sections/Education';
 import { Contact } from './sections/Contact';
 
@@ -26,7 +25,6 @@ const sectionComponents: Record<SectionId, ComponentType> = {
   services: Services,
   automation: Automation,
   about: About,
-  skills: Skills,
   education: Education,
   contact: Contact,
 };

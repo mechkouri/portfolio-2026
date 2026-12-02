@@ -82,7 +82,7 @@ export function renderEmail({ name, email, message, lang, when }) {
           </td></tr>
 
           <tr><td style="border-top:1px solid #e2e8f0;padding:16px 32px;background:#f8fafc;font-family:'Segoe UI',Helvetica,Arial,sans-serif;font-size:12px;line-height:1.7;color:#64748b;">
-            Received ${escapeHtml(when)} (Marrakech time) &middot; Site language: ${langLabel}<br />
+            Received ${escapeHtml(when)} (Morocco time) &middot; Site language: ${langLabel}<br />
             Sent from the contact form on <a href="${SITE}" style="color:#4338ca;text-decoration:none;">mechkouri.netlify.app</a>. Hit reply and your answer goes straight to ${safeName}.
           </td></tr>
         </table>
@@ -97,7 +97,7 @@ export function renderEmail({ name, email, message, lang, when }) {
 </body>
 </html>`;
 
-  const text = `New message from ${name} <${email}>\n\n${message}\n\n---\nReceived ${when} (Marrakech time). Site language: ${langLabel}.\nReply to this email to answer ${name} directly.\n`;
+  const text = `New message from ${name} <${email}>\n\n${message}\n\n---\nReceived ${when} (Morocco time). Site language: ${langLabel}.\nReply to this email to answer ${name} directly.\n`;
   return { html, text };
 }
 

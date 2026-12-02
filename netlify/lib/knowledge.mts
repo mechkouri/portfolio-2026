@@ -43,7 +43,7 @@ export function buildKnowledge(): string {
   return `## Profile
 Name: ${site.name}
 Positioning: ${site.positioning}
-Location: ${site.location}, ${site.country} (${site.timezone})
+Location: ${site.location} (${site.timezone})
 Building for the web since 2021.
 Open to: ${t.contact.openToItems.join(', ')}. ${t.contact.intro}
 

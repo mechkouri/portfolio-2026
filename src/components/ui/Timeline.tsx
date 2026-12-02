@@ -24,7 +24,7 @@ function Milestone({ entry, index }: { entry: TimelineEntry; index: number }) {
           <h3 className="font-display text-xl font-bold text-slate-900 transition-colors group-hover:text-indigo-600">{entry.role}</h3>
           <p className="mt-1 font-mono text-xs font-bold tracking-wider text-indigo-600 uppercase">
             {entry.org}
-            {entry.place && <span className="font-medium text-slate-400"> · {entry.place}</span>}
+            {entry.place && <span className="font-medium text-slate-500"> · {entry.place}</span>}
           </p>
           {entry.note && <p className="mt-3 text-sm text-slate-600">{entry.note}</p>}
           {entry.points && (
@@ -91,7 +91,7 @@ export function Timeline({ entries }: { entries: TimelineEntry[] }) {
       <div
         data-spine
         aria-hidden="true"
-        className="pointer-events-none absolute top-4 bottom-4 left-7 w-[2px] origin-top -translate-x-1/2 bg-gradient-to-b from-indigo-500 via-sky-400 to-indigo-500 opacity-70 shadow-[0_0_12px_rgba(79,70,229,0.5)] md:left-1/2"
+        className="pointer-events-none absolute top-4 bottom-4 left-7 w-[2px] origin-top -translate-x-1/2 bg-gradient-to-b from-indigo-500 via-cyan-400 to-indigo-500 opacity-70 shadow-[0_0_12px_rgba(79,70,229,0.5)] md:left-1/2"
       />
       <ol className="relative space-y-16 md:space-y-24">
         {entries.map((entry, i) => (

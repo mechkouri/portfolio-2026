@@ -61,7 +61,7 @@ export function LanyardBadge() {
           {/* The elastic: this inner layer stretches along the strap (and thins), the outer one swings */}
           <motion.div
             style={{ scaleY: stretchY, scaleX: stretchX, transformOrigin: '50% 0' }}
-            className="h-full w-full overflow-hidden rounded-b-[3px] bg-gradient-to-r from-[#4338ca] via-[#6366f1] to-[#2563eb] shadow-[inset_2px_0_0_rgba(255,255,255,0.25),inset_-2px_0_0_rgba(0,0,0,0.2)]"
+            className="h-full w-full overflow-hidden rounded-b-[3px] bg-gradient-to-r from-[#4338ca] to-[#6366f1] shadow-[inset_2px_0_0_rgba(255,255,255,0.25),inset_-2px_0_0_rgba(0,0,0,0.2)]"
           >
             <span className="absolute inset-0 flex items-center justify-center overflow-hidden font-mono text-[9px] font-bold tracking-[0.18em] whitespace-pre text-[#ffffffe6] [text-orientation:mixed] [writing-mode:vertical-rl] rotate-180">
               {strapLabel}
@@ -114,7 +114,7 @@ export function LanyardBadge() {
                     </span>
                   </div>
 
-                  <motion.div style={{ x: parallax }} className="absolute inset-x-4 top-[4.5rem] bottom-[8.6rem] sm:bottom-[9rem] rounded-2xl bg-gradient-to-br from-[#818cf8] via-[#3b82f6] to-[#22d3ee] p-[2px]">
+                  <motion.div style={{ x: parallax }} className="absolute inset-x-4 top-[4.5rem] bottom-[8.6rem] sm:bottom-[9rem] rounded-2xl bg-gradient-to-br from-[#818cf8] to-[#22d3ee] p-[2px]">
                     <div className="relative h-full w-full overflow-hidden rounded-[calc(1rem-2px)] bg-[#0c1226]">
                       <img
                         src="/images/portrait-studio.webp"
@@ -133,7 +133,7 @@ export function LanyardBadge() {
                     <p className="font-display text-[1.4rem] leading-[0.95] font-black tracking-tighter uppercase sm:text-[1.65rem]">
                       Said
                       <br />
-                      <span className="bg-gradient-to-r from-[#c7d2fe] via-[#bfdbfe] to-[#a5f3fc] bg-clip-text text-transparent">Mechkouri</span>
+                      <span className="bg-gradient-to-r from-[#c7d2fe] to-[#a5f3fc] bg-clip-text text-transparent">Mechkouri</span>
                     </p>
                     <p className="mt-2 font-mono text-[10px] font-bold tracking-widest text-[#c7d2fe] uppercase">{site.role}</p>
                     <div className="mt-2 flex items-end justify-between gap-3 border-t border-[#ffffff26] pt-2">
@@ -152,7 +152,7 @@ export function LanyardBadge() {
                   {slot}
                   {sheenLayer}
                   <div className="absolute inset-x-5 top-12 bottom-5 flex flex-col">
-                    <span className="self-start rounded-pill border border-[#818cf8]/40 bg-[#6366f1]/20 px-2.5 py-0.5 font-mono text-[10px] font-bold tracking-widest uppercase">{site.location}, {site.country}</span>
+                    <span className="self-start rounded-pill border border-[#818cf8]/40 bg-[#6366f1]/20 px-2.5 py-0.5 font-mono text-[10px] font-bold tracking-widest uppercase">{site.location}</span>
                     <h3 className="mt-4 font-display text-2xl leading-[0.95] font-black tracking-tighter uppercase">{b.backTitle}</h3>
                     <p className="mt-2 text-sm leading-snug text-[#ffffffb2]">{b.backText}</p>
 

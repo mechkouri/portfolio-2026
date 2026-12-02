@@ -1,6 +1,6 @@
 import { useState, type FormEvent, type ReactNode } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowRight, ArrowUp, ArrowUpRight, CheckCircle2, Globe, Mail, MapPin, Phone, Share2, Terminal } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, CheckCircle2, Globe, Mail, MapPin, Phone, Share2, Terminal } from 'lucide-react';
 import { useLang } from '../i18n/LangProvider';
 import { Reveal } from '../components/ui/Reveal';
 import { cn, PulseDot, Section, SectionHeading, SectionLabel } from '../components/ui/primitives';
@@ -74,7 +74,7 @@ export function Contact() {
   return (
     <Section id="contact" labelledBy="contact-title" spacious className="overflow-hidden">
       <div aria-hidden="true" className="pointer-events-none absolute -top-32 right-1/4 h-[520px] w-[520px] rounded-full bg-indigo-500/10 blur-[140px]" />
-      <div aria-hidden="true" className="pointer-events-none absolute bottom-0 left-1/4 h-[350px] w-[600px] rounded-full bg-sky-400/10 blur-[150px]" />
+      <div aria-hidden="true" className="pointer-events-none absolute bottom-0 left-1/4 h-[350px] w-[600px] rounded-full bg-cyan-400/10 blur-[150px]" />
 
       <div className="relative z-10 mx-auto max-w-7xl">
         <SectionLabel id="contact" />
@@ -92,7 +92,7 @@ export function Contact() {
             <Reveal as="p" delay={0.05} className="flex flex-wrap items-center gap-2 font-mono text-[11px] font-semibold tracking-wider text-slate-500 uppercase">
               <span>{t.contact.openTo}</span>
               {t.contact.openToItems.map((x) => (
-                <span key={x} className="rounded-pill border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-emerald-700">
+                <span key={x} className="rounded-pill border border-indigo-200 bg-indigo-50 px-2.5 py-1 text-indigo-700">
                   {x}
                 </span>
               ))}
@@ -125,22 +125,22 @@ export function Contact() {
                 />
                 <ExternalPill
                   href={site.github}
-                  hover="hover:border-sky-400"
+                  hover="hover:border-indigo-400"
                   label={t.contact.github}
-                  icon={<Terminal aria-hidden="true" size={14} className="text-sky-600 transition-transform group-hover:scale-110" />}
+                  icon={<Terminal aria-hidden="true" size={14} className="text-indigo-600 transition-transform group-hover:scale-110" />}
                 />
               </div>
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 <ExternalPill
                   href={site.portfolio}
-                  hover="hover:border-emerald-400"
+                  hover="hover:border-indigo-400"
                   label={t.contact.portfolio}
-                  icon={<Globe aria-hidden="true" size={14} className="text-emerald-600 transition-transform group-hover:scale-110" />}
+                  icon={<Globe aria-hidden="true" size={14} className="text-indigo-600 transition-transform group-hover:scale-110" />}
                 />
                 <p className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 font-semibold text-slate-700 shadow-sm">
                   <PulseDot size="w-2 h-2" />
                   <MapPin aria-hidden="true" size={12} className="text-indigo-600" />
-                  <span>{site.location}, {site.country} ({site.timezone})</span>
+                  <span>{site.location} ({site.timezone})</span>
                 </p>
               </div>
             </Reveal>
@@ -198,7 +198,7 @@ export function Contact() {
                         </motion.p>
                       )}
                       {status === 'error' && (
-                        <motion.p initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="text-rose-700">
+                        <motion.p initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="text-red-700">
                           {t.contact.error}
                         </motion.p>
                       )}
@@ -208,16 +208,6 @@ export function Contact() {
               </form>
             </div>
           </Reveal>
-        </div>
-
-        <div className="mt-16 border-t border-slate-200 pt-16 text-center">
-          <a
-            href="#top"
-            className="inline-flex items-center gap-1 font-mono text-xs font-semibold tracking-widest text-slate-500 uppercase transition-colors hover:text-slate-900"
-          >
-            <span>{t.contact.returnTop}</span>
-            <ArrowUp aria-hidden="true" size={14} />
-          </a>
         </div>
       </div>
     </Section>

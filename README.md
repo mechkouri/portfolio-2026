@@ -27,7 +27,7 @@ src/
     layout/                Header, Footer
     hero/                  Hero section + 3D-tilt portrait card
     three/                 R3F "automation pipeline" scene + static SVG fallback
-  sections/                Experience, Work, Services, Automation, About, Skills, Education, Contact
+  sections/                Experience, Work, Services (with skills), Automation, About, Education, AI, Contact
 ```
 
 ## Performance & accessibility notes

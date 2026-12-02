@@ -1,28 +1,75 @@
-import { motion } from 'motion/react';
-import { Gauge, Workflow } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion, useInView, useReducedMotion } from 'motion/react';
+import { ArrowRight, Check } from 'lucide-react';
 import { useLang } from '../i18n/LangProvider';
 import { accents } from '../lib/accents';
-import { Reveal, Stagger, StaggerItem } from '../components/ui/Reveal';
-import { cn, PulseDot, Section, SectionHeading, SectionLabel } from '../components/ui/primitives';
+import { Reveal } from '../components/ui/Reveal';
+import { PulseDot, Section, SectionHeading, SectionLabel } from '../components/ui/primitives';
+
+const STEP_MS = 950;
+const HOLD_MS = 1800;
+const RESTART_MS = 700;
+
+/**
+ * Drives the demo: a pulse moves through the steps one by one, rests on the last, then starts again with
+ * the next example. Only runs while the section is on screen; with reduced motion everything is shown done.
+ */
+function useFlow(count: number, running: boolean, still: boolean) {
+  const [active, setActive] = useState(still ? count - 1 : -1);
+  const [round, setRound] = useState(0);
+
+  useEffect(() => {
+    if (still) {
+      setActive(count - 1);
+      return;
+    }
+    if (!running) return;
+    let step = -1;
+    let timer: ReturnType<typeof setTimeout>;
+    const next = () => {
+      step += 1;
+      if (step >= count) {
+        step = -1;
+        setActive(-1);
+        setRound((r) => r + 1);
+        timer = setTimeout(next, RESTART_MS);
+        return;
+      }
+      setActive(step);
+      timer = setTimeout(next, step === count - 1 ? HOLD_MS : STEP_MS);
+    };
+    timer = setTimeout(next, 500);
+    return () => clearTimeout(timer);
+  }, [count, running, still]);
+
+  return { active, round };
+}
 
 export function Automation() {
   const { t, content } = useLang();
   const { pipelineNodes, workflows } = content;
+  const still = Boolean(useReducedMotion());
+  const panel = useRef<HTMLDivElement>(null);
+  const visible = useInView(panel, { margin: '-15% 0px' });
+  const { active, round } = useFlow(pipelineNodes.length, visible, still);
+
+  const last = pipelineNodes.length - 1;
+  const progress = active < 0 ? 0 : active / last;
+  const workflow = workflows[round % workflows.length];
+  const glide = { duration: still ? 0 : STEP_MS / 1000, ease: 'linear' as const };
+
   return (
     <Section id="automation" labelledBy="automation-title">
-      <div className="mx-auto max-w-7xl space-y-16">
-        <div className="max-w-4xl">
+      <div className="mx-auto max-w-5xl space-y-10">
+        <div className="max-w-3xl">
           <SectionLabel id="automation" />
           <SectionHeading
             id="automation-title"
             className="leading-tight"
             lines={[{ text: t.automation.heading[0] }, { text: t.automation.heading[1], gradient: true }]}
           />
-          <Reveal as="p" className="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg">
-            {t.automation.intro}
-          </Reveal>
-          <Reveal as="div" delay={0.1} className="mt-6 flex flex-wrap gap-2 font-mono text-xs font-semibold text-indigo-700">
-            {t.automation.chips.map((tool) => (
+          <Reveal as="div" delay={0.1} className="mt-5 flex flex-wrap gap-2 font-mono text-xs font-semibold text-indigo-700">
+            {t.automation.chips.slice(0, 2).map((tool) => (
               <span key={tool} className="rounded-pill border border-indigo-200 bg-indigo-50 px-3 py-1">
                 {tool}
               </span>
@@ -30,117 +77,101 @@ export function Automation() {
           </Reveal>
         </div>
 
-        {/* Pipeline diagram */}
-        <Reveal className="relative overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 p-8 shadow-sm">
-          <div className="mb-6 flex items-center justify-between border-b border-slate-200 pb-4">
-            <div className="flex items-center gap-2">
-              <PulseDot className="bg-indigo-600" size="w-2.5 h-2.5" />
-              <h3 className="font-mono text-xs font-semibold tracking-wider text-slate-800 uppercase">
-                {t.automation.diagramTitle}
-              </h3>
-            </div>
-            <span className="hidden font-mono text-[11px] font-bold text-indigo-600 sm:inline">{t.automation.diagramTag}</span>
-          </div>
-          <p className="mb-8 max-w-3xl text-sm text-slate-600">
-            {t.automation.diagramText}
-          </p>
+        <Reveal>
+          <div
+            ref={panel}
+            className="relative overflow-clip rounded-3xl border border-slate-200 bg-white px-5 py-10 shadow-sm sm:px-10 sm:py-14"
+            style={{ backgroundImage: 'radial-gradient(rgba(100,116,139,0.16) 1px, transparent 1px)', backgroundSize: '22px 22px' }}
+          >
+            <motion.div aria-hidden="true" className="pointer-events-none absolute -top-24 -left-16 h-72 w-72 rounded-full bg-indigo-500/15 blur-[90px]" animate={still ? undefined : { x: [0, 40, 0], y: [0, 20, 0] }} transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }} />
+            <motion.div aria-hidden="true" className="pointer-events-none absolute -right-16 -bottom-24 h-72 w-72 rounded-full bg-cyan-400/15 blur-[90px]" animate={still ? undefined : { x: [0, -40, 0], y: [0, -20, 0] }} transition={{ duration: 16, repeat: Infinity, ease: 'easeInOut' }} />
 
-          <div className="relative">
-            {/* Data-flow connector drawn as the diagram enters view */}
-            <motion.div
-              aria-hidden="true"
-              className="absolute top-1/2 right-[10%] left-[10%] hidden h-px origin-left bg-gradient-to-r from-indigo-400 via-amber-400 to-indigo-400 md:block"
-              initial={{ scaleX: 0 }}
-              whileInView={{ scaleX: 1 }}
-              viewport={{ once: true, amount: 0.6 }}
-              transition={{ duration: 1.4, ease: [0.65, 0, 0.35, 1], delay: 0.2 }}
-            />
-            <Stagger as="ul" className="relative grid grid-cols-2 gap-3 md:grid-cols-5" stagger={0.14}>
-              {pipelineNodes.map((n, i) => {
-                const a = accents[n.accent];
-                const Icon = n.icon;
+            {/* Which example is running: changes every round */}
+            <div className="relative mb-10 flex min-h-8 items-center justify-center sm:mb-14" aria-live="off">
+              <AnimatePresence mode="wait">
+                <motion.span
+                  key={workflow.title}
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.3 }}
+                  className="flex items-center gap-2 rounded-pill border border-slate-200 bg-white px-3.5 py-1.5 font-mono text-[11px] font-bold tracking-wider text-slate-800 uppercase shadow-sm"
+                >
+                  <PulseDot className="bg-indigo-600" />
+                  {workflow.title}
+                  <span className="rounded-pill bg-indigo-50 px-2 py-0.5 text-[10px] text-indigo-700">{workflow.badge}</span>
+                </motion.span>
+              </AnimatePresence>
+            </div>
+
+            <ol className="relative grid grid-cols-1 gap-8 md:grid-cols-5 md:gap-2" aria-label={t.automation.diagramTitle}>
+              {/* Connector with the pulse travelling along it: vertical on phones, horizontal from md up */}
+              <span aria-hidden="true" className="absolute top-7 bottom-7 left-7 w-[3px] -translate-x-1/2 rounded-full bg-slate-200 md:hidden" />
+              <motion.span aria-hidden="true" className="absolute top-7 bottom-7 left-7 w-[3px] origin-top -translate-x-1/2 rounded-full bg-gradient-to-b from-indigo-500 to-cyan-500 md:hidden" animate={{ scaleY: progress }} transition={glide} />
+              <span aria-hidden="true" className="absolute top-9 right-[10%] left-[10%] hidden h-[3px] -translate-y-1/2 rounded-full bg-slate-200 md:block" />
+              <motion.span aria-hidden="true" className="absolute top-9 right-[10%] left-[10%] hidden h-[3px] origin-left -translate-y-1/2 rounded-full bg-gradient-to-r from-indigo-500 to-cyan-500 md:block" animate={{ scaleX: progress }} transition={glide} />
+              {!still && active >= 0 && (
+                <>
+                  <motion.span aria-hidden="true" className="absolute top-7 left-7 hidden h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white shadow-[0_0_0_4px_rgba(99,102,241,0.35),0_0_18px_6px_rgba(99,102,241,0.55)] max-md:block" animate={{ top: `calc(1.75rem + (100% - 3.5rem) * ${progress})` }} transition={glide} />
+                  <motion.span aria-hidden="true" className="absolute top-9 hidden h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white shadow-[0_0_0_4px_rgba(99,102,241,0.35),0_0_18px_6px_rgba(99,102,241,0.55)] md:block" animate={{ left: `${10 + 80 * progress}%` }} transition={glide} />
+                </>
+              )}
+
+              {pipelineNodes.map((node, i) => {
+                const a = accents[node.accent];
+                const Icon = node.icon;
+                const on = i === active;
+                const reached = i <= active;
                 return (
-                  <StaggerItem
-                    as="li"
-                    key={i}
-                    className={cn(
-                      'group relative flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition-all hover:-translate-y-1 hover:shadow-md',
-                      a.hoverBorder,
-                      i === pipelineNodes.length - 1 && 'col-span-2 md:col-span-1',
-                    )}
-                  >
-                    <span className={cn('font-mono text-[10px] font-bold uppercase', a.text)}>{t.automation.node} {String(i + 1).padStart(2, '0')}</span>
-                    <div className="my-4">
-                      <Icon aria-hidden="true" size={24} className={cn('mb-1 transition-transform group-hover:scale-110', a.text)} />
-                      <h4 className="font-display text-base font-bold text-slate-900">{n.title}</h4>
-                    </div>
-                    <p className="font-mono text-[11px] text-slate-500">{n.detail}</p>
-                  </StaggerItem>
+                  <li key={node.title} className="relative flex items-center gap-4 md:flex-col md:gap-4">
+                    <motion.span
+                      className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-full border-2 bg-white md:h-[72px] md:w-[72px]"
+                      animate={{
+                        scale: on ? 1.12 : 1,
+                        borderColor: reached ? `rgb(${a.rgb})` : 'rgba(148,163,184,0.5)',
+                        boxShadow: on ? `0 0 0 8px rgba(${a.rgb},0.14), 0 12px 30px rgba(${a.rgb},0.35)` : `0 0 0 0 rgba(${a.rgb},0), 0 2px 6px rgba(15,23,42,0.06)`,
+                      }}
+                      transition={{ type: 'spring', stiffness: 300, damping: 18 }}
+                    >
+                      {on && !still && (
+                        <motion.span
+                          key={`${round}-${i}`}
+                          aria-hidden="true"
+                          className="absolute inset-0 rounded-full border-2"
+                          style={{ borderColor: `rgb(${a.rgb})` }}
+                          initial={{ scale: 1, opacity: 0.7 }}
+                          animate={{ scale: 1.9, opacity: 0 }}
+                          transition={{ duration: 0.9, ease: 'easeOut' }}
+                        />
+                      )}
+                      <Icon aria-hidden="true" size={26} style={{ color: reached ? `rgb(${a.rgb})` : undefined }} className={reached ? '' : 'text-slate-400'} />
+                      {i === last && active === last && (
+                        <motion.span
+                          aria-hidden="true"
+                          initial={{ scale: 0 }}
+                          animate={{ scale: 1 }}
+                          transition={{ type: 'spring', stiffness: 420, damping: 14 }}
+                          className="absolute -top-1 -right-1 flex h-6 w-6 items-center justify-center rounded-full bg-emerald-500 text-white shadow-md ring-2 ring-white"
+                        >
+                          <Check size={14} strokeWidth={3} />
+                        </motion.span>
+                      )}
+                    </motion.span>
+                    <span className={`font-display text-base font-bold transition-colors duration-300 md:text-center ${reached ? 'text-slate-900' : 'text-slate-500'}`}>{node.title}</span>
+                  </li>
                 );
               })}
-            </Stagger>
+            </ol>
           </div>
         </Reveal>
 
-        {/* Real-world workflow examples */}
-        <div>
-          <Reveal className="mb-6 flex items-center gap-2">
-            <Workflow aria-hidden="true" size={16} className="text-indigo-600" />
-            <h3 className="font-mono text-xs font-bold tracking-wider text-slate-900 uppercase">{t.automation.examples}</h3>
-          </Reveal>
-          <Stagger className="grid grid-cols-1 gap-6 md:grid-cols-2">
-            {workflows.map((w, wi) => {
-              const a = accents[w.accent];
-              return (
-                <StaggerItem
-                  as="article"
-                  key={wi}
-                  className={cn('flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all hover:shadow-md', a.hoverBorder)}
-                >
-                  <div>
-                    <div className="mb-3 flex items-center justify-between gap-3">
-                      <h4 className="font-display text-lg font-bold text-slate-900">{w.title}</h4>
-                      <span className={cn('shrink-0 rounded-pill border px-2.5 py-0.5 font-mono text-[10px] font-semibold', a.pill)}>{w.badge}</span>
-                    </div>
-                    <ol className="flex flex-wrap items-center gap-1.5 py-3 font-mono text-xs text-slate-700" aria-label={t.automation.steps(w.title)}>
-                      {w.steps.map((step, i) => {
-                        const last = i === w.steps.length - 1;
-                        return (
-                          <li key={i} className="flex items-center gap-1.5">
-                            {i > 0 && (
-                              <span aria-hidden="true" className={a.text}>
-                                →
-                              </span>
-                            )}
-                            <span className={cn('rounded-xs border px-2 py-1', last ? cn(a.strongChip, 'font-bold') : 'border-slate-200 bg-slate-100')}>
-                              {step}
-                            </span>
-                          </li>
-                        );
-                      })}
-                    </ol>
-                  </div>
-                  <p className="mt-2 font-mono text-[11px] text-slate-500">{w.note}</p>
-                </StaggerItem>
-              );
-            })}
-          </Stagger>
-        </div>
-
-        <Reveal className="flex flex-col items-center justify-between gap-4 rounded-2xl border border-indigo-100 bg-gradient-to-r from-indigo-50 via-sky-50 to-indigo-50 p-6 text-center shadow-sm sm:flex-row">
-          <div className="flex items-center gap-3">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-pill bg-indigo-600 text-white shadow-sm">
-              <Gauge aria-hidden="true" size={20} />
-            </span>
-            <p className="text-left font-display text-lg font-bold text-slate-900 sm:text-xl">
-              {t.automation.cta}
-            </p>
-          </div>
+        <Reveal className="flex justify-center">
           <a
             href="#contact"
-            className="rounded-pill bg-indigo-600 px-5 py-2.5 font-mono text-xs font-bold tracking-wider whitespace-nowrap text-white uppercase shadow-md shadow-indigo-600/20 transition-all hover:bg-indigo-700"
+            className="group/cta inline-flex items-center gap-2 rounded-pill bg-indigo-600 px-6 py-3 font-mono text-xs font-bold tracking-wider whitespace-nowrap text-white uppercase shadow-md shadow-indigo-600/25 transition-all hover:-translate-y-0.5 hover:bg-indigo-700"
           >
             {t.automation.ctaButton}
+            <ArrowRight aria-hidden="true" size={15} className="transition-transform group-hover/cta:translate-x-1" />
           </a>
         </Reveal>
       </div>

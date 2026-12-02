@@ -82,7 +82,7 @@ export function PortraitCard() {
         style={{ x: glowX, y: glowY }}
         className="pointer-events-none absolute h-72 w-72 rounded-full bg-indigo-500/15 blur-[70px]"
       />
-      <div aria-hidden="true" className="pointer-events-none absolute -top-6 -right-6 h-48 w-48 rounded-full bg-sky-400/15 blur-[60px]" />
+      <div aria-hidden="true" className="pointer-events-none absolute -top-6 -right-6 h-48 w-48 rounded-full bg-cyan-400/15 blur-[60px]" />
 
       {/* Idle float lives on its own layer so it never fights the tilt transform. */}
       <div className={cn('preserve-3d relative animate-card-float', hovering && '[animation-play-state:paused]')}>

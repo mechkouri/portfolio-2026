@@ -23,8 +23,7 @@ export const site = {
   role: 'Full-Stack Developer',
   positioning: 'Full-Stack Developer · WordPress · SEO & Automation · AI-assisted Development',
   tagline: 'Full-Stack · WordPress · SEO',
-  location: 'Marrakech',
-  country: 'Morocco',
+  location: 'Morocco',
   timezone: 'UTC+1',
   github: 'https://github.com/Mechkouri',
   linkedin: 'https://www.linkedin.com/in/said-mechkouri/',
@@ -40,18 +39,18 @@ export const site = {
  * Page outline. The order here is the order on the page, and it drives the
  * section numbers ("01 — Experience"), the navigation, the alternating section
  * backgrounds and the telemetry panel. Credibility first (experience), then
- * proof (work), then what I offer, who I am, my stack, and how to reach me.
+ * proof (work), then what I offer, who I am, my stack and training, how I use AI,
+ * and how to reach me.
  * The hero ("top") comes before all of these and is numbered 00.
  */
 export const sections = [
   { id: 'experience', eyebrow: 'Experience', nav: 'Experience' },
   { id: 'work', eyebrow: 'Selected Work', nav: 'Work' },
-  { id: 'ai', eyebrow: 'AI + Engineering' },
   { id: 'services', eyebrow: 'What I Do', nav: 'Services' },
   { id: 'automation', eyebrow: 'Automation', nav: 'Automation' },
   { id: 'about', eyebrow: 'About', nav: 'About' },
-  { id: 'skills', eyebrow: 'Skills' },
   { id: 'education', eyebrow: 'Education' },
+  { id: 'ai', eyebrow: 'AI + Engineering' },
   { id: 'contact', eyebrow: 'Get in Touch', nav: 'Contact' },
 ] as const;
 
@@ -77,8 +76,8 @@ export const heroTags = ['React', 'Next.js', 'WordPress', 'SEO', 'n8n', 'Make.co
 
 export const introFacts: { title: string; label: string; color: string }[] = [
   { title: 'Since 2021', label: 'Building for the web', color: 'text-indigo-600' },
-  { title: '5 roles', label: 'Agencies & product teams', color: 'text-sky-600' },
-  { title: 'UTC+1', label: 'Marrakech, Morocco', color: 'text-emerald-600' },
+  { title: '5 roles', label: 'Agencies & product teams', color: 'text-indigo-600' },
+  { title: 'UTC+1', label: 'Morocco', color: 'text-indigo-600' },
 ];
 
 export interface Service {
@@ -376,7 +375,7 @@ export const moreProjects: Project[] = [
     category: 'Business Website // Digital agency',
     title: 'MediaElegant — Digital Agency Website',
     description:
-      'Website for a digital agency in Marrakech offering web creation, AI assistants, automation, SEO, digital marketing, and UI/UX design, with a site assistant, portfolio, and blog in French, English, and Arabic.',
+      'Website for a digital agency in Morocco offering web creation, AI assistants, automation, SEO, digital marketing, and UI/UX design, with a site assistant, portfolio, and blog in French, English, and Arabic.',
     tags: ['Next.js'],
     siteIcon: 'globe',
   },
@@ -490,7 +489,7 @@ export const experience: TimelineEntry[] = [
     badge: 'ETT',
     logo: '/images/logos/easytaketravel.webp',
     period: 'Sep 2023 — Mar 2024',
-    place: 'Marrakech',
+    place: 'Morocco',
     accent: 'sky',
     points: [
       "Built two WordPress sites for a travel agency: the agency's main website and a transportation site.",
@@ -504,7 +503,7 @@ export const experience: TimelineEntry[] = [
     badge: 'DS',
     logo: '/images/logos/digitalspeak.webp',
     period: 'Nov 2022 — Mar 2023',
-    place: 'Marrakech',
+    place: 'Morocco',
     accent: 'emerald',
     points: [
       'Built business websites and sales funnels focused on conversion.',
@@ -519,7 +518,7 @@ export const experience: TimelineEntry[] = [
     logo: '/images/logos/comabout.webp',
     logoDark: true,
     period: 'Apr 2022 — Jun 2022',
-    place: 'Marrakech',
+    place: 'Morocco',
     accent: 'amber',
     points: [
       'Built and maintained React.js applications with responsive UIs.',

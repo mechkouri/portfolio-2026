@@ -14,7 +14,7 @@ const frSite: Partial<typeof base.site> = {
   role: 'Développeur Full-Stack',
   positioning: 'Développeur Full-Stack · WordPress · SEO & Automatisation · Développement assisté par IA',
   tagline: 'Full-Stack · WordPress · SEO',
-  country: 'Maroc',
+  location: 'Maroc',
 };
 
 const frSections: Record<string, { eyebrow: string; nav?: string }> = {
@@ -24,7 +24,6 @@ const frSections: Record<string, { eyebrow: string; nav?: string }> = {
   services: { eyebrow: 'Ce que je fais', nav: 'Services' },
   automation: { eyebrow: 'Automatisation', nav: 'Automatisation' },
   about: { eyebrow: 'À propos', nav: 'À propos' },
-  skills: { eyebrow: 'Compétences' },
   education: { eyebrow: 'Formation' },
   contact: { eyebrow: 'Me contacter', nav: 'Contact' },
 };
@@ -39,7 +38,7 @@ const frHeroHighlights = [
 const frIntroFacts: Overlay<(typeof base.introFacts)[number]> = [
   { title: 'Depuis 2021', label: 'Je construis pour le web' },
   { title: '5 postes', label: 'Agences & équipes produit' },
-  { title: 'UTC+1', label: 'Marrakech, Maroc' },
+  { title: 'UTC+1', label: 'Maroc' },
 ];
 
 const frServices: Overlay<base.Service> = [
@@ -210,7 +209,7 @@ const frProjects: Overlay<base.Project> = [
     category: 'Site vitrine // Agence digitale',
     title: 'MediaElegant — Site d’une agence digitale',
     description:
-      'Site d’une agence digitale à Marrakech : création de sites, assistants IA, automatisation, SEO, marketing digital et design UI/UX, avec un assistant en ligne, des réalisations et un blog en français, anglais et arabe.',
+      'Site d’une agence digitale au Maroc : création de sites, assistants IA, automatisation, SEO, marketing digital et design UI/UX, avec un assistant en ligne, des réalisations et un blog en français, anglais et arabe.',
     tags: ['Next.js'],
   },
   {
@@ -264,6 +263,7 @@ const frExperience: Overlay<base.TimelineEntry> = [
   },
   {
     role: 'Développeur WordPress & Responsable SEO',
+    place: 'Maroc',
     period: 'Sept. 2023 — Mars 2024',
     points: [
       'J’ai construit deux sites WordPress pour une agence de voyages : le site principal de l’agence et un site de transport.',
@@ -273,6 +273,7 @@ const frExperience: Overlay<base.TimelineEntry> = [
   },
   {
     role: 'Développeur Full-Stack',
+    place: 'Maroc',
     period: 'Nov. 2022 — Mars 2023',
     points: [
       'J’ai construit des sites vitrines et des tunnels de vente axés sur la conversion.',
@@ -282,6 +283,7 @@ const frExperience: Overlay<base.TimelineEntry> = [
   },
   {
     role: 'Stagiaire Développeur Front-End',
+    place: 'Maroc',
     period: 'Avr. 2022 — Juin 2022',
     points: [
       'J’ai développé et maintenu des applications React.js avec des interfaces responsives.',

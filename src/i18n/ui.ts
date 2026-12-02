@@ -11,7 +11,7 @@ const en = {
   meta: {
     title: 'Said Mechkouri — Full-Stack Developer · WordPress · SEO & Automation',
     description:
-      'Full-stack developer in Marrakech, Morocco. I build React and Next.js apps, WordPress websites, technical SEO, and n8n & Make.com automations.',
+      'Full-stack developer in Morocco. I build React and Next.js apps, WordPress websites, technical SEO, and n8n & Make.com automations.',
     ogTitle: 'Said Mechkouri — Full-Stack Developer',
     ogDescription: 'Websites, web apps, and the automations behind them. React, Next.js, WordPress, SEO, n8n & Make.com.',
   },
@@ -32,6 +32,7 @@ const en = {
     tagline: (place: string) => `Websites, web apps, and automations, built in ${place}.`,
     sections: 'Sections',
     elsewhere: 'Elsewhere',
+    email: 'Email',
     newTab: '(opens in a new tab)',
     footerNav: 'Footer',
   },
@@ -91,6 +92,7 @@ const en = {
   },
   ai: {
     heading: ['Anyone can prompt an AI.', 'Few can tell if the result is right.'],
+    short: { alone: 'AI alone', engineer: 'AI + engineer' },
     intro:
       'AI tools are great at producing a first version fast. What decides whether a product holds up is everything around it: the structure, the edge cases, the security, the speed, and how it shows up on Google. I’ve been building for the web since 2021, so I know how each piece works without the AI. I use AI the way an experienced developer uses a very fast assistant: quickly, and with every line reviewed.',
     aiAlone: 'A typical AI-only build',
@@ -116,6 +118,7 @@ const en = {
   services: {
     heading: 'What you can hire me for.',
     intro: 'Pick one, or combine a few. Most projects need more than one.',
+    tech: 'technologies',
   },
   automation: {
     heading: ['If you do it every week,', 'it should run on its own.'],
@@ -180,7 +183,7 @@ const fr: Dict = {
   meta: {
     title: 'Said Mechkouri — Développeur Full-Stack · WordPress · SEO & Automatisation',
     description:
-      'Développeur full-stack à Marrakech, au Maroc. Je crée des applications React et Next.js, des sites WordPress, du SEO technique et des automatisations n8n & Make.com.',
+      'Développeur full-stack au Maroc. Je crée des applications React et Next.js, des sites WordPress, du SEO technique et des automatisations n8n & Make.com.',
     ogTitle: 'Said Mechkouri — Développeur Full-Stack',
     ogDescription: 'Sites web, applications web et les automatisations qui vont avec. React, Next.js, WordPress, SEO, n8n & Make.com.',
   },
@@ -198,9 +201,10 @@ const fr: Dict = {
     themeToLight: 'Passer en mode clair',
   },
   footer: {
-    tagline: (place: string) => `Sites web, applications web et automatisations, conçus à ${place}.`,
+    tagline: (place: string) => `Sites web, applications web et automatisations, conçus au ${place}.`,
     sections: 'Sections',
     elsewhere: 'Ailleurs',
+    email: 'E-mail',
     newTab: '(s’ouvre dans un nouvel onglet)',
     footerNav: 'Pied de page',
   },
@@ -216,7 +220,7 @@ const fr: Dict = {
     since: '• AU SERVICE DU WEB DEPUIS 2021',
     tagsPill: 'WORDPRESS · SEO · AUTOMATISATION',
     openToProjects: 'OUVERT À DE NOUVEAUX PROJETS',
-    basedIn: (place: string) => `Basé à ${place}`,
+    basedIn: (place: string) => `Basé au ${place}`,
     coreStack: 'Stack principale',
     intro:
       'L’IA écrit du code vite. Je m’assure que c’est le bon code. Sites, applications web et automatisations bâtis sur de vraies bases d’ingénierie : React et Next.js, WordPress, n8n et Make.com.',
@@ -260,6 +264,7 @@ const fr: Dict = {
   },
   ai: {
     heading: ['N’importe qui peut écrire un prompt.', 'Peu savent dire si le résultat est bon.'],
+    short: { alone: 'IA seule', engineer: 'IA + ingénieur' },
     intro:
       'Les outils d’IA produisent très vite une première version. Ce qui décide si un produit tient la route, c’est tout ce qui l’entoure : la structure, les cas limites, la sécurité, la vitesse, et la façon dont il apparaît sur Google. Je construis pour le web depuis 2021, donc je sais comment chaque brique fonctionne sans l’IA. J’utilise l’IA comme un développeur expérimenté utilise un assistant très rapide : vite, et avec chaque ligne relue.',
     aiAlone: 'Un projet typique 100 % IA',
@@ -285,6 +290,7 @@ const fr: Dict = {
   services: {
     heading: 'Ce pour quoi vous pouvez me confier vos projets.',
     intro: 'Choisissez un service, ou combinez-en plusieurs. La plupart des projets en demandent plus d’un.',
+    tech: 'technologies',
   },
   automation: {
     heading: ['Si vous le faites chaque semaine,', 'cela devrait tourner tout seul.'],
@@ -304,7 +310,7 @@ const fr: Dict = {
   about: {
     heading: ['Je soigne les détails', 'que vous remarqueriez s’ils manquaient.'],
     p1: (place: string) =>
-      `Je suis Said, développeur full-stack basé à ${place}. Mon travail navigue entre code, WordPress, SEO et automatisation. J’aime les interfaces propres, les bugs retors, et relier les outils entre eux pour que personne n’ait à faire deux fois la même tâche.`,
+      `Je suis Said, développeur full-stack basé au ${place}. Mon travail navigue entre code, WordPress, SEO et automatisation. J’aime les interfaces propres, les bugs retors, et relier les outils entre eux pour que personne n’ait à faire deux fois la même tâche.`,
     p2: 'J’ai étudié le génie logiciel à Marrakech et à Essaouira, puis suivi le programme ALX. Depuis, j’ai travaillé en agence et aux côtés d’équipes produit, donc je suis à l’aise des deux côtés : le code, et le métier qui en dépend.',
     p3: 'Aujourd’hui, une grande partie de mon workflow repose sur le développement assisté par IA : j’utilise l’IA pour prototyper, déboguer et itérer rapidement. Elle me rend plus rapide. Elle ne prend pas les décisions. L’architecture et la qualité du code restent de ma responsabilité.',
     approach: 'Mon approche',

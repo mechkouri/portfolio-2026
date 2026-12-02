@@ -61,7 +61,7 @@ export function Header() {
         <motion.span
           aria-hidden="true"
           style={{ scaleX: progress }}
-          className="absolute inset-x-4 -bottom-px h-[2px] origin-left rounded-full bg-gradient-to-r from-indigo-600 via-blue-600 to-cyan-500"
+          className="absolute inset-x-4 -bottom-px h-[2px] origin-left rounded-full bg-gradient-to-r from-indigo-600 to-cyan-500"
         />
 
         <a href="#top" className="group flex items-center gap-3" aria-label={t.header.backToTopNamed(site.name)}>

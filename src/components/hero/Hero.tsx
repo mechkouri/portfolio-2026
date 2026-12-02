@@ -23,12 +23,16 @@ export function Hero() {
   const positioningParts = site.positioning.split(' · ');
 
   // Cinematic scroll-out: watermark drifts, content lifts and the card trails behind.
+  // Only where the columns sit side by side. On phones the text comes after the badge, so fading it
+  // while the visitor scrolls to read it would look like a shadow over the words.
   useScrollTimeline(root, (gsap, _ST, el) => {
     const scrub = { trigger: el, start: 'top top', end: 'bottom top', scrub: 0.6 };
     gsap.to('[data-hero-watermark]', { xPercent: -12, ease: 'none', scrollTrigger: scrub });
-    gsap.to('[data-hero-copy]', { y: -80, opacity: 0.2, ease: 'none', scrollTrigger: scrub });
-    gsap.to('[data-hero-card]', { y: -30, ease: 'none', scrollTrigger: scrub });
-    gsap.to('[data-hero-panel]', { y: -120, opacity: 0, ease: 'none', scrollTrigger: scrub });
+    gsap.matchMedia().add('(min-width: 1024px)', () => {
+      gsap.to('[data-hero-copy]', { y: -80, opacity: 0.2, ease: 'none', scrollTrigger: scrub });
+      gsap.to('[data-hero-card]', { y: -30, ease: 'none', scrollTrigger: scrub });
+      gsap.to('[data-hero-panel]', { y: -120, opacity: 0, ease: 'none', scrollTrigger: scrub });
+    });
   });
 
   return (
@@ -40,7 +44,7 @@ export function Hero() {
     >
       {/* Ambient light glows */}
       <div aria-hidden="true" className="pointer-events-none absolute -top-24 left-1/4 h-[600px] w-[600px] rounded-full bg-indigo-500/10 blur-[140px]" />
-      <div aria-hidden="true" className="pointer-events-none absolute top-1/3 -right-24 h-[500px] w-[500px] rounded-full bg-sky-400/10 blur-[140px]" />
+      <div aria-hidden="true" className="pointer-events-none absolute top-1/3 -right-24 h-[500px] w-[500px] rounded-full bg-cyan-400/10 blur-[140px]" />
       <div aria-hidden="true" className="pointer-events-none absolute -bottom-10 left-10 h-96 w-96 rounded-full bg-indigo-300/10 blur-[130px]" />
 
       <HeroBackdrop eventSource={root} />
@@ -60,7 +64,7 @@ export function Hero() {
               <span className="whitespace-nowrap rounded-pill border border-indigo-200 bg-indigo-100 px-2.5 py-0.5 font-mono text-xs font-bold tracking-wider text-indigo-700 uppercase shadow-sm">
                 Portfolio 2026
               </span>
-              <span className="font-mono text-xs tracking-widest text-slate-500 uppercase">{t.hero.basedIn(`${site.location}, ${site.country}`)}</span>
+              <span className="font-mono text-xs tracking-widest text-slate-500 uppercase">{t.hero.basedIn(site.location)}</span>
             </motion.div>
 
             <SplitHeading
@@ -143,7 +147,7 @@ export function Hero() {
               </ul>
               <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 font-mono text-[10px] tracking-widest text-slate-500 uppercase">
                 <span>{site.timezone}</span>
-                <span className="font-bold text-emerald-600">{t.hero.available}</span>
+                <span className="font-bold text-emerald-700">{t.hero.available}</span>
               </div>
             </div>
           </motion.aside>
@@ -153,7 +157,7 @@ export function Hero() {
         <motion.div variants={item} className="flex flex-col items-start justify-between gap-4 border-t border-slate-200/80 pt-4 lg:flex-row lg:items-center">
           <p className="flex items-center gap-2 font-mono text-xs text-slate-500">
             <PulseDot />
-            <span>{t.hero.ribbon(`${site.location}, ${site.country}`)}</span>
+            <span>{t.hero.ribbon(site.location)}</span>
           </p>
           <ul className="flex flex-wrap items-center gap-2" aria-label={t.hero.keyTech}>
             {heroTags.map((tag) => (

@@ -22,8 +22,8 @@ export function Robot({ className }: { className?: string }) {
           <stop offset="1" stopColor="#aab5c6" />
         </radialGradient>
         <linearGradient id={screen} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#e6fffa" />
-          <stop offset="1" stopColor="#99f0e0" />
+          <stop offset="0" stopColor="#ecfeff" />
+          <stop offset="1" stopColor="#a5f3fc" />
         </linearGradient>
       </defs>
 
@@ -52,8 +52,8 @@ export function Robot({ className }: { className?: string }) {
       >
         <rect x="23" y="28" width="5" height="10" rx="2" fill="#0f172a" />
         <rect x="36" y="28" width="5" height="10" rx="2" fill="#0f172a" />
-        <rect x="24" y="29.2" width="2" height="3.4" rx="1" fill="#99f0e0" />
-        <rect x="37" y="29.2" width="2" height="3.4" rx="1" fill="#99f0e0" />
+        <rect x="24" y="29.2" width="2" height="3.4" rx="1" fill="#67e8f9" />
+        <rect x="37" y="29.2" width="2" height="3.4" rx="1" fill="#67e8f9" />
       </motion.g>
 
       {/* Waving arm: drawn last so it passes in front of the head */}
