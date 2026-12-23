@@ -46,7 +46,7 @@ const frServices: Overlay<base.Service> = [
     kicker: '01 // Applications web',
     title: 'Développement Full-Stack',
     description: 'Des applications web responsives en React, Next.js et TypeScript, de l’interface jusqu’à l’API.',
-    tech: ['React', 'Next.js', 'JavaScript', 'TypeScript', 'Tailwind CSS', 'Node.js'],
+    tech: ['React', 'Next.js', 'JavaScript', 'TypeScript', 'Tailwind CSS', 'Node.js', 'FastAPI', 'APIs REST', 'PostgreSQL', 'MySQL', 'MongoDB'],
   },
   {
     kicker: '02 // CMS & sites web',
@@ -247,7 +247,7 @@ const frTech: Overlay<(typeof base.techCategories)[number]> = [
   { title: 'WordPress & Web' },
   {
     title: 'Automatisation & IA',
-    items: ['n8n', 'Make.com', 'Webhooks', 'Agents IA', 'Intégrations d’API', 'Développement assisté par IA', 'MCP'],
+    items: ['n8n', 'Make.com', 'Webhooks', 'Agents IA', 'Intégrations d’API', 'Développement assisté par IA', 'Claude Code', 'Cursor', 'MCP'],
   },
   { title: 'Cloud & DevOps' },
   {

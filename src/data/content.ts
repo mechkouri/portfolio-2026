@@ -96,7 +96,7 @@ export const services: Service[] = [
     kicker: '01 // Web Apps',
     title: 'Full-Stack Development',
     description: 'Responsive web applications built with React, Next.js, and TypeScript, from the interface to the API.',
-    tech: ['React', 'Next.js', 'JavaScript', 'TypeScript', 'Tailwind CSS', 'Node.js'],
+    tech: ['React', 'Next.js', 'JavaScript', 'TypeScript', 'Tailwind CSS', 'Node.js', 'FastAPI', 'REST APIs', 'PostgreSQL', 'MySQL', 'MongoDB'],
   },
   {
     icon: AppWindow,
@@ -446,7 +446,7 @@ export const techCategories: { icon: LucideIcon; accent: Accent; title: string; 
     icon: Bot,
     accent: 'emerald',
     title: 'Automation & AI',
-    items: ['n8n', 'Make.com', 'Webhooks', 'AI Agents', 'API Integrations', 'AI-assisted Development', 'MCP'],
+    items: ['n8n', 'Make.com', 'Webhooks', 'AI Agents', 'API Integrations', 'AI-assisted Development', 'Claude Code', 'Cursor', 'MCP'],
   },
   {
     icon: Cloud,
@@ -499,7 +499,7 @@ export const experience: TimelineEntry[] = [
       'Connect websites and services through APIs and webhooks.',
     ],
     pointTech: [
-      ['React', 'Next.js', 'TypeScript', 'JavaScript', 'HTML5', 'CSS3', 'Tailwind CSS', 'Framer Motion', 'Node.js', 'FastAPI', 'REST APIs', 'PostgreSQL', 'MySQL', 'MongoDB', 'Git', 'GitHub Actions', 'Vercel', 'Cloudflare', 'Figma', 'Claude Code', 'Cursor'],
+      [],
       ['WordPress', 'Elementor', 'WooCommerce'],
       ['PHP'],
       [],
