@@ -106,6 +106,14 @@ const frWorkflows: Overlay<(typeof base.workflows)[number]> = [
 const frProjects: Overlay<base.Project> = [
   // keep in the same order as the projects in data/content.ts (featured first, then the rest)
   {
+    imageAlt: 'AI Content Hub : couverture présentant le flux de contenu, au-dessus d’une capture pleine page de l’éditeur d’articles',
+    category: 'SaaS // Contenu IA & SEO',
+    title: 'AI Content Hub — SaaS de contenu multilingue',
+    description:
+      'SaaS full-stack qui transforme une seule source (texte, PDF, DOCX ou URL) en faits vérifiés, puis en articles SEO et publications sociales en français, arabe et anglais. Relecture et validation en équipe, planification et publication en un clic sur des sites (signature HMAC), WordPress, Facebook, Instagram et LinkedIn, avec environ 1 180 tests d’API automatisés.',
+    tags: ['Next.js', 'NestJS', 'TypeScript', 'PostgreSQL', 'Prisma', 'OpenRouter', 'Cloudflare AI'],
+  },
+  {
     imageAlt: 'Capture pleine page du site de la conférence internationale SWSM 2026',
     category: 'Site d’événement // Conférence',
     title: 'IWA SWSM 2026 — Site d’une conférence internationale',

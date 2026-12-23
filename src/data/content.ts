@@ -181,6 +181,19 @@ export interface Project {
 /** The first three slides: the projects with the most to say. */
 export const featuredProjects: Project[] = [
   {
+    label: 'AI Content Hub',
+    url: 'https://ai-content-hub-app.netlify.app',
+    image: '/images/projects/ai-content-hub.webp',
+    imageAlt: 'AI Content Hub: cover with the content workflow, above a full-page screenshot of the article editor',
+    accent: 'indigo',
+    category: 'SaaS // AI Content & SEO',
+    title: 'AI Content Hub — Multilingual Content SaaS',
+    description:
+      'Full-stack SaaS that turns one input (text, PDF, DOCX or URL) into verified facts, then SEO articles and social posts in French, Arabic and English. Team review and approval, scheduling and one-click publishing to websites (HMAC-signed), WordPress, Facebook, Instagram and LinkedIn, with about 1,180 automated API tests.',
+    tags: ['Next.js', 'NestJS', 'TypeScript', 'PostgreSQL', 'Prisma', 'OpenRouter', 'Cloudflare AI'],
+    siteIcon: 'code',
+  },
+  {
     label: 'SWSM 2026',
     url: 'https://iwa-swsm2026.org',
     image: '/images/projects/swsm.webp',
