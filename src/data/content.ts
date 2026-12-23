@@ -477,13 +477,13 @@ export interface TimelineEntry {
   /** Logo artwork sits on a dark background. */
   logoDark?: boolean;
   points?: string[];
-  /** Technologies used in this role, shown as tags. */
-  tech?: string[];
+  /** Technologies shown as tags under the matching point (same order as `points`). */
+  pointTech?: string[][];
 }
 
 export const experience: TimelineEntry[] = [
   {
-    role: 'Full-Stack Developer · Web Applications · WordPress · SEO',
+    role: 'Full-Stack Developer · WordPress · SEO · Automation',
     org: 'Infinit Deals',
     badge: 'ID',
     logo: '/images/logos/opensystemes.webp',
@@ -498,13 +498,13 @@ export const experience: TimelineEntry[] = [
       'Automate content work with Make.com and n8n: SEO blog creation and publishing, and social media posts.',
       'Connect websites and services through APIs and webhooks.',
     ],
-    tech: [
-      'React', 'Next.js', 'TypeScript', 'JavaScript', 'HTML5', 'CSS3', 'Tailwind CSS', 'Framer Motion',
-      'Node.js', 'FastAPI', 'REST APIs', 'PostgreSQL', 'MySQL', 'MongoDB',
-      'WordPress', 'Elementor', 'WooCommerce', 'PHP',
-      'n8n', 'Make.com', 'Webhooks',
-      'Git', 'GitHub Actions', 'Vercel', 'Cloudflare', 'Figma',
-      'Claude Code', 'Cursor', 'MCP',
+    pointTech: [
+      ['React', 'Next.js', 'TypeScript', 'JavaScript', 'HTML5', 'CSS3', 'Tailwind CSS', 'Framer Motion', 'Node.js', 'FastAPI', 'REST APIs', 'PostgreSQL', 'MySQL', 'MongoDB', 'Git', 'GitHub Actions', 'Vercel', 'Cloudflare', 'Figma', 'Claude Code', 'Cursor'],
+      ['WordPress', 'Elementor', 'WooCommerce'],
+      ['PHP'],
+      [],
+      ['Make.com', 'n8n'],
+      ['Webhooks', 'MCP'],
     ],
   },
   {

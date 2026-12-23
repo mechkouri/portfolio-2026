@@ -34,7 +34,7 @@ export function buildKnowledge(): string {
   const timeline = (entries: typeof c.experience) =>
     entries
       .map((e) =>
-        [`### ${e.role} — ${e.org}`, [e.period, e.place, e.note].filter(Boolean).join(' · '), e.points ? list(e.points) : '', e.tech ? `Technologies: ${e.tech.join(', ')}` : '']
+        [`### ${e.role} — ${e.org}`, [e.period, e.place, e.note].filter(Boolean).join(' · '), e.points ? list(e.points) : '', e.pointTech ? `Technologies: ${e.pointTech.flat().join(', ')}` : '']
           .filter(Boolean)
           .join('\n'),
       )

@@ -258,7 +258,7 @@ const frTech: Overlay<(typeof base.techCategories)[number]> = [
 
 const frExperience: Overlay<base.TimelineEntry> = [
   {
-    role: 'Développeur Full-Stack · Applications web · WordPress · SEO',
+    role: 'Développeur Full-Stack · WordPress · SEO · Automatisation',
     period: 'Juin 2024 — Nov. 2026',
     place: 'Maroc · À distance',
     points: [

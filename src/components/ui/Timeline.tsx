@@ -29,19 +29,21 @@ function Milestone({ entry, index }: { entry: TimelineEntry; index: number }) {
           {entry.note && <p className="mt-3 text-sm text-slate-600">{entry.note}</p>}
           {entry.points && (
             <ul className="mt-4 space-y-3 text-sm leading-relaxed text-slate-600">
-              {entry.points.map((point) => (
+              {entry.points.map((point, i) => (
                 <li key={point} className="flex items-start gap-2.5">
                   <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-indigo-600" />
-                  <span>{point}</span>
-                </li>
-              ))}
-            </ul>
-          )}
-          {entry.tech && (
-            <ul className="mt-5 flex flex-wrap gap-1.5 border-t border-slate-200 pt-4 font-mono text-[11px] text-slate-600">
-              {entry.tech.map((name) => (
-                <li key={name}>
-                  <Tag>{name}</Tag>
+                  <div>
+                    <span>{point}</span>
+                    {!!entry.pointTech?.[i]?.length && (
+                      <ul className="mt-2 flex flex-wrap gap-1.5 font-mono text-[11px] leading-normal">
+                        {entry.pointTech[i].map((name) => (
+                          <li key={name}>
+                            <Tag>{name}</Tag>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
                 </li>
               ))}
             </ul>
