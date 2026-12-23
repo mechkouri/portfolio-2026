@@ -477,11 +477,13 @@ export interface TimelineEntry {
   /** Logo artwork sits on a dark background. */
   logoDark?: boolean;
   points?: string[];
+  /** Technologies used in this role, shown as tags. */
+  tech?: string[];
 }
 
 export const experience: TimelineEntry[] = [
   {
-    role: 'Full-Stack Developer · WordPress · SEO · Automation',
+    role: 'Full-Stack Developer · Web Applications · WordPress · SEO',
     org: 'Infinit Deals',
     badge: 'ID',
     logo: '/images/logos/opensystemes.webp',
@@ -489,11 +491,20 @@ export const experience: TimelineEntry[] = [
     place: 'Morocco · Remote',
     accent: 'indigo',
     points: [
+      'Develop web applications full-stack: React and Next.js interfaces, Node.js and FastAPI back ends, REST APIs, authentication and databases.',
       'Build WordPress websites from professional themes or from scratch with Elementor, adding custom code where a theme falls short.',
-      'Develop WordPress plugins and custom features, and build and maintain web applications.',
+      'Develop WordPress plugins and custom features.',
       'Handle on-page and off-page SEO, plus speed, Core Web Vitals, security, and ongoing maintenance.',
       'Automate content work with Make.com and n8n: SEO blog creation and publishing, and social media posts.',
       'Connect websites and services through APIs and webhooks.',
+    ],
+    tech: [
+      'React', 'Next.js', 'TypeScript', 'JavaScript', 'HTML5', 'CSS3', 'Tailwind CSS', 'Framer Motion',
+      'Node.js', 'FastAPI', 'REST APIs', 'PostgreSQL', 'MySQL', 'MongoDB',
+      'WordPress', 'Elementor', 'WooCommerce', 'PHP',
+      'n8n', 'Make.com', 'Webhooks',
+      'Git', 'GitHub Actions', 'Vercel', 'Cloudflare', 'Figma',
+      'Claude Code', 'Cursor', 'MCP',
     ],
   },
   {

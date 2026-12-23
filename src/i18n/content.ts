@@ -258,12 +258,13 @@ const frTech: Overlay<(typeof base.techCategories)[number]> = [
 
 const frExperience: Overlay<base.TimelineEntry> = [
   {
-    role: 'Développeur Full-Stack · WordPress · SEO · Automatisation',
+    role: 'Développeur Full-Stack · Applications web · WordPress · SEO',
     period: 'Juin 2024 — Nov. 2026',
     place: 'Maroc · À distance',
     points: [
+      'Je développe des applications web full-stack : interfaces React et Next.js, back-end Node.js et FastAPI, APIs REST, authentification et bases de données.',
       'Je crée des sites WordPress à partir de thèmes professionnels ou de zéro avec Elementor, en ajoutant du code sur mesure quand un thème ne suffit pas.',
-      'Je développe des plugins et des fonctionnalités WordPress sur mesure, et je construis et maintiens des applications web.',
+      'Je développe des plugins et des fonctionnalités WordPress sur mesure.',
       'Je m’occupe du SEO on-page et off-page, ainsi que de la vitesse, des Core Web Vitals, de la sécurité et de la maintenance continue.',
       'J’automatise la production de contenu avec Make.com et n8n : création et publication d’articles de blog SEO, et publications sur les réseaux sociaux.',
       'Je connecte sites web et services via des APIs et des webhooks.',
