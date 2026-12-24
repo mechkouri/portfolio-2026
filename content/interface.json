@@ -1,0 +1,672 @@
+{
+  "meta": {
+    "title": {
+      "en": "Said Mechkouri — Full-Stack Developer · WordPress · SEO & Automation",
+      "fr": "Said Mechkouri — Développeur Full-Stack · WordPress · SEO & Automatisation"
+    },
+    "description": {
+      "en": "Full-stack developer in Morocco. I build React and Next.js apps, WordPress websites, technical SEO, and n8n & Make.com automations.",
+      "fr": "Développeur full-stack au Maroc. Je crée des applications React et Next.js, des sites WordPress, du SEO technique et des automatisations n8n & Make.com."
+    },
+    "ogTitle": {
+      "en": "Said Mechkouri — Full-Stack Developer",
+      "fr": "Said Mechkouri — Développeur Full-Stack"
+    },
+    "ogDescription": {
+      "en": "Websites, web apps, and the automations behind them. React, Next.js, WordPress, SEO, n8n & Make.com.",
+      "fr": "Sites web, applications web et les automatisations qui vont avec. React, Next.js, WordPress, SEO, n8n & Make.com."
+    }
+  },
+  "header": {
+    "skip": {
+      "en": "Skip to content",
+      "fr": "Aller au contenu"
+    },
+    "backToTopNamed": {
+      "en": "{name} — back to top",
+      "fr": "{name} — retour en haut"
+    },
+    "primary": {
+      "en": "Primary",
+      "fr": "Principale"
+    },
+    "mobile": {
+      "en": "Mobile",
+      "fr": "Mobile"
+    },
+    "openMenu": {
+      "en": "Open menu",
+      "fr": "Ouvrir le menu"
+    },
+    "closeMenu": {
+      "en": "Close menu",
+      "fr": "Fermer le menu"
+    },
+    "available": {
+      "en": "Available for projects",
+      "fr": "Disponible pour des projets"
+    },
+    "contact": {
+      "en": "Contact",
+      "fr": "Contact"
+    },
+    "language": {
+      "en": "Language",
+      "fr": "Langue"
+    },
+    "themeToDark": {
+      "en": "Switch to dark mode",
+      "fr": "Passer en mode sombre"
+    },
+    "themeToLight": {
+      "en": "Switch to light mode",
+      "fr": "Passer en mode clair"
+    }
+  },
+  "footer": {
+    "tagline": {
+      "en": "Websites, web apps, and automations, built in {place}.",
+      "fr": "Sites web, applications web et automatisations, conçus au {place}."
+    },
+    "sections": {
+      "en": "Sections",
+      "fr": "Sections"
+    },
+    "elsewhere": {
+      "en": "Elsewhere",
+      "fr": "Ailleurs"
+    },
+    "email": {
+      "en": "Email",
+      "fr": "E-mail"
+    },
+    "newTab": {
+      "en": "(opens in a new tab)",
+      "fr": "(s’ouvre dans un nouvel onglet)"
+    },
+    "footerNav": {
+      "en": "Footer",
+      "fr": "Pied de page"
+    }
+  },
+  "backToTop": {
+    "en": "Back to top",
+    "fr": "Retour en haut"
+  },
+  "telemetry": {
+    "label": {
+      "en": "TELEMETRY",
+      "fr": "TÉLÉMÉTRIE"
+    },
+    "aria": {
+      "en": "Page progress",
+      "fr": "Progression de la page"
+    },
+    "current": {
+      "en": " (current section)",
+      "fr": " (section actuelle)"
+    },
+    "home": {
+      "en": "Home",
+      "fr": "Accueil"
+    }
+  },
+  "hero": {
+    "watermark": {
+      "en": "DEVELOPER // AUTOMATION",
+      "fr": "DÉVELOPPEUR // AUTOMATISATION"
+    },
+    "since": {
+      "en": "• BUILDING FOR THE WEB SINCE 2021",
+      "fr": "• AU SERVICE DU WEB DEPUIS 2021"
+    },
+    "tagsPill": {
+      "en": "WORDPRESS · SEO · AUTOMATION",
+      "fr": "WORDPRESS · SEO · AUTOMATISATION"
+    },
+    "openToProjects": {
+      "en": "OPEN TO NEW PROJECTS",
+      "fr": "OUVERT À DE NOUVEAUX PROJETS"
+    },
+    "basedIn": {
+      "en": "Based in {place}",
+      "fr": "Basé au {place}"
+    },
+    "coreStack": {
+      "en": "Core stack",
+      "fr": "Stack principale"
+    },
+    "intro": {
+      "en": "AI writes code fast. I make sure it’s the right code. Websites, web apps, and automations built on real engineering: React and Next.js, WordPress, n8n and Make.com.",
+      "fr": "L’IA écrit du code vite. Je m’assure que c’est le bon code. Sites, applications web et automatisations bâtis sur de vraies bases d’ingénierie : React et Next.js, WordPress, n8n et Make.com."
+    },
+    "viewProjects": {
+      "en": "View Projects",
+      "fr": "Voir les projets"
+    },
+    "contactMe": {
+      "en": "Contact Me",
+      "fr": "Me contacter"
+    },
+    "workOnAria": {
+      "en": "What I work on",
+      "fr": "Mes domaines d’intervention"
+    },
+    "workOn": {
+      "en": "WHAT I WORK ON",
+      "fr": "MES DOMAINES"
+    },
+    "available": {
+      "en": "AVAILABLE",
+      "fr": "DISPONIBLE"
+    },
+    "ribbon": {
+      "en": "{place} · Open to freelance projects and collaborations",
+      "fr": "{place} · Ouvert aux missions freelance et aux collaborations"
+    },
+    "keyTech": {
+      "en": "Key technologies",
+      "fr": "Technologies clés"
+    },
+    "portraitAlt": {
+      "en": "{name} at a desk, with code on the monitor behind",
+      "fr": "{name} à son bureau, avec du code sur l’écran derrière lui"
+    },
+    "badge": {
+      "aria": {
+        "en": "Interactive badge. Drag it to make it swing, tap or press Enter to turn it over.",
+        "fr": "Badge interactif. Faites-le glisser pour le balancer, touchez-le ou appuyez sur Entrée pour le retourner."
+      },
+      "tag": {
+        "en": "Portfolio 2026",
+        "fr": "Portfolio 2026"
+      },
+      "hint": {
+        "en": "Drag me · tap to flip",
+        "fr": "Glisse-moi · touche pour retourner"
+      },
+      "flip": {
+        "en": "Flip the badge",
+        "fr": "Retourner le badge"
+      },
+      "backTitle": {
+        "en": "Let’s work together",
+        "fr": "Travaillons ensemble"
+      },
+      "backText": {
+        "en": "Websites, web apps and automations. Write to me or find me here.",
+        "fr": "Sites web, applications et automatisations. Écrivez-moi ou retrouvez-moi ici."
+      },
+      "backHint": {
+        "en": "Tap to flip back",
+        "fr": "Touchez pour retourner"
+      }
+    }
+  },
+  "work": {
+    "heading": {
+      "en": "A selection of things I’ve built.",
+      "fr": "Une sélection de ce que j’ai réalisé."
+    },
+    "intro": {
+      "en": "Websites, stores, and apps I’ve worked on. Slide through them, and hover a card to scroll the full page.",
+      "fr": "Des sites, des boutiques et des applications sur lesquels j’ai travaillé. Faites défiler, et survolez une carte pour parcourir la page entière."
+    },
+    "viewProject": {
+      "en": "View Project",
+      "fr": "Voir le projet"
+    },
+    "similar": {
+      "en": "Need something similar?",
+      "fr": "Un besoin similaire ?"
+    },
+    "technologies": {
+      "en": "Technologies",
+      "fr": "Technologies"
+    },
+    "carousel": {
+      "en": "Selected projects",
+      "fr": "Projets sélectionnés"
+    },
+    "track": {
+      "en": "Projects. Scroll sideways, drag, or use the left, right, Home and End keys.",
+      "fr": "Projets. Faites défiler latéralement, glissez, ou utilisez les flèches gauche et droite, Début et Fin."
+    },
+    "prev": {
+      "en": "Previous project",
+      "fr": "Projet précédent"
+    },
+    "next": {
+      "en": "Next project",
+      "fr": "Projet suivant"
+    },
+    "slide": {
+      "en": "{i} of {n}",
+      "fr": "{i} sur {n}"
+    },
+    "showingMany": {
+      "en": "Showing projects {a} to {b} of {n}",
+      "fr": "Projets {a} à {b} sur {n}"
+    },
+    "showingOne": {
+      "en": "Showing project {a} of {n}",
+      "fr": "Projet {a} sur {n}"
+    },
+    "chooseStart": {
+      "en": "Choose where to start",
+      "fr": "Choisir le point de départ"
+    },
+    "goTo": {
+      "en": "Go to project {i}: {title}",
+      "fr": "Aller au projet {i} : {title}"
+    }
+  },
+  "experience": {
+    "heading": {
+      "en": "Work experience.",
+      "fr": "Expérience professionnelle."
+    },
+    "intro": {
+      "en": "Internships, agencies, and a full-stack role at Infinit Deals.",
+      "fr": "Des stages, des agences, et un poste full-stack chez Infinit Deals."
+    }
+  },
+  "ai": {
+    "heading": {
+      "en": [
+        "Anyone can prompt an AI.",
+        "Few can tell if the result is right."
+      ],
+      "fr": [
+        "N’importe qui peut écrire un prompt.",
+        "Peu savent dire si le résultat est bon."
+      ]
+    },
+    "short": {
+      "alone": {
+        "en": "AI alone",
+        "fr": "IA seule"
+      },
+      "engineer": {
+        "en": "AI + engineer",
+        "fr": "IA + ingénieur"
+      }
+    },
+    "intro": {
+      "en": "AI tools are great at producing a first version fast. What decides whether a product holds up is everything around it: the structure, the edge cases, the security, the speed, and how it shows up on Google. I’ve been building for the web since 2021, so I know how each piece works without the AI. I use AI the way an experienced developer uses a very fast assistant: quickly, and with every line reviewed.",
+      "fr": "Les outils d’IA produisent très vite une première version. Ce qui décide si un produit tient la route, c’est tout ce qui l’entoure : la structure, les cas limites, la sécurité, la vitesse, et la façon dont il apparaît sur Google. Je construis pour le web depuis 2021, donc je sais comment chaque brique fonctionne sans l’IA. J’utilise l’IA comme un développeur expérimenté utilise un assistant très rapide : vite, et avec chaque ligne relue."
+    },
+    "aiAlone": {
+      "en": "A typical AI-only build",
+      "fr": "Un projet typique 100 % IA"
+    },
+    "withMe": {
+      "en": "AI, directed by an engineer",
+      "fr": "L’IA, pilotée par un ingénieur"
+    },
+    "rows": [
+      {
+        "topic": {
+          "en": "Architecture",
+          "fr": "Architecture"
+        },
+        "ai": {
+          "en": "Grows file by file, with no plan behind it.",
+          "fr": "Grandit fichier après fichier, sans plan derrière."
+        },
+        "me": {
+          "en": "Structure and data model decided first, so the project can keep growing.",
+          "fr": "Structure et modèle de données décidés d’abord, pour que le projet puisse continuer à grandir."
+        }
+      },
+      {
+        "topic": {
+          "en": "Security",
+          "fr": "Sécurité"
+        },
+        "ai": {
+          "en": "Works in the demo. Authentication, validation and secrets are easy to miss.",
+          "fr": "Fonctionne en démo. Authentification, validation et secrets sont facilement oubliés."
+        },
+        "me": {
+          "en": "Authentication, input validation and secrets handled on purpose, not by luck.",
+          "fr": "Authentification, validation des entrées et secrets traités volontairement, pas par chance."
+        }
+      },
+      {
+        "topic": {
+          "en": "Performance",
+          "fr": "Performance"
+        },
+        "ai": {
+          "en": "Heavy pages and unoptimised images are common.",
+          "fr": "Pages lourdes et images non optimisées sont fréquentes."
+        },
+        "me": {
+          "en": "Core Web Vitals measured and fixed: images, loading, bundle size.",
+          "fr": "Core Web Vitals mesurés et corrigés : images, chargement, taille du bundle."
+        }
+      },
+      {
+        "topic": {
+          "en": "SEO",
+          "fr": "SEO"
+        },
+        "ai": {
+          "en": "Looks good, but search engines may never find it.",
+          "fr": "Joli à regarder, mais les moteurs de recherche risquent de ne jamais le trouver."
+        },
+        "me": {
+          "en": "Technical SEO built in: structure, metadata, indexing, Search Console.",
+          "fr": "SEO technique intégré : structure, métadonnées, indexation, Search Console."
+        }
+      },
+      {
+        "topic": {
+          "en": "Integrations",
+          "fr": "Intégrations"
+        },
+        "ai": {
+          "en": "Breaks when an API or webhook behaves differently than the prompt assumed.",
+          "fr": "Casse quand une API ou un webhook se comporte autrement que prévu par le prompt."
+        },
+        "me": {
+          "en": "The unhappy paths are tested, and I know how to debug them.",
+          "fr": "Les cas d’échec sont testés, et je sais les déboguer."
+        }
+      },
+      {
+        "topic": {
+          "en": "Maintenance",
+          "fr": "Maintenance"
+        },
+        "ai": {
+          "en": "A month later, nobody understands the code.",
+          "fr": "Un mois plus tard, personne ne comprend le code."
+        },
+        "me": {
+          "en": "Readable, consistent code that your team can take over.",
+          "fr": "Un code lisible et cohérent, que votre équipe peut reprendre."
+        }
+      }
+    ],
+    "stepsTitle": {
+      "en": "How I work with AI",
+      "fr": "Comment je travaille avec l’IA"
+    },
+    "steps": [
+      {
+        "title": {
+          "en": "Plan",
+          "fr": "Cadrer"
+        },
+        "text": {
+          "en": "I define the architecture, data, and scope before any code is generated.",
+          "fr": "Je définis l’architecture, les données et le périmètre avant qu’une ligne de code soit générée."
+        }
+      },
+      {
+        "title": {
+          "en": "Build fast",
+          "fr": "Construire vite"
+        },
+        "text": {
+          "en": "AI drafts and prototypes. I steer it with precise instructions and context.",
+          "fr": "L’IA rédige et prototype. Je la guide avec des consignes et un contexte précis."
+        }
+      },
+      {
+        "title": {
+          "en": "Review",
+          "fr": "Relire"
+        },
+        "text": {
+          "en": "I read, test, and fix what it produced. Nothing ships unread.",
+          "fr": "Je lis, teste et corrige ce qu’elle a produit. Rien n’est livré sans relecture."
+        }
+      },
+      {
+        "title": {
+          "en": "Harden & ship",
+          "fr": "Consolider & livrer"
+        },
+        "text": {
+          "en": "Security, speed, SEO, deployment, and a clean handover.",
+          "fr": "Sécurité, vitesse, SEO, déploiement et passation propre."
+        }
+      }
+    ],
+    "cta": {
+      "en": "Started something with AI and it’s not quite right? Send it over. I’ll review it, fix what matters, and tell you honestly what is worth keeping.",
+      "fr": "Vous avez commencé un projet avec l’IA et ce n’est pas tout à fait ça ? Envoyez-le-moi. Je le relis, je corrige l’essentiel et je vous dis honnêtement ce qui vaut la peine d’être gardé."
+    },
+    "ctaButton": {
+      "en": "Get a project review",
+      "fr": "Demander une revue de projet"
+    }
+  },
+  "services": {
+    "heading": {
+      "en": "What you can hire me for.",
+      "fr": "Ce pour quoi vous pouvez me confier vos projets."
+    },
+    "intro": {
+      "en": "Pick one, or combine a few. Most projects need more than one.",
+      "fr": "Choisissez un service, ou combinez-en plusieurs. La plupart des projets en demandent plus d’un."
+    },
+    "tech": {
+      "en": "technologies",
+      "fr": "technologies"
+    }
+  },
+  "automation": {
+    "heading": {
+      "en": [
+        "If you do it every week,",
+        "it should run on its own."
+      ],
+      "fr": [
+        "Si vous le faites chaque semaine,",
+        "cela devrait tourner tout seul."
+      ]
+    },
+    "intro": {
+      "en": "Most businesses run on a stack of tools that don’t talk to each other. I connect them with n8n and Make.com: content, SEO tasks, leads, notifications, and data syncs. I add AI where it saves time, not just because I can.",
+      "fr": "La plupart des entreprises fonctionnent avec une pile d’outils qui ne communiquent pas entre eux. Je les relie avec n8n et Make.com : contenu, tâches SEO, leads, notifications et synchronisation de données. J’ajoute l’IA là où elle fait gagner du temps, pas simplement parce que c’est possible."
+    },
+    "chips": {
+      "en": [
+        "n8n",
+        "Make.com",
+        "APIs",
+        "Webhooks",
+        "AI-assisted workflows"
+      ],
+      "fr": [
+        "n8n",
+        "Make.com",
+        "APIs",
+        "Webhooks",
+        "Workflows assistés par IA"
+      ]
+    },
+    "diagramTitle": {
+      "en": "From trigger to result: Trigger → Process → AI → Integration → Action",
+      "fr": "Du déclencheur au résultat : Déclencheur → Traitement → IA → Intégration → Action"
+    },
+    "diagramTag": {
+      "en": "N8N · MAKE.COM",
+      "fr": "N8N · MAKE.COM"
+    },
+    "diagramText": {
+      "en": "A workflow can start from a form, spreadsheet, API, webhook, or scheduled event — then automatically process data, use AI when needed, update systems, and deliver the final result.",
+      "fr": "Un workflow peut démarrer depuis un formulaire, un tableur, une API, un webhook ou un événement planifié — puis traiter automatiquement les données, faire appel à l’IA si besoin, mettre à jour vos systèmes et livrer le résultat final."
+    },
+    "node": {
+      "en": "NODE",
+      "fr": "ÉTAPE"
+    },
+    "examples": {
+      "en": "Examples of workflows I build",
+      "fr": "Exemples de workflows que je construis"
+    },
+    "steps": {
+      "en": "{title} steps",
+      "fr": "Étapes : {title}"
+    },
+    "cta": {
+      "en": "Tired of a task you do every week? Tell me about it. There’s a good chance it can run on its own.",
+      "fr": "Une tâche répétitive chaque semaine ? Parlez-m’en. Il y a de bonnes chances qu’elle puisse tourner toute seule."
+    },
+    "ctaButton": {
+      "en": "Plan An Automation",
+      "fr": "Planifier une automatisation"
+    }
+  },
+  "about": {
+    "heading": {
+      "en": [
+        "I care about the details",
+        "you’d notice if they were missing."
+      ],
+      "fr": [
+        "Je soigne les détails",
+        "que vous remarqueriez s’ils manquaient."
+      ]
+    },
+    "p1": {
+      "en": "I’m Said, a full-stack developer based in {place}. My work moves between code, WordPress, SEO, and automation. I like clean interfaces, tricky bugs, and wiring tools together so nobody has to do the same task twice.",
+      "fr": "Je suis Said, développeur full-stack basé au {place}. Mon travail navigue entre code, WordPress, SEO et automatisation. J’aime les interfaces propres, les bugs retors, et relier les outils entre eux pour que personne n’ait à faire deux fois la même tâche."
+    },
+    "p2": {
+      "en": "I studied software engineering in Marrakech and Essaouira, then went through the ALX program. Since then I’ve worked in agencies and alongside product teams, so I’m comfortable on both sides: the code, and the business that depends on it.",
+      "fr": "J’ai étudié le génie logiciel à Marrakech et à Essaouira, puis suivi le programme ALX. Depuis, j’ai travaillé en agence et aux côtés d’équipes produit, donc je suis à l’aise des deux côtés : le code, et le métier qui en dépend."
+    },
+    "p3": {
+      "en": "These days a big part of my workflow is AI-assisted development: using AI to prototype, debug, and iterate quickly. It makes me faster. It doesn’t make the decisions. Architecture and code quality are still on me.",
+      "fr": "Aujourd’hui, une grande partie de mon workflow repose sur le développement assisté par IA : j’utilise l’IA pour prototyper, déboguer et itérer rapidement. Elle me rend plus rapide. Elle ne prend pas les décisions. L’architecture et la qualité du code restent de ma responsabilité."
+    },
+    "approach": {
+      "en": "My approach",
+      "fr": "Mon approche"
+    },
+    "quote": {
+      "en": "Build fast. Automate more. Keep it simple.",
+      "fr": "Construire vite. Automatiser davantage. Rester simple."
+    },
+    "portraitAlt": {
+      "en": "Portrait of {name}",
+      "fr": "Portrait de {name}"
+    }
+  },
+  "skills": {
+    "heading": {
+      "en": "What I work with.",
+      "fr": "Avec quoi je travaille."
+    },
+    "intro": {
+      "en": "Grouped by what each tool is for.",
+      "fr": "Regroupés selon l’usage de chaque outil."
+    }
+  },
+  "education": {
+    "heading": {
+      "en": "Where I studied.",
+      "fr": "Où j’ai étudié."
+    }
+  },
+  "contact": {
+    "heading": {
+      "en": [
+        "Let’s work",
+        "together!"
+      ],
+      "fr": [
+        "Travaillons",
+        "ensemble !"
+      ]
+    },
+    "intro": {
+      "en": "Need a website, a web app, better SEO, or a workflow that stops eating your week? Send me a short message about what you’re working on. Recruiters are welcome too.",
+      "fr": "Besoin d’un site web, d’une application web, d’un meilleur SEO ou d’un workflow qui arrête de dévorer votre semaine ? Envoyez-moi un court message sur votre projet. Les recruteurs sont les bienvenus aussi."
+    },
+    "openTo": {
+      "en": "Open to",
+      "fr": "Ouvert à"
+    },
+    "openToItems": {
+      "en": [
+        "Freelance projects",
+        "Collaborations"
+      ],
+      "fr": [
+        "Missions freelance",
+        "Collaborations"
+      ]
+    },
+    "linkedin": {
+      "en": "LinkedIn: {name}",
+      "fr": "LinkedIn : {name}"
+    },
+    "github": {
+      "en": "GitHub: Mechkouri",
+      "fr": "GitHub : Mechkouri"
+    },
+    "portfolio": {
+      "en": "Portfolio: mechkouri.netlify.app",
+      "fr": "Portfolio : mechkouri.netlify.app"
+    },
+    "honeypot": {
+      "en": "Don’t fill this out: ",
+      "fr": "Ne pas remplir : "
+    },
+    "name": {
+      "en": "Your Name",
+      "fr": "Votre nom"
+    },
+    "namePh": {
+      "en": "Your name",
+      "fr": "Votre nom"
+    },
+    "email": {
+      "en": "Your Email",
+      "fr": "Votre e-mail"
+    },
+    "emailPh": {
+      "en": "hello@example.com",
+      "fr": "bonjour@exemple.com"
+    },
+    "message": {
+      "en": "Your Message",
+      "fr": "Votre message"
+    },
+    "messagePh": {
+      "en": "What are you building, and when do you need it?",
+      "fr": "Que construisez-vous, et pour quand en avez-vous besoin ?"
+    },
+    "sending": {
+      "en": "Sending…",
+      "fr": "Envoi…"
+    },
+    "send": {
+      "en": "Send Message",
+      "fr": "Envoyer le message"
+    },
+    "sent": {
+      "en": "Thank you! Your message has been sent.",
+      "fr": "Merci ! Votre message a bien été envoyé."
+    },
+    "error": {
+      "en": "Something went wrong. Please reach out on LinkedIn instead.",
+      "fr": "Une erreur s’est produite. Contactez-moi plutôt sur LinkedIn."
+    },
+    "returnTop": {
+      "en": "[ Return to top ]",
+      "fr": "[ Retour en haut ]"
+    },
+    "newTab": {
+      "en": "(opens in a new tab)",
+      "fr": "(s’ouvre dans un nouvel onglet)"
+    }
+  }
+}

@@ -1,3 +1,4 @@
+import { images } from '../../data/content';
 import { ArrowUpRight } from 'lucide-react';
 import { useLang } from '../../i18n/LangProvider';
 
@@ -17,7 +18,7 @@ export function Footer() {
           <div className="max-w-xs">
             <a href="#top" aria-label={t.header.backToTopNamed(site.name)} className="inline-flex items-center gap-2.5">
               <span className="flex items-center justify-center rounded-lg bg-slate-900 p-1.5">
-                <img src="/images/logo.png" alt="" width={200} height={142} loading="lazy" className="h-5 w-auto brightness-0 invert" />
+                <img src={images.logo} alt="" width={200} height={142} loading="lazy" className="h-5 w-auto brightness-0 invert" />
               </span>
               <span className="font-display text-base font-bold tracking-wide text-slate-900">{site.name}</span>
             </a>

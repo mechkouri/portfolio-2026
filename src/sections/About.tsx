@@ -1,3 +1,4 @@
+import { images } from '../data/content';
 import { motion, useReducedMotion } from 'motion/react';
 import { Feather, Repeat2, Zap, type LucideIcon } from 'lucide-react';
 import { useLang } from '../i18n/LangProvider';
@@ -67,7 +68,7 @@ export function About() {
               <div className="relative rounded-[1.75rem] bg-gradient-to-br from-indigo-500 to-cyan-400 p-[2px] shadow-xl shadow-indigo-500/15">
                 <div className="overflow-hidden rounded-[calc(1.75rem-2px)] bg-white">
                   <img
-                    src="/images/portrait-office.webp"
+                    src={images.portraitOffice}
                     alt={t.about.portraitAlt(site.name)}
                     width={512}
                     height={512}

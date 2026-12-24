@@ -1,0 +1,148 @@
+{
+  "items": [
+    {
+      "icon": "CodeXml",
+      "accent": "indigo",
+      "kicker": {
+        "en": "01 // Web Apps",
+        "fr": "01 // Applications web"
+      },
+      "title": {
+        "en": "Full-Stack Development",
+        "fr": "Développement Full-Stack"
+      },
+      "description": {
+        "en": "Responsive web applications built with React, Next.js, and TypeScript, from the interface to the API.",
+        "fr": "Des applications web responsives en React, Next.js et TypeScript, de l’interface jusqu’à l’API."
+      },
+      "tech": {
+        "en": [
+          "React",
+          "Next.js",
+          "JavaScript",
+          "TypeScript",
+          "Tailwind CSS",
+          "Node.js",
+          "FastAPI",
+          "REST APIs",
+          "PostgreSQL",
+          "MySQL",
+          "MongoDB"
+        ],
+        "fr": [
+          "React",
+          "Next.js",
+          "JavaScript",
+          "TypeScript",
+          "Tailwind CSS",
+          "Node.js",
+          "FastAPI",
+          "APIs REST",
+          "PostgreSQL",
+          "MySQL",
+          "MongoDB"
+        ]
+      }
+    },
+    {
+      "icon": "AppWindow",
+      "accent": "sky",
+      "kicker": {
+        "en": "02 // CMS & Websites",
+        "fr": "02 // CMS & sites web"
+      },
+      "title": {
+        "en": "WordPress Development",
+        "fr": "Développement WordPress"
+      },
+      "description": {
+        "en": "Business websites, landing pages, and multilingual sites you can update yourself after launch.",
+        "fr": "Sites vitrines, landing pages et sites multilingues que vous pouvez mettre à jour vous-même après la mise en ligne."
+      },
+      "tech": {
+        "en": [
+          "WordPress",
+          "Elementor",
+          "WooCommerce",
+          "Multilingual sites",
+          "Custom integrations"
+        ],
+        "fr": [
+          "WordPress",
+          "Elementor",
+          "WooCommerce",
+          "Sites multilingues",
+          "Intégrations sur mesure"
+        ]
+      }
+    },
+    {
+      "icon": "TrendingUp",
+      "accent": "emerald",
+      "kicker": {
+        "en": "03 // Search",
+        "fr": "03 // Recherche"
+      },
+      "title": {
+        "en": "SEO",
+        "fr": "SEO"
+      },
+      "description": {
+        "en": "Technical SEO, site structure, indexing, content, and performance, tracked in Search Console and Analytics.",
+        "fr": "SEO technique, structure du site, indexation, contenu et performance, suivis dans Search Console et Analytics."
+      },
+      "tech": {
+        "en": [
+          "Technical SEO",
+          "Site structure",
+          "Content optimization",
+          "Search Console",
+          "Google Analytics"
+        ],
+        "fr": [
+          "SEO technique",
+          "Structure du site",
+          "Optimisation de contenu",
+          "Search Console",
+          "Google Analytics"
+        ]
+      }
+    },
+    {
+      "icon": "MonitorSmartphone",
+      "accent": "amber",
+      "kicker": {
+        "en": "04 // Websites & Funnels",
+        "fr": "04 // Sites & tunnels de vente"
+      },
+      "title": {
+        "en": "Web Development",
+        "fr": "Développement Web"
+      },
+      "description": {
+        "en": "Business websites, landing pages, and sales funnels that work on every screen and are built to convert.",
+        "fr": "Sites vitrines, landing pages et tunnels de vente qui fonctionnent sur tous les écrans et sont conçus pour convertir."
+      },
+      "tech": {
+        "en": [
+          "HTML5",
+          "CSS3",
+          "JavaScript",
+          "jQuery",
+          "ClickFunnels",
+          "System.io",
+          "Responsive design"
+        ],
+        "fr": [
+          "HTML5",
+          "CSS3",
+          "JavaScript",
+          "jQuery",
+          "ClickFunnels",
+          "System.io",
+          "Design responsive"
+        ]
+      }
+    }
+  ]
+}

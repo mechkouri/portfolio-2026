@@ -1,3 +1,4 @@
+import { images } from '../../data/content';
 import { useRef, useState, type PointerEvent } from 'react';
 import { motion, useMotionTemplate, useMotionValue, useSpring, useTransform } from 'motion/react';
 import { useLang } from '../../i18n/LangProvider';
@@ -104,7 +105,7 @@ export function PortraitCard() {
             <span>SM // DEV</span>
           </motion.div>
           <motion.img
-            src="/images/portrait-studio.webp"
+            src={images.portraitStudio}
             alt={t.hero.portraitAlt(site.name)}
             width={512}
             height={341}

@@ -1,5 +1,6 @@
-// Interface strings (labels, buttons, headings, aria text) for every language.
-// Portfolio content (projects, experience, skills...) is localised in ./content.ts.
+// Interface strings (labels, buttons, headings, aria text). The words are in content/interface.json.
+import { files, localize } from '../content/source';
+
 export type Lang = 'en' | 'fr';
 
 export const LANGS: { code: Lang; label: string; name: string }[] = [
@@ -7,346 +8,37 @@ export const LANGS: { code: Lang; label: string; name: string }[] = [
   { code: 'fr', label: 'FR', name: 'Français' },
 ];
 
-const en = {
-  meta: {
-    title: 'Said Mechkouri — Full-Stack Developer · WordPress · SEO & Automation',
-    description:
-      'Full-stack developer in Morocco. I build React and Next.js apps, WordPress websites, technical SEO, and n8n & Make.com automations.',
-    ogTitle: 'Said Mechkouri — Full-Stack Developer',
-    ogDescription: 'Websites, web apps, and the automations behind them. React, Next.js, WordPress, SEO, n8n & Make.com.',
-  },
-  header: {
-    skip: 'Skip to content',
-    backToTopNamed: (name: string) => `${name} — back to top`,
-    primary: 'Primary',
-    mobile: 'Mobile',
-    openMenu: 'Open menu',
-    closeMenu: 'Close menu',
-    available: 'Available for projects',
-    contact: 'Contact',
-    language: 'Language',
-    themeToDark: 'Switch to dark mode',
-    themeToLight: 'Switch to light mode',
-  },
-  footer: {
-    tagline: (place: string) => `Websites, web apps, and automations, built in ${place}.`,
-    sections: 'Sections',
-    elsewhere: 'Elsewhere',
-    email: 'Email',
-    newTab: '(opens in a new tab)',
-    footerNav: 'Footer',
-  },
-  backToTop: 'Back to top',
-  telemetry: {
-    label: 'TELEMETRY',
-    aria: 'Page progress',
-    current: ' (current section)',
-    home: 'Home',
-  },
-  hero: {
-    watermark: 'DEVELOPER // AUTOMATION',
-    since: '• BUILDING FOR THE WEB SINCE 2021',
-    tagsPill: 'WORDPRESS · SEO · AUTOMATION',
-    openToProjects: 'OPEN TO NEW PROJECTS',
-    basedIn: (place: string) => `Based in ${place}`,
-    coreStack: 'Core stack',
-    intro:
-      'AI writes code fast. I make sure it’s the right code. Websites, web apps, and automations built on real engineering: React and Next.js, WordPress, n8n and Make.com.',
-    viewProjects: 'View Projects',
-    contactMe: 'Contact Me',
-    workOnAria: 'What I work on',
-    workOn: 'WHAT I WORK ON',
-    available: 'AVAILABLE',
-    ribbon: (place: string) => `${place} · Open to freelance projects and collaborations`,
-    keyTech: 'Key technologies',
-    portraitAlt: (name: string) => `${name} at a desk, with code on the monitor behind`,
-    badge: {
-      aria: 'Interactive badge. Drag it to make it swing, tap or press Enter to turn it over.',
-      tag: 'Portfolio 2026',
-      hint: 'Drag me · tap to flip',
-      flip: 'Flip the badge',
-      backTitle: 'Let’s work together',
-      backText: 'Websites, web apps and automations. Write to me or find me here.',
-      backHint: 'Tap to flip back',
+type Fill = Record<string, string | number>;
+const fill = (template: string, values: Fill) => template.replace(/\{(\w+)\}/g, (all, key) => String(values[key] ?? all));
+const one = (template: string, key: string) => (value: string) => fill(template, { [key]: value });
+
+/** Sentences with a moving part are stored as "… {name} …" in content/interface.json and turned into functions here. */
+function dictionary(lang: Lang) {
+  const raw = localize(files.interface, lang);
+  const { header, footer, hero, work, automation, about, contact } = raw;
+  return {
+    ...raw,
+    header: { ...header, backToTopNamed: one(header.backToTopNamed, 'name') },
+    footer: { ...footer, tagline: one(footer.tagline, 'place') },
+    hero: {
+      ...hero,
+      basedIn: one(hero.basedIn, 'place'),
+      ribbon: one(hero.ribbon, 'place'),
+      portraitAlt: one(hero.portraitAlt, 'name'),
     },
-  },
-  work: {
-    heading: 'A selection of things I’ve built.',
-    intro: 'Websites, stores, and apps I’ve worked on. Slide through them, and hover a card to scroll the full page.',
-    viewProject: 'View Project',
-    similar: 'Need something similar?',
-    technologies: 'Technologies',
-    carousel: 'Selected projects',
-    track: 'Projects. Scroll sideways, drag, or use the left, right, Home and End keys.',
-    prev: 'Previous project',
-    next: 'Next project',
-    slide: (i: number, n: number) => `${i} of ${n}`,
-    showingMany: (a: number, b: number, n: number) => `Showing projects ${a} to ${b} of ${n}`,
-    showingOne: (a: number, n: number) => `Showing project ${a} of ${n}`,
-    chooseStart: 'Choose where to start',
-    goTo: (i: number, title: string) => `Go to project ${i}: ${title}`,
-  },
-  experience: {
-    heading: 'Work experience.',
-    intro: 'Internships, agencies, and a full-stack role at Infinit Deals.',
-  },
-  ai: {
-    heading: ['Anyone can prompt an AI.', 'Few can tell if the result is right.'],
-    short: { alone: 'AI alone', engineer: 'AI + engineer' },
-    intro:
-      'AI tools are great at producing a first version fast. What decides whether a product holds up is everything around it: the structure, the edge cases, the security, the speed, and how it shows up on Google. I’ve been building for the web since 2021, so I know how each piece works without the AI. I use AI the way an experienced developer uses a very fast assistant: quickly, and with every line reviewed.',
-    aiAlone: 'A typical AI-only build',
-    withMe: 'AI, directed by an engineer',
-    rows: [
-      { topic: 'Architecture', ai: 'Grows file by file, with no plan behind it.', me: 'Structure and data model decided first, so the project can keep growing.' },
-      { topic: 'Security', ai: 'Works in the demo. Authentication, validation and secrets are easy to miss.', me: 'Authentication, input validation and secrets handled on purpose, not by luck.' },
-      { topic: 'Performance', ai: 'Heavy pages and unoptimised images are common.', me: 'Core Web Vitals measured and fixed: images, loading, bundle size.' },
-      { topic: 'SEO', ai: 'Looks good, but search engines may never find it.', me: 'Technical SEO built in: structure, metadata, indexing, Search Console.' },
-      { topic: 'Integrations', ai: 'Breaks when an API or webhook behaves differently than the prompt assumed.', me: 'The unhappy paths are tested, and I know how to debug them.' },
-      { topic: 'Maintenance', ai: 'A month later, nobody understands the code.', me: 'Readable, consistent code that your team can take over.' },
-    ],
-    stepsTitle: 'How I work with AI',
-    steps: [
-      { title: 'Plan', text: 'I define the architecture, data, and scope before any code is generated.' },
-      { title: 'Build fast', text: 'AI drafts and prototypes. I steer it with precise instructions and context.' },
-      { title: 'Review', text: 'I read, test, and fix what it produced. Nothing ships unread.' },
-      { title: 'Harden & ship', text: 'Security, speed, SEO, deployment, and a clean handover.' },
-    ],
-    cta: 'Started something with AI and it’s not quite right? Send it over. I’ll review it, fix what matters, and tell you honestly what is worth keeping.',
-    ctaButton: 'Get a project review',
-  },
-  services: {
-    heading: 'What you can hire me for.',
-    intro: 'Pick one, or combine a few. Most projects need more than one.',
-    tech: 'technologies',
-  },
-  automation: {
-    heading: ['If you do it every week,', 'it should run on its own.'],
-    intro:
-      'Most businesses run on a stack of tools that don’t talk to each other. I connect them with n8n and Make.com: content, SEO tasks, leads, notifications, and data syncs. I add AI where it saves time, not just because I can.',
-    chips: ['n8n', 'Make.com', 'APIs', 'Webhooks', 'AI-assisted workflows'],
-    diagramTitle: 'From trigger to result: Trigger → Process → AI → Integration → Action',
-    diagramTag: 'N8N · MAKE.COM',
-    diagramText:
-      'A workflow can start from a form, spreadsheet, API, webhook, or scheduled event — then automatically process data, use AI when needed, update systems, and deliver the final result.',
-    node: 'NODE',
-    examples: 'Examples of workflows I build',
-    steps: (title: string) => `${title} steps`,
-    cta: 'Tired of a task you do every week? Tell me about it. There’s a good chance it can run on its own.',
-    ctaButton: 'Plan An Automation',
-  },
-  about: {
-    heading: ['I care about the details', 'you’d notice if they were missing.'],
-    p1: (place: string) =>
-      `I’m Said, a full-stack developer based in ${place}. My work moves between code, WordPress, SEO, and automation. I like clean interfaces, tricky bugs, and wiring tools together so nobody has to do the same task twice.`,
-    p2: 'I studied software engineering in Marrakech and Essaouira, then went through the ALX program. Since then I’ve worked in agencies and alongside product teams, so I’m comfortable on both sides: the code, and the business that depends on it.',
-    p3: 'These days a big part of my workflow is AI-assisted development: using AI to prototype, debug, and iterate quickly. It makes me faster. It doesn’t make the decisions. Architecture and code quality are still on me.',
-    approach: 'My approach',
-    quote: 'Build fast. Automate more. Keep it simple.',
-    portraitAlt: (name: string) => `Portrait of ${name}`,
-  },
-  skills: {
-    heading: 'What I work with.',
-    intro: 'Grouped by what each tool is for.',
-  },
-  education: {
-    heading: 'Where I studied.',
-  },
-  contact: {
-    heading: ['Let’s work', 'together!'],
-    intro:
-      'Need a website, a web app, better SEO, or a workflow that stops eating your week? Send me a short message about what you’re working on. Recruiters are welcome too.',
-    openTo: 'Open to',
-    openToItems: ['Freelance projects', 'Collaborations'],
-    linkedin: (name: string) => `LinkedIn: ${name}`,
-    github: 'GitHub: Mechkouri',
-    portfolio: 'Portfolio: mechkouri.netlify.app',
-    honeypot: 'Don’t fill this out: ',
-    name: 'Your Name',
-    namePh: 'Your name',
-    email: 'Your Email',
-    emailPh: 'hello@example.com',
-    message: 'Your Message',
-    messagePh: 'What are you building, and when do you need it?',
-    sending: 'Sending…',
-    send: 'Send Message',
-    sent: 'Thank you! Your message has been sent.',
-    error: 'Something went wrong. Please reach out on LinkedIn instead.',
-    returnTop: '[ Return to top ]',
-    newTab: '(opens in a new tab)',
-  },
-};
-
-export type Dict = typeof en;
-
-const fr: Dict = {
-  meta: {
-    title: 'Said Mechkouri — Développeur Full-Stack · WordPress · SEO & Automatisation',
-    description:
-      'Développeur full-stack au Maroc. Je crée des applications React et Next.js, des sites WordPress, du SEO technique et des automatisations n8n & Make.com.',
-    ogTitle: 'Said Mechkouri — Développeur Full-Stack',
-    ogDescription: 'Sites web, applications web et les automatisations qui vont avec. React, Next.js, WordPress, SEO, n8n & Make.com.',
-  },
-  header: {
-    skip: 'Aller au contenu',
-    backToTopNamed: (name: string) => `${name} — retour en haut`,
-    primary: 'Principale',
-    mobile: 'Mobile',
-    openMenu: 'Ouvrir le menu',
-    closeMenu: 'Fermer le menu',
-    available: 'Disponible pour des projets',
-    contact: 'Contact',
-    language: 'Langue',
-    themeToDark: 'Passer en mode sombre',
-    themeToLight: 'Passer en mode clair',
-  },
-  footer: {
-    tagline: (place: string) => `Sites web, applications web et automatisations, conçus au ${place}.`,
-    sections: 'Sections',
-    elsewhere: 'Ailleurs',
-    email: 'E-mail',
-    newTab: '(s’ouvre dans un nouvel onglet)',
-    footerNav: 'Pied de page',
-  },
-  backToTop: 'Retour en haut',
-  telemetry: {
-    label: 'TÉLÉMÉTRIE',
-    aria: 'Progression de la page',
-    current: ' (section actuelle)',
-    home: 'Accueil',
-  },
-  hero: {
-    watermark: 'DÉVELOPPEUR // AUTOMATISATION',
-    since: '• AU SERVICE DU WEB DEPUIS 2021',
-    tagsPill: 'WORDPRESS · SEO · AUTOMATISATION',
-    openToProjects: 'OUVERT À DE NOUVEAUX PROJETS',
-    basedIn: (place: string) => `Basé au ${place}`,
-    coreStack: 'Stack principale',
-    intro:
-      'L’IA écrit du code vite. Je m’assure que c’est le bon code. Sites, applications web et automatisations bâtis sur de vraies bases d’ingénierie : React et Next.js, WordPress, n8n et Make.com.',
-    viewProjects: 'Voir les projets',
-    contactMe: 'Me contacter',
-    workOnAria: 'Mes domaines d’intervention',
-    workOn: 'MES DOMAINES',
-    available: 'DISPONIBLE',
-    ribbon: (place: string) => `${place} · Ouvert aux missions freelance et aux collaborations`,
-    keyTech: 'Technologies clés',
-    portraitAlt: (name: string) => `${name} à son bureau, avec du code sur l’écran derrière lui`,
-    badge: {
-      aria: 'Badge interactif. Faites-le glisser pour le balancer, touchez-le ou appuyez sur Entrée pour le retourner.',
-      tag: 'Portfolio 2026',
-      hint: 'Glisse-moi · touche pour retourner',
-      flip: 'Retourner le badge',
-      backTitle: 'Travaillons ensemble',
-      backText: 'Sites web, applications et automatisations. Écrivez-moi ou retrouvez-moi ici.',
-      backHint: 'Touchez pour retourner',
+    work: {
+      ...work,
+      slide: (i: number, n: number) => fill(work.slide, { i, n }),
+      showingMany: (a: number, b: number, n: number) => fill(work.showingMany, { a, b, n }),
+      showingOne: (a: number, n: number) => fill(work.showingOne, { a, n }),
+      goTo: (i: number, title: string) => fill(work.goTo, { i, title }),
     },
-  },
-  work: {
-    heading: 'Une sélection de ce que j’ai réalisé.',
-    intro: 'Des sites, des boutiques et des applications sur lesquels j’ai travaillé. Faites défiler, et survolez une carte pour parcourir la page entière.',
-    viewProject: 'Voir le projet',
-    similar: 'Un besoin similaire ?',
-    technologies: 'Technologies',
-    carousel: 'Projets sélectionnés',
-    track: 'Projets. Faites défiler latéralement, glissez, ou utilisez les flèches gauche et droite, Début et Fin.',
-    prev: 'Projet précédent',
-    next: 'Projet suivant',
-    slide: (i: number, n: number) => `${i} sur ${n}`,
-    showingMany: (a: number, b: number, n: number) => `Projets ${a} à ${b} sur ${n}`,
-    showingOne: (a: number, n: number) => `Projet ${a} sur ${n}`,
-    chooseStart: 'Choisir le point de départ',
-    goTo: (i: number, title: string) => `Aller au projet ${i} : ${title}`,
-  },
-  experience: {
-    heading: 'Expérience professionnelle.',
-    intro: 'Des stages, des agences, et un poste full-stack chez Infinit Deals.',
-  },
-  ai: {
-    heading: ['N’importe qui peut écrire un prompt.', 'Peu savent dire si le résultat est bon.'],
-    short: { alone: 'IA seule', engineer: 'IA + ingénieur' },
-    intro:
-      'Les outils d’IA produisent très vite une première version. Ce qui décide si un produit tient la route, c’est tout ce qui l’entoure : la structure, les cas limites, la sécurité, la vitesse, et la façon dont il apparaît sur Google. Je construis pour le web depuis 2021, donc je sais comment chaque brique fonctionne sans l’IA. J’utilise l’IA comme un développeur expérimenté utilise un assistant très rapide : vite, et avec chaque ligne relue.',
-    aiAlone: 'Un projet typique 100 % IA',
-    withMe: 'L’IA, pilotée par un ingénieur',
-    rows: [
-      { topic: 'Architecture', ai: 'Grandit fichier après fichier, sans plan derrière.', me: 'Structure et modèle de données décidés d’abord, pour que le projet puisse continuer à grandir.' },
-      { topic: 'Sécurité', ai: 'Fonctionne en démo. Authentification, validation et secrets sont facilement oubliés.', me: 'Authentification, validation des entrées et secrets traités volontairement, pas par chance.' },
-      { topic: 'Performance', ai: 'Pages lourdes et images non optimisées sont fréquentes.', me: 'Core Web Vitals mesurés et corrigés : images, chargement, taille du bundle.' },
-      { topic: 'SEO', ai: 'Joli à regarder, mais les moteurs de recherche risquent de ne jamais le trouver.', me: 'SEO technique intégré : structure, métadonnées, indexation, Search Console.' },
-      { topic: 'Intégrations', ai: 'Casse quand une API ou un webhook se comporte autrement que prévu par le prompt.', me: 'Les cas d’échec sont testés, et je sais les déboguer.' },
-      { topic: 'Maintenance', ai: 'Un mois plus tard, personne ne comprend le code.', me: 'Un code lisible et cohérent, que votre équipe peut reprendre.' },
-    ],
-    stepsTitle: 'Comment je travaille avec l’IA',
-    steps: [
-      { title: 'Cadrer', text: 'Je définis l’architecture, les données et le périmètre avant qu’une ligne de code soit générée.' },
-      { title: 'Construire vite', text: 'L’IA rédige et prototype. Je la guide avec des consignes et un contexte précis.' },
-      { title: 'Relire', text: 'Je lis, teste et corrige ce qu’elle a produit. Rien n’est livré sans relecture.' },
-      { title: 'Consolider & livrer', text: 'Sécurité, vitesse, SEO, déploiement et passation propre.' },
-    ],
-    cta: 'Vous avez commencé un projet avec l’IA et ce n’est pas tout à fait ça ? Envoyez-le-moi. Je le relis, je corrige l’essentiel et je vous dis honnêtement ce qui vaut la peine d’être gardé.',
-    ctaButton: 'Demander une revue de projet',
-  },
-  services: {
-    heading: 'Ce pour quoi vous pouvez me confier vos projets.',
-    intro: 'Choisissez un service, ou combinez-en plusieurs. La plupart des projets en demandent plus d’un.',
-    tech: 'technologies',
-  },
-  automation: {
-    heading: ['Si vous le faites chaque semaine,', 'cela devrait tourner tout seul.'],
-    intro:
-      'La plupart des entreprises fonctionnent avec une pile d’outils qui ne communiquent pas entre eux. Je les relie avec n8n et Make.com : contenu, tâches SEO, leads, notifications et synchronisation de données. J’ajoute l’IA là où elle fait gagner du temps, pas simplement parce que c’est possible.',
-    chips: ['n8n', 'Make.com', 'APIs', 'Webhooks', 'Workflows assistés par IA'],
-    diagramTitle: 'Du déclencheur au résultat : Déclencheur → Traitement → IA → Intégration → Action',
-    diagramTag: 'N8N · MAKE.COM',
-    diagramText:
-      'Un workflow peut démarrer depuis un formulaire, un tableur, une API, un webhook ou un événement planifié — puis traiter automatiquement les données, faire appel à l’IA si besoin, mettre à jour vos systèmes et livrer le résultat final.',
-    node: 'ÉTAPE',
-    examples: 'Exemples de workflows que je construis',
-    steps: (title: string) => `Étapes : ${title}`,
-    cta: 'Une tâche répétitive chaque semaine ? Parlez-m’en. Il y a de bonnes chances qu’elle puisse tourner toute seule.',
-    ctaButton: 'Planifier une automatisation',
-  },
-  about: {
-    heading: ['Je soigne les détails', 'que vous remarqueriez s’ils manquaient.'],
-    p1: (place: string) =>
-      `Je suis Said, développeur full-stack basé au ${place}. Mon travail navigue entre code, WordPress, SEO et automatisation. J’aime les interfaces propres, les bugs retors, et relier les outils entre eux pour que personne n’ait à faire deux fois la même tâche.`,
-    p2: 'J’ai étudié le génie logiciel à Marrakech et à Essaouira, puis suivi le programme ALX. Depuis, j’ai travaillé en agence et aux côtés d’équipes produit, donc je suis à l’aise des deux côtés : le code, et le métier qui en dépend.',
-    p3: 'Aujourd’hui, une grande partie de mon workflow repose sur le développement assisté par IA : j’utilise l’IA pour prototyper, déboguer et itérer rapidement. Elle me rend plus rapide. Elle ne prend pas les décisions. L’architecture et la qualité du code restent de ma responsabilité.',
-    approach: 'Mon approche',
-    quote: 'Construire vite. Automatiser davantage. Rester simple.',
-    portraitAlt: (name: string) => `Portrait de ${name}`,
-  },
-  skills: {
-    heading: 'Avec quoi je travaille.',
-    intro: 'Regroupés selon l’usage de chaque outil.',
-  },
-  education: {
-    heading: 'Où j’ai étudié.',
-  },
-  contact: {
-    heading: ['Travaillons', 'ensemble !'],
-    intro:
-      'Besoin d’un site web, d’une application web, d’un meilleur SEO ou d’un workflow qui arrête de dévorer votre semaine ? Envoyez-moi un court message sur votre projet. Les recruteurs sont les bienvenus aussi.',
-    openTo: 'Ouvert à',
-    openToItems: ['Missions freelance', 'Collaborations'],
-    linkedin: (name: string) => `LinkedIn : ${name}`,
-    github: 'GitHub : Mechkouri',
-    portfolio: 'Portfolio : mechkouri.netlify.app',
-    honeypot: 'Ne pas remplir : ',
-    name: 'Votre nom',
-    namePh: 'Votre nom',
-    email: 'Votre e-mail',
-    emailPh: 'bonjour@exemple.com',
-    message: 'Votre message',
-    messagePh: 'Que construisez-vous, et pour quand en avez-vous besoin ?',
-    sending: 'Envoi…',
-    send: 'Envoyer le message',
-    sent: 'Merci ! Votre message a bien été envoyé.',
-    error: 'Une erreur s’est produite. Contactez-moi plutôt sur LinkedIn.',
-    returnTop: '[ Retour en haut ]',
-    newTab: '(s’ouvre dans un nouvel onglet)',
-  },
-};
+    automation: { ...automation, steps: one(automation.steps, 'title') },
+    about: { ...about, p1: one(about.p1, 'place'), portraitAlt: one(about.portraitAlt, 'name') },
+    contact: { ...contact, linkedin: one(contact.linkedin, 'name') },
+  };
+}
 
-export const dictionaries: Record<Lang, Dict> = { en, fr };
+export type Dict = ReturnType<typeof dictionary>;
+
+export const dictionaries: Record<Lang, Dict> = { en: dictionary('en'), fr: dictionary('fr') };

@@ -1,30 +1,9 @@
 // The assistant's only source of truth. It is generated from the same content files the site renders,
-// so editing the portfolio updates the chatbot on the next deploy. CV_FACTS below is copied by hand from
-// the published CV (public/cv/): update it whenever that PDF is replaced. Add nothing that isn't in either.
+// so editing the portfolio updates the chatbot on the next deploy. The extra CV facts are the "chatbot facts" field in
+// content/settings.json: update it whenever the CV PDF is replaced. Add nothing that isn't true.
 import { getContent } from '../../src/i18n/content';
 import { dictionaries } from '../../src/i18n/ui';
 import type { Lang } from './guard.mts';
-
-export const CV_PATH = '/cv/Said-Mechkouri-CV.pdf';
-
-/** From the CV dated November 2026, which is newer than some of the site's text. */
-const CV_FACTS = `## Latest CV (newest information)
-Where the CV and the portfolio sections below disagree about dates, current job or availability, the CV is right.
-Where they describe a project differently, both descriptions are real parts of the work: mention them without contradicting either.
-- Availability: available immediately.
-- Infinit Deals: June 2024 to November 2026.
-- Languages: Arabic (native), French (intermediate), English (intermediate).
-- AI tools and skills: Claude Code, Cursor, MCP servers, AI agents, prompt engineering, review and testing of generated code.
-- Other skills: jQuery, multilingual WordPress sites, on-page and off-page SEO, Core Web Vitals, Google Ads.
-- At Infinit Deals, also: n8n and Make.com pipelines that write, optimise and publish SEO articles and share social posts, replacing recurring manual work; speed, image and cache optimisation; AI-assisted development with Claude Code and Cursor, with code review, tests and architecture validation before release.
-
-Projects as described on the CV:
-- Mochis Mochis: stock management web app for a sushi stand in France (products, stock in and out). Next.js, React.
-- SWSM 2026: scientific international conference website (programme, committees, registration, paper submission), connected to AI agents through an MCP server for content management. WordPress, MCP, UI/UX, responsive.
-- normes-haccp.com: WordPress site, SEO and partial workflow automation, plus the React front-end of the HACCP application.
-- Automated SEO content pipeline: n8n + AI workflow that generates, optimises and publishes SEO articles, then shares them on social networks without manual work. n8n, Make.com, APIs, AI.
-- varimart.ma: marketplace for home, kitchen and lifestyle products. E-commerce, WooCommerce.
-- mayabeautyhouse.com: beauty salon showcase website in Montpellier with services, online booking and blog.`;
 
 export function buildKnowledge(): string {
   const c = getContent('en');
@@ -49,14 +28,14 @@ Open to: ${t.contact.openToItems.join(', ')}. ${t.contact.intro}
 
 ## Contact and links
 - Email: ${site.email}
-- Phone: ${site.phone} (international: +212 707 537 930)
+- Phone: ${site.phone} (international: ${site.phoneHref.replace('tel:', '')})
 - LinkedIn: ${site.linkedin}
 - GitHub: ${site.github}
 - Portfolio: ${site.portfolio}
-- CV (PDF, written in French): ${site.portfolio}${CV_PATH}
+- CV (PDF, written in French): ${site.portfolio}${c.cv}
 - Contact form: ${site.portfolio}/#contact
 
-${CV_FACTS}
+${c.chatbotFacts}
 
 ## About (written by Said)
 ${t.about.p1(site.location)}

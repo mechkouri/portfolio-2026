@@ -1,0 +1,192 @@
+{
+  "pipeline": [
+    {
+      "icon": "LogIn",
+      "accent": "indigo",
+      "title": {
+        "en": "Trigger",
+        "fr": "Déclencheur"
+      },
+      "detail": {
+        "en": "Webhook, Form, Sheet, or Cron Event",
+        "fr": "Webhook, formulaire, feuille ou tâche planifiée"
+      }
+    },
+    {
+      "icon": "SlidersHorizontal",
+      "accent": "sky",
+      "title": {
+        "en": "Process",
+        "fr": "Traitement"
+      },
+      "detail": {
+        "en": "Validation, Cleanse, Format, Filter",
+        "fr": "Validation, nettoyage, formatage, filtrage"
+      }
+    },
+    {
+      "icon": "BrainCircuit",
+      "accent": "amber",
+      "title": {
+        "en": "AI",
+        "fr": "IA"
+      },
+      "detail": {
+        "en": "LLM Reasoning, Generation, Metadata",
+        "fr": "Raisonnement LLM, génération, métadonnées"
+      }
+    },
+    {
+      "icon": "ArrowLeftRight",
+      "accent": "emerald",
+      "title": {
+        "en": "Integration",
+        "fr": "Intégration"
+      },
+      "detail": {
+        "en": "REST APIs, DB, WordPress, CRM",
+        "fr": "APIs REST, base de données, WordPress, CRM"
+      }
+    },
+    {
+      "icon": "BadgeCheck",
+      "accent": "indigo",
+      "title": {
+        "en": "Action",
+        "fr": "Action"
+      },
+      "detail": {
+        "en": "Publish, Dispatch Alert, Save Outcome",
+        "fr": "Publier, envoyer une alerte, enregistrer le résultat"
+      }
+    }
+  ],
+  "workflows": [
+    {
+      "accent": "indigo",
+      "title": {
+        "en": "SEO Content Automation",
+        "fr": "Automatisation de contenu SEO"
+      },
+      "badge": {
+        "en": "n8n + AI",
+        "fr": "n8n + IA"
+      },
+      "steps": {
+        "en": [
+          "Idea",
+          "Keyword",
+          "AI-assisted article",
+          "Metadata",
+          "Image",
+          "WordPress",
+          "Publishing"
+        ],
+        "fr": [
+          "Idée",
+          "Mot-clé",
+          "Article assisté par IA",
+          "Métadonnées",
+          "Image",
+          "WordPress",
+          "Publication"
+        ]
+      },
+      "note": {
+        "en": "Starts with a topic, ends with an SEO-ready post on WordPress.",
+        "fr": "Part d’un sujet, aboutit à un article optimisé SEO sur WordPress."
+      }
+    },
+    {
+      "accent": "sky",
+      "title": {
+        "en": "Lead Automation",
+        "fr": "Automatisation des leads"
+      },
+      "badge": {
+        "en": "Make.com",
+        "fr": "Make.com"
+      },
+      "steps": {
+        "en": [
+          "Form submission",
+          "Data processing",
+          "CRM / Sheet",
+          "Notification",
+          "Follow-up"
+        ],
+        "fr": [
+          "Envoi du formulaire",
+          "Traitement des données",
+          "CRM / Feuille",
+          "Notification",
+          "Relance"
+        ]
+      },
+      "note": {
+        "en": "Every form submission gets stored, routed, and followed up. No copy-pasting.",
+        "fr": "Chaque formulaire est enregistré, routé et relancé. Plus de copier-coller."
+      }
+    },
+    {
+      "accent": "emerald",
+      "title": {
+        "en": "Content Distribution",
+        "fr": "Diffusion de contenu"
+      },
+      "badge": {
+        "en": "Multi-Channel",
+        "fr": "Multicanal"
+      },
+      "steps": {
+        "en": [
+          "Content creation",
+          "Formatting",
+          "Multiple platforms",
+          "Scheduled publishing"
+        ],
+        "fr": [
+          "Création du contenu",
+          "Mise en forme",
+          "Plusieurs plateformes",
+          "Publication planifiée"
+        ]
+      },
+      "note": {
+        "en": "Write it once, then format and schedule it for each platform.",
+        "fr": "On l’écrit une fois, puis on le met en forme et on le planifie pour chaque plateforme."
+      }
+    },
+    {
+      "accent": "amber",
+      "title": {
+        "en": "Business Automation",
+        "fr": "Automatisation métier"
+      },
+      "badge": {
+        "en": "Custom APIs",
+        "fr": "APIs sur mesure"
+      },
+      "steps": {
+        "en": [
+          "Trigger",
+          "Logic",
+          "API integrations",
+          "Database / update",
+          "Notification"
+        ],
+        "fr": [
+          "Déclencheur",
+          "Logique",
+          "Intégrations API",
+          "Base de données / mise à jour",
+          "Notification"
+        ]
+      },
+      "note": {
+        "en": "Connects the tools a business already uses so the data stays in sync.",
+        "fr": "Relie les outils qu’une entreprise utilise déjà pour que les données restent synchronisées."
+      }
+    }
+  ]
+}

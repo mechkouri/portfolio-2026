@@ -1,0 +1,129 @@
+{
+  "site": {
+    "name": "Said Mechkouri",
+    "role": {
+      "en": "Full-Stack Developer",
+      "fr": "Développeur Full-Stack"
+    },
+    "positioning": {
+      "en": "Full-Stack Developer · WordPress · SEO & Automation · AI-assisted Development",
+      "fr": "Développeur Full-Stack · WordPress · SEO & Automatisation · Développement assisté par IA"
+    },
+    "tagline": {
+      "en": "Full-Stack · WordPress · SEO",
+      "fr": "Full-Stack · WordPress · SEO"
+    },
+    "location": {
+      "en": "Morocco",
+      "fr": "Maroc"
+    },
+    "timezone": "UTC+1",
+    "email": "saidmechkouri@gmail.com",
+    "phone": "07 07 53 79 30",
+    "phoneHref": "tel:+212707537930",
+    "github": "https://github.com/Mechkouri",
+    "linkedin": "https://www.linkedin.com/in/said-mechkouri/",
+    "portfolio": "https://mechkouri.netlify.app"
+  },
+  "images": {
+    "logo": "/images/logo.png",
+    "portraitStudio": "/images/portrait-studio.webp",
+    "portraitOffice": "/images/portrait-office.webp"
+  },
+  "cv": "/cv/Said-Mechkouri-CV.pdf",
+  "chatbotFacts": "## Latest CV (newest information)\nWhere the CV and the portfolio sections below disagree about dates, current job or availability, the CV is right.\nWhere they describe a project differently, both descriptions are real parts of the work: mention them without contradicting either.\n- Availability: available immediately.\n- Infinit Deals: June 2024 to November 2026.\n- Languages: Arabic (native), French (intermediate), English (intermediate).\n- AI tools and skills: Claude Code, Cursor, MCP servers, AI agents, prompt engineering, review and testing of generated code.\n- Other skills: jQuery, multilingual WordPress sites, on-page and off-page SEO, Core Web Vitals, Google Ads.\n- At Infinit Deals, also: n8n and Make.com pipelines that write, optimise and publish SEO articles and share social posts, replacing recurring manual work; speed, image and cache optimisation; AI-assisted development with Claude Code and Cursor, with code review, tests and architecture validation before release.\n\nProjects as described on the CV:\n- Mochis Mochis: stock management web app for a sushi stand in France (products, stock in and out). Next.js, React.\n- SWSM 2026: scientific international conference website (programme, committees, registration, paper submission), connected to AI agents through an MCP server for content management. WordPress, MCP, UI/UX, responsive.\n- normes-haccp.com: WordPress site, SEO and partial workflow automation, plus the React front-end of the HACCP application.\n- Automated SEO content pipeline: n8n + AI workflow that generates, optimises and publishes SEO articles, then shares them on social networks without manual work. n8n, Make.com, APIs, AI.\n- varimart.ma: marketplace for home, kitchen and lifestyle products. E-commerce, WooCommerce.\n- mayabeautyhouse.com: beauty salon showcase website in Montpellier with services, online booking and blog.",
+  "homeLabel": {
+    "en": "Home",
+    "fr": "Accueil"
+  },
+  "sections": [
+    {
+      "id": "experience",
+      "eyebrow": {
+        "en": "Experience",
+        "fr": "Expérience"
+      },
+      "nav": {
+        "en": "Experience",
+        "fr": "Expérience"
+      },
+      "visible": true
+    },
+    {
+      "id": "work",
+      "eyebrow": {
+        "en": "Selected Work",
+        "fr": "Projets sélectionnés"
+      },
+      "nav": {
+        "en": "Work",
+        "fr": "Projets"
+      },
+      "visible": true
+    },
+    {
+      "id": "services",
+      "eyebrow": {
+        "en": "What I Do",
+        "fr": "Ce que je fais"
+      },
+      "nav": {
+        "en": "Services",
+        "fr": "Services"
+      },
+      "visible": true
+    },
+    {
+      "id": "automation",
+      "eyebrow": {
+        "en": "Automation",
+        "fr": "Automatisation"
+      },
+      "nav": {
+        "en": "Automation",
+        "fr": "Automatisation"
+      },
+      "visible": true
+    },
+    {
+      "id": "about",
+      "eyebrow": {
+        "en": "About",
+        "fr": "À propos"
+      },
+      "nav": {
+        "en": "About",
+        "fr": "À propos"
+      },
+      "visible": true
+    },
+    {
+      "id": "education",
+      "eyebrow": {
+        "en": "Education",
+        "fr": "Formation"
+      },
+      "visible": true
+    },
+    {
+      "id": "ai",
+      "eyebrow": {
+        "en": "AI + Engineering",
+        "fr": "IA + Ingénierie"
+      },
+      "visible": true
+    },
+    {
+      "id": "contact",
+      "eyebrow": {
+        "en": "Get in Touch",
+        "fr": "Me contacter"
+      },
+      "nav": {
+        "en": "Contact",
+        "fr": "Contact"
+      },
+      "visible": true
+    }
+  ]
+}

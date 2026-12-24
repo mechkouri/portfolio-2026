@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
 import { motion } from 'motion/react';
 import { ArrowUp, FileText, Mail, RotateCcw, Square, Trash2, X } from 'lucide-react';
-import { site } from '../../data/content';
+import { cv, site } from '../../data/content';
 import { RichText } from './richText';
 import { Robot } from './Robot';
 import { CHAT_LANGS, chatStrings, type ChatLang } from './strings';
@@ -10,7 +10,7 @@ import { VOICE_LOCALES } from './voice/strings';
 import { useSpeechRecognition } from './voice/useSpeechRecognition';
 import { VoiceControls, VoiceStatusLine } from './voice/VoiceControls';
 
-const CV_URL = '/cv/Said-Mechkouri-CV.pdf';
+const CV_URL = cv;
 const PHONE_QUERY = '(max-width: 639px)';
 
 const chip =

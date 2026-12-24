@@ -1,0 +1,625 @@
+{
+  "items": [
+    {
+      "label": "AI Content Hub",
+      "url": "https://ai-content-hub-app.netlify.app",
+      "image": "/images/projects/ai-content-hub.webp",
+      "imageAlt": {
+        "en": "AI Content Hub: cover with the content workflow, above a full-page screenshot of the article editor",
+        "fr": "AI Content Hub : couverture présentant le flux de contenu, au-dessus d’une capture pleine page de l’éditeur d’articles"
+      },
+      "accent": "indigo",
+      "category": {
+        "en": "SaaS // AI Content & SEO",
+        "fr": "SaaS // Contenu IA & SEO"
+      },
+      "title": {
+        "en": "AI Content Hub — Multilingual Content SaaS",
+        "fr": "AI Content Hub — SaaS de contenu multilingue"
+      },
+      "description": {
+        "en": "Full-stack SaaS that turns one input (text, PDF, DOCX or URL) into verified facts, then SEO articles and social posts in French, Arabic and English. Team review and approval, scheduling and one-click publishing to websites (HMAC-signed), WordPress, Facebook, Instagram and LinkedIn, with about 1,180 automated API tests.",
+        "fr": "SaaS full-stack qui transforme une seule source (texte, PDF, DOCX ou URL) en faits vérifiés, puis en articles SEO et publications sociales en français, arabe et anglais. Relecture et validation en équipe, planification et publication en un clic sur des sites (signature HMAC), WordPress, Facebook, Instagram et LinkedIn, avec environ 1 180 tests d’API automatisés."
+      },
+      "tags": {
+        "en": [
+          "Next.js",
+          "NestJS",
+          "TypeScript",
+          "PostgreSQL",
+          "Prisma",
+          "OpenRouter",
+          "Cloudflare AI"
+        ],
+        "fr": [
+          "Next.js",
+          "NestJS",
+          "TypeScript",
+          "PostgreSQL",
+          "Prisma",
+          "OpenRouter",
+          "Cloudflare AI"
+        ]
+      },
+      "siteIcon": "code"
+    },
+    {
+      "label": "SWSM 2026",
+      "url": "https://iwa-swsm2026.org",
+      "image": "/images/projects/swsm.webp",
+      "imageAlt": {
+        "en": "Full-page screenshot of the SWSM 2026 international conference website",
+        "fr": "Capture pleine page du site de la conférence internationale SWSM 2026"
+      },
+      "accent": "indigo",
+      "category": {
+        "en": "Event Website // Conference",
+        "fr": "Site d’événement // Conférence"
+      },
+      "title": {
+        "en": "IWA SWSM 2026 — International Conference Website",
+        "fr": "IWA SWSM 2026 — Site d’une conférence internationale"
+      },
+      "description": {
+        "en": "Official website for an international conference, built from scratch with WordPress and Elementor. WooCommerce with a payment gateway handles registration fees, and custom plugins manage participant registration and sync data with the conference mobile app through REST API endpoints. The site is also connected to AI agents through an MCP server for content management.",
+        "fr": "Site officiel d’une conférence internationale, développé de A à Z avec WordPress et Elementor. WooCommerce et une passerelle de paiement gèrent les frais d’inscription, et des plugins sur mesure gèrent l’inscription des participants et synchronisent les données avec l’application mobile de la conférence via des endpoints REST. Le site est aussi connecté à des agents IA via un serveur MCP pour la gestion du contenu."
+      },
+      "tags": {
+        "en": [
+          "WordPress",
+          "WooCommerce",
+          "Custom plugins",
+          "REST API",
+          "PHP",
+          "MCP"
+        ],
+        "fr": [
+          "WordPress",
+          "WooCommerce",
+          "Plugins sur mesure",
+          "API REST",
+          "PHP",
+          "MCP"
+        ]
+      },
+      "siteIcon": "globe"
+    },
+    {
+      "label": "normes-haccp.com",
+      "url": "https://normes-haccp.com",
+      "image": "/images/projects/normes-haccp.webp",
+      "imageAlt": {
+        "en": "Full-page screenshot of the Normes HACCP website for food-service businesses",
+        "fr": "Capture pleine page du site Normes HACCP pour les professionnels de la restauration"
+      },
+      "accent": "sky",
+      "category": {
+        "en": "Food Safety // WordPress Website",
+        "fr": "Sécurité alimentaire // Site WordPress"
+      },
+      "title": {
+        "en": "Normes HACCP — Food Safety Website",
+        "fr": "Normes HACCP — Site WordPress pour la restauration"
+      },
+      "description": {
+        "en": "Website for a platform that helps restaurants, bakeries, and butcher shops handle HACCP compliance. I built the site, set up the SEO and content structure, and automated parts of the workflow.",
+        "fr": "Site d’une plateforme qui aide restaurants, boulangeries et boucheries à gérer leur conformité HACCP. J’ai construit le site, mis en place le SEO et la structure du contenu, et automatisé une partie du workflow."
+      },
+      "tags": {
+        "en": [
+          "WordPress",
+          "SEO",
+          "Automation",
+          "Business Systems"
+        ],
+        "fr": [
+          "WordPress",
+          "SEO",
+          "Automatisation",
+          "Systèmes métier"
+        ]
+      },
+      "siteIcon": "shield"
+    },
+    {
+      "label": "Normes HACCP App",
+      "url": "https://normes-haccp.com",
+      "image": "/images/projects/normes-haccp-app.webp",
+      "imageAlt": {
+        "en": "Screenshot of the Normes HACCP web app dashboard: temperatures, deliveries to check, cleaning tasks, and product labels",
+        "fr": "Capture du tableau de bord de l’application web Normes HACCP : températures, livraisons à contrôler, nettoyage et étiquettes produits"
+      },
+      "accent": "indigo",
+      "category": {
+        "en": "Food Safety // SaaS Web App",
+        "fr": "Sécurité alimentaire // Application web SaaS"
+      },
+      "title": {
+        "en": "Normes HACCP — Food Traceability Web App",
+        "fr": "Normes HACCP — Application web de traçabilité alimentaire"
+      },
+      "description": {
+        "en": "Web app for restaurants, bakeries, and butcher shops to digitise hygiene procedures and food safety checks: product traceability, batch and expiry-date tracking, temperature monitoring, cleaning plans, dashboards, and alerts. I built the React front-end, with Claude Code as development assistant.",
+        "fr": "Application web pour restaurants, boulangeries et boucheries, qui digitalise les procédures d’hygiène et les contrôles sanitaires : traçabilité des produits, gestion des lots et des dates de péremption, suivi des températures, plans de nettoyage, tableaux de bord et alertes. J’ai développé le front-end React, avec l’assistance de Claude Code."
+      },
+      "tags": {
+        "en": [
+          "React",
+          "TypeScript",
+          "Claude Code"
+        ],
+        "fr": [
+          "React",
+          "TypeScript",
+          "Claude Code"
+        ]
+      },
+      "siteIcon": "code"
+    },
+    {
+      "label": "agri40.tech",
+      "url": "https://agri40.tech",
+      "image": "/images/projects/agri-40.webp",
+      "imageAlt": {
+        "en": "Full-page screenshot of the AGRI 4.0 smart agriculture website",
+        "fr": "Capture pleine page du site AGRI 4.0, entreprise de technologies agricoles intelligentes"
+      },
+      "accent": "emerald",
+      "category": {
+        "en": "AgriTech // WordPress Website",
+        "fr": "AgriTech // Site WordPress"
+      },
+      "title": {
+        "en": "AGRI 4.0 — AgriTech Website",
+        "fr": "AGRI 4.0 — Site Web AgriTech"
+      },
+      "description": {
+        "en": "Website for a company in smart agriculture technology. Customised WordPress theme with Elementor and custom code, on-page SEO, and an automated Make.com workflow that writes and publishes blog posts to WordPress.",
+        "fr": "Site d’une entreprise spécialisée dans les technologies agricoles intelligentes. Thème WordPress personnalisé avec Elementor et code sur mesure, SEO on-page, et un workflow Make.com qui rédige et publie automatiquement les articles de blog sur WordPress."
+      },
+      "tags": {
+        "en": [
+          "WordPress",
+          "Elementor",
+          "Make.com",
+          "SEO"
+        ],
+        "fr": [
+          "WordPress",
+          "Elementor",
+          "Make.com",
+          "SEO"
+        ]
+      },
+      "siteIcon": "globe"
+    },
+    {
+      "label": "atlasgenix.com",
+      "url": "https://atlasgenix.com",
+      "image": "/images/projects/atlasgenix.webp",
+      "imageAlt": {
+        "en": "Full-page screenshot of the AtlasGenix agricultural marketing agency website",
+        "fr": "Capture pleine page du site de l’agence de marketing agricole AtlasGenix"
+      },
+      "accent": "indigo",
+      "category": {
+        "en": "Marketing Agency // Agri sector",
+        "fr": "Agence marketing // Secteur agricole"
+      },
+      "title": {
+        "en": "AtlasGenix — Digital Marketing Website",
+        "fr": "AtlasGenix — Site Web de Marketing Digital"
+      },
+      "description": {
+        "en": "Website for a Moroccan marketing and communication agency focused on agriculture, agri-food, and AgriTech. Customised WordPress theme with Elementor and custom code, sections for services, projects, and offers, and on-page SEO.",
+        "fr": "Site d’une agence marocaine de marketing et de communication spécialisée dans l’agriculture, l’agroalimentaire et l’AgriTech. Thème WordPress personnalisé avec Elementor et code sur mesure, sections services, projets et offres, et SEO on-page."
+      },
+      "tags": {
+        "en": [
+          "WordPress",
+          "Elementor",
+          "SEO",
+          "Custom code"
+        ],
+        "fr": [
+          "WordPress",
+          "Elementor",
+          "SEO",
+          "Code sur mesure"
+        ]
+      },
+      "siteIcon": "globe"
+    },
+    {
+      "label": "mochismochis.com",
+      "url": "https://mochismochis.com",
+      "image": "/images/projects/mochis-mochis.webp",
+      "imageAlt": {
+        "en": "Full-page screenshot of the Mochis Mochis sushi corner website",
+        "fr": "Capture pleine page du site du sushi corner Mochis Mochis"
+      },
+      "accent": "amber",
+      "category": {
+        "en": "Restaurant // Asian food",
+        "fr": "Restauration // Cuisine asiatique"
+      },
+      "title": {
+        "en": "Mochis Mochis — Website",
+        "fr": "Mochis Mochis — Site Web"
+      },
+      "description": {
+        "en": "Website for a sushi corner brand in France. Customised WordPress theme with Elementor and custom code, on-page SEO, a layout that adapts to desktop, tablet, and mobile, and Make.com automation for blog articles and LinkedIn posts. I also built a stock management web app for the sushi stand, tracking products and stock in and out, with Next.js and React.",
+        "fr": "Site d’une marque de sushi corners en France. Thème WordPress personnalisé avec Elementor et code sur mesure, SEO on-page, affichage adapté aux ordinateurs, tablettes et mobiles, et automatisation Make.com des articles de blog et des posts LinkedIn. J’ai aussi développé, avec Next.js et React, une application web de gestion de stock pour le stand de sushis : suivi des produits, des entrées et des sorties."
+      },
+      "tags": {
+        "en": [
+          "WordPress",
+          "Elementor",
+          "Make.com",
+          "SEO",
+          "Next.js",
+          "React"
+        ],
+        "fr": [
+          "WordPress",
+          "Elementor",
+          "Make.com",
+          "SEO",
+          "Next.js",
+          "React"
+        ]
+      },
+      "siteIcon": "globe"
+    },
+    {
+      "label": "Garage RKJ",
+      "image": "/images/projects/garage-rkj.webp",
+      "imageAlt": {
+        "en": "Full-page screenshot of the Garage RKJ car repair website",
+        "fr": "Capture pleine page du site du garage automobile Garage RKJ"
+      },
+      "accent": "sky",
+      "category": {
+        "en": "Business Website // Auto garage",
+        "fr": "Site vitrine // Garage automobile"
+      },
+      "title": {
+        "en": "Garage RKJ",
+        "fr": "Garage RKJ"
+      },
+      "description": {
+        "en": "Website for an independent car garage in Sète, France: mechanics, bodywork, and servicing for all makes. Built on a customised WordPress theme with Elementor and custom code, with on-page SEO for local search.",
+        "fr": "Site d’un garage automobile indépendant à Sète : mécanique, carrosserie et entretien toutes marques. Thème WordPress personnalisé avec Elementor et code sur mesure, avec un SEO on-page pensé pour la recherche locale."
+      },
+      "tags": {
+        "en": [
+          "WordPress",
+          "Elementor",
+          "SEO",
+          "Custom code"
+        ],
+        "fr": [
+          "WordPress",
+          "Elementor",
+          "SEO",
+          "Code sur mesure"
+        ]
+      },
+      "siteIcon": "globe"
+    },
+    {
+      "label": "Equipements Cuisine",
+      "image": "/images/projects/equipements-cuisine.webp",
+      "imageAlt": {
+        "en": "Full-page screenshot of the Equipements Cuisine online store",
+        "fr": "Capture pleine page de la boutique en ligne Equipements Cuisine"
+      },
+      "accent": "amber",
+      "category": {
+        "en": "E-commerce // Catering equipment",
+        "fr": "E-commerce // Équipement de restauration"
+      },
+      "title": {
+        "en": "Equipements Cuisine",
+        "fr": "Equipements Cuisine"
+      },
+      "description": {
+        "en": "Online store for professional kitchen equipment, with product categories, weekly offers, and a blog.",
+        "fr": "Boutique en ligne d’équipements de cuisine professionnelle, avec catégories de produits, offres de la semaine et blog."
+      },
+      "tags": {
+        "en": [],
+        "fr": []
+      },
+      "siteIcon": "cart"
+    },
+    {
+      "label": "Jungle Papper",
+      "image": "/images/projects/jungle-papper.webp",
+      "imageAlt": {
+        "en": "Full-page screenshot of the Jungle Papper label shop",
+        "fr": "Capture pleine page de la boutique d’étiquettes Jungle Papper"
+      },
+      "accent": "emerald",
+      "category": {
+        "en": "E-commerce // Labels",
+        "fr": "E-commerce // Étiquettes"
+      },
+      "title": {
+        "en": "Jungle Papper",
+        "fr": "Jungle Papper"
+      },
+      "description": {
+        "en": "Shop for compatible thermal and adhesive labels, organised by printer brand: Dymo, Zebra, Brother.",
+        "fr": "Boutique d’étiquettes thermiques et adhésives compatibles, classées par marque d’imprimante : Dymo, Zebra, Brother."
+      },
+      "tags": {
+        "en": [],
+        "fr": []
+      },
+      "siteIcon": "cart"
+    },
+    {
+      "label": "varimart.ma",
+      "url": "https://varimart.ma",
+      "image": "/images/projects/varimart.webp",
+      "imageAlt": {
+        "en": "Full-page screenshot of the Varimart online marketplace",
+        "fr": "Capture pleine page de la place de marché en ligne Varimart"
+      },
+      "accent": "amber",
+      "category": {
+        "en": "E-commerce // Marketplace",
+        "fr": "E-commerce // Place de marché"
+      },
+      "title": {
+        "en": "Varimart",
+        "fr": "Varimart"
+      },
+      "description": {
+        "en": "Online marketplace for home, kitchen, and lifestyle products, with best sellers, promo packs, and a blog.",
+        "fr": "Place de marché en ligne pour la maison, la cuisine et le style de vie, avec meilleures ventes, packs promo et blog."
+      },
+      "tags": {
+        "en": [],
+        "fr": []
+      },
+      "siteIcon": "cart"
+    },
+    {
+      "label": "Cavelle",
+      "image": "/images/projects/cavelle.webp",
+      "imageAlt": {
+        "en": "Full-page screenshot of the Cavelle leather backpack landing page",
+        "fr": "Capture pleine page de la landing page du sac à dos en cuir Cavelle"
+      },
+      "accent": "indigo",
+      "category": {
+        "en": "Landing Page // Single product",
+        "fr": "Landing page // Produit unique"
+      },
+      "title": {
+        "en": "Cavelle — Selim Bag",
+        "fr": "Cavelle — Sac Selim"
+      },
+      "description": {
+        "en": "Single-product page for a leather backpack brand: product story, comparison, reviews, FAQ, and order form.",
+        "fr": "Page produit unique pour une marque de sacs à dos en cuir : histoire du produit, comparatif, avis, FAQ et formulaire de commande."
+      },
+      "tags": {
+        "en": [],
+        "fr": []
+      },
+      "siteIcon": "cart"
+    },
+    {
+      "label": "Easy Take Travel",
+      "image": "/images/projects/easy-take-travel.webp",
+      "imageAlt": {
+        "en": "Full-page screenshot of the Easy Take Travel tours website",
+        "fr": "Capture pleine page du site de voyages Easy Take Travel"
+      },
+      "accent": "amber",
+      "category": {
+        "en": "Travel // Tours",
+        "fr": "Voyage // Circuits"
+      },
+      "title": {
+        "en": "Easy Take Travel",
+        "fr": "Easy Take Travel"
+      },
+      "description": {
+        "en": "Website for a Moroccan travel agency, with desert tours and excursions, destinations, and a trip search.",
+        "fr": "Site d’une agence de voyages marocaine, avec circuits et excursions dans le désert, destinations et recherche de voyage."
+      },
+      "tags": {
+        "en": [],
+        "fr": []
+      },
+      "siteIcon": "globe"
+    },
+    {
+      "label": "Tickets De Caisse",
+      "image": "/images/projects/tickets-de-caisse.webp",
+      "imageAlt": {
+        "en": "Full-page screenshot of the Tickets De Caisse receipt paper website",
+        "fr": "Capture pleine page du site de papier pour tickets de caisse Tickets De Caisse"
+      },
+      "accent": "emerald",
+      "category": {
+        "en": "Landing Page // Receipt paper",
+        "fr": "Landing page // Papier tickets de caisse"
+      },
+      "title": {
+        "en": "Tickets De Caisse",
+        "fr": "Tickets De Caisse"
+      },
+      "description": {
+        "en": "Product site for thermal receipt rolls, with use cases, technical specs, FAQ, and a newsletter offer.",
+        "fr": "Site produit pour rouleaux de papier thermique, avec cas d’usage, caractéristiques techniques, FAQ et offre newsletter."
+      },
+      "tags": {
+        "en": [],
+        "fr": []
+      },
+      "siteIcon": "globe"
+    },
+    {
+      "label": "mayabeautyhouse.com",
+      "url": "https://mayabeautyhouse.com",
+      "image": "/images/projects/maya-beauty-house.webp",
+      "imageAlt": {
+        "en": "Full-page screenshot of the Maya Beauty House salon website",
+        "fr": "Capture pleine page du site du salon de beauté Maya Beauty House"
+      },
+      "accent": "amber",
+      "category": {
+        "en": "Business Website // Beauty salon",
+        "fr": "Site vitrine // Salon de beauté"
+      },
+      "title": {
+        "en": "Maya Beauty House",
+        "fr": "Maya Beauty House"
+      },
+      "description": {
+        "en": "Website for a beauty salon in Montpellier, with services, online booking, a special offer, and a blog.",
+        "fr": "Site d’un salon de beauté à Montpellier, avec prestations, réservation en ligne, offre spéciale et blog."
+      },
+      "tags": {
+        "en": [],
+        "fr": []
+      },
+      "siteIcon": "globe"
+    },
+    {
+      "label": "opensystemes.com",
+      "url": "https://opensystemes.com",
+      "image": "/images/projects/opensystemes.webp",
+      "imageAlt": {
+        "en": "Full-page screenshot of the Opensystemes ERP integration website",
+        "fr": "Capture pleine page du site de l’intégrateur ERP Opensystemes"
+      },
+      "accent": "indigo",
+      "category": {
+        "en": "Business Website // ERP integrator",
+        "fr": "Site vitrine // Intégrateur ERP"
+      },
+      "title": {
+        "en": "Opensystemes — ERP Integrator Website",
+        "fr": "Opensystemes — Site d’un intégrateur ERP"
+      },
+      "description": {
+        "en": "Website for Opensystemes by Infinitdeals, an ERP integrator: custom ERP software, development on SAP, Sage and Odoo, solution integration, consulting, and web services.",
+        "fr": "Site d’Opensystemes by Infinitdeals, intégrateur ERP : logiciel ERP sur mesure, développement sur SAP, Sage et Odoo, intégration de solutions, conseil et services web."
+      },
+      "tags": {
+        "en": [
+          "WordPress",
+          "Elementor"
+        ],
+        "fr": [
+          "WordPress",
+          "Elementor"
+        ]
+      },
+      "siteIcon": "globe"
+    },
+    {
+      "label": "mediaelegant.com",
+      "url": "https://mediaelegant.com/fr",
+      "image": "/images/projects/mediaelegant.webp",
+      "imageAlt": {
+        "en": "Full-page screenshot of the MediaElegant digital agency website",
+        "fr": "Capture pleine page du site de l’agence digitale MediaElegant"
+      },
+      "accent": "amber",
+      "category": {
+        "en": "Business Website // Digital agency",
+        "fr": "Site vitrine // Agence digitale"
+      },
+      "title": {
+        "en": "MediaElegant — Digital Agency Website",
+        "fr": "MediaElegant — Site d’une agence digitale"
+      },
+      "description": {
+        "en": "Website for a digital agency in Morocco offering web creation, AI assistants, automation, SEO, digital marketing, and UI/UX design, with a site assistant, portfolio, and blog in French, English, and Arabic.",
+        "fr": "Site d’une agence digitale au Maroc : création de sites, assistants IA, automatisation, SEO, marketing digital et design UI/UX, avec un assistant en ligne, des réalisations et un blog en français, anglais et arabe."
+      },
+      "tags": {
+        "en": [
+          "Next.js"
+        ],
+        "fr": [
+          "Next.js"
+        ]
+      },
+      "siteIcon": "globe"
+    },
+    {
+      "label": "wellnessfuturesadvisory.com",
+      "url": "https://wellnessfuturesadvisory.com",
+      "image": "/images/projects/wellness-futures.webp",
+      "imageAlt": {
+        "en": "Full-page screenshot of the Wellness Futures Advisory website",
+        "fr": "Capture pleine page du site Wellness Futures Advisory"
+      },
+      "accent": "emerald",
+      "category": {
+        "en": "Business Website // Wellness consulting",
+        "fr": "Site vitrine // Conseil bien-être"
+      },
+      "title": {
+        "en": "Wellness Futures Advisory",
+        "fr": "Wellness Futures Advisory"
+      },
+      "description": {
+        "en": "Website for a wellness hospitality consulting firm working from Morocco and Switzerland, with its services, expertise, training programmes, and insights, in English and French.",
+        "fr": "Site d’un cabinet de conseil en bien-être hôtelier, actif au Maroc et en Suisse, avec ses services, son expertise, ses formations et ses articles, en anglais et en français."
+      },
+      "tags": {
+        "en": [
+          "WordPress",
+          "Elementor"
+        ],
+        "fr": [
+          "WordPress",
+          "Elementor"
+        ]
+      },
+      "siteIcon": "globe"
+    },
+    {
+      "label": "sophieagullana.com",
+      "url": "https://sophieagullana.com",
+      "image": "/images/projects/sophie-agullana.webp",
+      "imageAlt": {
+        "en": "Full-page screenshot of the Sophie Agullana personal website",
+        "fr": "Capture pleine page du site personnel de Sophie Agullana"
+      },
+      "accent": "sky",
+      "category": {
+        "en": "Personal Website // Wellness strategist",
+        "fr": "Site personnel // Stratégie bien-être"
+      },
+      "title": {
+        "en": "Sophie Agullana — Wellness & Hospitality Strategist",
+        "fr": "Sophie Agullana — Stratège bien-être et hôtellerie"
+      },
+      "description": {
+        "en": "Personal website for a wellness and hospitality strategist, presenting her experience, services, process, partners, and journal, in English and French.",
+        "fr": "Site personnel d’une stratège en bien-être et hôtellerie : parcours, services, méthode, partenaires et journal, en anglais et en français."
+      },
+      "tags": {
+        "en": [
+          "WordPress",
+          "Elementor"
+        ],
+        "fr": [
+          "WordPress",
+          "Elementor"
+        ]
+      },
+      "siteIcon": "globe"
+    }
+  ]
+}

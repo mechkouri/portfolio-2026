@@ -1,3 +1,4 @@
+import { images, site } from '../../../data/content';
 import { motion, useMotionTemplate, useReducedMotion } from 'motion/react';
 import { ArrowUpRight, Hand, RotateCw } from 'lucide-react';
 import { useLang } from '../../../i18n/LangProvider';
@@ -117,7 +118,7 @@ export function LanyardBadge() {
                   <motion.div style={{ x: parallax }} className="absolute inset-x-4 top-[4.5rem] bottom-[8.6rem] sm:bottom-[9rem] rounded-2xl bg-gradient-to-br from-[#818cf8] to-[#22d3ee] p-[2px]">
                     <div className="relative h-full w-full overflow-hidden rounded-[calc(1rem-2px)] bg-[#0c1226]">
                       <img
-                        src="/images/portrait-studio.webp"
+                        src={images.portraitStudio}
                         alt={t.hero.portraitAlt(site.name)}
                         width={512}
                         height={341}
@@ -131,9 +132,9 @@ export function LanyardBadge() {
 
                   <div className="absolute inset-x-4 bottom-4">
                     <p className="font-display text-[1.4rem] leading-[0.95] font-black tracking-tighter uppercase sm:text-[1.65rem]">
-                      Said
+                      {site.name.split(' ')[0]}
                       <br />
-                      <span className="bg-gradient-to-r from-[#c7d2fe] to-[#a5f3fc] bg-clip-text text-transparent">Mechkouri</span>
+                      <span className="bg-gradient-to-r from-[#c7d2fe] to-[#a5f3fc] bg-clip-text text-transparent">{site.name.split(' ').slice(1).join(' ')}</span>
                     </p>
                     <p className="mt-2 font-mono text-[10px] font-bold tracking-widest text-[#c7d2fe] uppercase">{site.role}</p>
                     <div className="mt-2 flex items-end justify-between gap-3 border-t border-[#ffffff26] pt-2">

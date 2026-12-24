@@ -16,5 +16,5 @@
     "skipLibCheck": true,
     "types": ["vite/client"]
   },
-  "include": ["src", "netlify/functions/chat.mts", "netlify/lib", "vite.config.ts"]
+  "include": ["src", "netlify/functions/chat.mts", "netlify/lib", "netlify/functions/admin.mts", "netlify/node.d.ts", "vite.config.ts"]
 }

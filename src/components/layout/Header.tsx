@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useScroll, useSpring } from 'motion/react';
 import { Menu, X } from 'lucide-react';
-import { sectionNumber, sections } from '../../data/content';
+import { images, sectionNumber, sections } from '../../data/content';
 import { useLang } from '../../i18n/LangProvider';
 import { useActiveSection } from '../../hooks/useActiveSection';
 import { cn, PulseDot } from '../ui/primitives';
@@ -66,7 +66,7 @@ export function Header() {
 
         <a href="#top" className="group flex items-center gap-3" aria-label={t.header.backToTopNamed(site.name)}>
           <span className="flex items-center justify-center rounded-lg bg-slate-900 p-1 shadow-sm transition-transform duration-300 group-hover:scale-105">
-            <img src="/images/logo.png" alt="" width={200} height={142} className="h-5 w-auto object-contain brightness-0 invert sm:h-6" />
+            <img src={images.logo} alt="" width={200} height={142} className="h-5 w-auto object-contain brightness-0 invert sm:h-6" />
           </span>
           <span className="flex flex-col">
             <span className="font-display text-xs leading-tight font-bold tracking-wide text-slate-900 transition-colors group-hover:text-indigo-600 sm:text-sm">

@@ -1,0 +1,259 @@
+{
+  "items": [
+    {
+      "role": {
+        "en": "Full-Stack Developer · WordPress · SEO · Automation",
+        "fr": "Développeur Full-Stack · WordPress · SEO · Automatisation"
+      },
+      "org": {
+        "en": "Infinit Deals",
+        "fr": "Infinit Deals"
+      },
+      "badge": "ID",
+      "logo": "/images/logos/opensystemes.webp",
+      "period": {
+        "en": "June 2024 — Nov 2026",
+        "fr": "Juin 2024 — Nov. 2026"
+      },
+      "place": {
+        "en": "Morocco · Remote",
+        "fr": "Maroc · À distance"
+      },
+      "accent": "indigo",
+      "points": [
+        {
+          "text": {
+            "en": "Develop web applications full-stack: React and Next.js interfaces, Node.js and FastAPI back ends, REST APIs, authentication and databases.",
+            "fr": "Je développe des applications web full-stack : interfaces React et Next.js, back-end Node.js et FastAPI, APIs REST, authentification et bases de données."
+          },
+          "tech": []
+        },
+        {
+          "text": {
+            "en": "Build WordPress websites from professional themes or from scratch with Elementor, adding custom code where a theme falls short.",
+            "fr": "Je crée des sites WordPress à partir de thèmes professionnels ou de zéro avec Elementor, en ajoutant du code sur mesure quand un thème ne suffit pas."
+          },
+          "tech": [
+            "WordPress",
+            "Elementor",
+            "WooCommerce"
+          ]
+        },
+        {
+          "text": {
+            "en": "Develop WordPress plugins and custom features.",
+            "fr": "Je développe des plugins et des fonctionnalités WordPress sur mesure."
+          },
+          "tech": [
+            "PHP"
+          ]
+        },
+        {
+          "text": {
+            "en": "Handle on-page and off-page SEO, plus speed, Core Web Vitals, security, and ongoing maintenance.",
+            "fr": "Je m’occupe du SEO on-page et off-page, ainsi que de la vitesse, des Core Web Vitals, de la sécurité et de la maintenance continue."
+          },
+          "tech": []
+        },
+        {
+          "text": {
+            "en": "Automate content work with Make.com and n8n: SEO blog creation and publishing, and social media posts.",
+            "fr": "J’automatise la production de contenu avec Make.com et n8n : création et publication d’articles de blog SEO, et publications sur les réseaux sociaux."
+          },
+          "tech": [
+            "Make.com",
+            "n8n"
+          ]
+        },
+        {
+          "text": {
+            "en": "Connect websites and services through APIs and webhooks.",
+            "fr": "Je connecte sites web et services via des APIs et des webhooks."
+          },
+          "tech": [
+            "Webhooks",
+            "MCP"
+          ]
+        }
+      ]
+    },
+    {
+      "role": {
+        "en": "WordPress Developer & SEO Manager",
+        "fr": "Développeur WordPress & Responsable SEO"
+      },
+      "org": {
+        "en": "Easy Take Travel",
+        "fr": "Easy Take Travel"
+      },
+      "badge": "ETT",
+      "logo": "/images/logos/easytaketravel.webp",
+      "period": {
+        "en": "Sep 2023 — Mar 2024",
+        "fr": "Sept. 2023 — Mars 2024"
+      },
+      "place": {
+        "en": "Morocco",
+        "fr": "Maroc"
+      },
+      "accent": "sky",
+      "points": [
+        {
+          "text": {
+            "en": "Built two WordPress sites for a travel agency: the agency's main website and a transportation site.",
+            "fr": "J’ai construit deux sites WordPress pour une agence de voyages : le site principal de l’agence et un site de transport."
+          },
+          "tech": []
+        },
+        {
+          "text": {
+            "en": "Owned the SEO: site structure, content, and organic visibility.",
+            "fr": "J’ai pris en charge le SEO : structure du site, contenu et visibilité organique."
+          },
+          "tech": []
+        },
+        {
+          "text": {
+            "en": "Ran Google Ads campaigns to bring in targeted traffic and online bookings.",
+            "fr": "J’ai géré des campagnes Google Ads pour générer du trafic ciblé et des réservations en ligne."
+          },
+          "tech": []
+        }
+      ]
+    },
+    {
+      "role": {
+        "en": "Full-Stack Developer",
+        "fr": "Développeur Full-Stack"
+      },
+      "org": {
+        "en": "Digital Speak Group",
+        "fr": "Digital Speak Group"
+      },
+      "badge": "DS",
+      "logo": "/images/logos/digitalspeak.webp",
+      "period": {
+        "en": "Nov 2022 — Mar 2023",
+        "fr": "Nov. 2022 — Mars 2023"
+      },
+      "place": {
+        "en": "Morocco",
+        "fr": "Maroc"
+      },
+      "accent": "emerald",
+      "points": [
+        {
+          "text": {
+            "en": "Built business websites and sales funnels focused on conversion.",
+            "fr": "J’ai construit des sites vitrines et des tunnels de vente axés sur la conversion."
+          },
+          "tech": []
+        },
+        {
+          "text": {
+            "en": "Worked with JavaScript, CSS, jQuery, WordPress, ClickFunnels, and System.io.",
+            "fr": "J’ai travaillé avec JavaScript, CSS, jQuery, WordPress, ClickFunnels et System.io."
+          },
+          "tech": []
+        },
+        {
+          "text": {
+            "en": "Made sure every page held up on mobile and across browsers.",
+            "fr": "Je me suis assuré que chaque page tienne bien sur mobile et dans tous les navigateurs."
+          },
+          "tech": []
+        }
+      ]
+    },
+    {
+      "role": {
+        "en": "Front-End Developer Intern",
+        "fr": "Stagiaire Développeur Front-End"
+      },
+      "org": {
+        "en": "Comabout Agency",
+        "fr": "Comabout Agency"
+      },
+      "badge": "CA",
+      "logo": "/images/logos/comabout.webp",
+      "logoDark": true,
+      "period": {
+        "en": "Apr 2022 — Jun 2022",
+        "fr": "Avr. 2022 — Juin 2022"
+      },
+      "place": {
+        "en": "Morocco",
+        "fr": "Maroc"
+      },
+      "accent": "amber",
+      "points": [
+        {
+          "text": {
+            "en": "Built and maintained React.js applications with responsive UIs.",
+            "fr": "J’ai développé et maintenu des applications React.js avec des interfaces responsives."
+          },
+          "tech": []
+        },
+        {
+          "text": {
+            "en": "Took part in code reviews with the dev team.",
+            "fr": "J’ai participé aux revues de code avec l’équipe de développement."
+          },
+          "tech": []
+        },
+        {
+          "text": {
+            "en": "Fixed bugs and polished the front-end experience.",
+            "fr": "J’ai corrigé des bugs et peaufiné l’expérience front-end."
+          },
+          "tech": []
+        }
+      ]
+    },
+    {
+      "role": {
+        "en": "Full-Stack Developer Intern",
+        "fr": "Stagiaire Développeur Full-Stack"
+      },
+      "org": {
+        "en": "Comabout Agency",
+        "fr": "Comabout Agency"
+      },
+      "badge": "CA",
+      "logo": "/images/logos/comabout.webp",
+      "logoDark": true,
+      "period": {
+        "en": "Mar 2021 — Jun 2021",
+        "fr": "Mars 2021 — Juin 2021"
+      },
+      "place": {
+        "en": "Morocco · Hybrid",
+        "fr": "Maroc · Hybride"
+      },
+      "accent": "amber",
+      "points": [
+        {
+          "text": {
+            "en": "Built user-friendly interfaces alongside the design team.",
+            "fr": "J’ai construit des interfaces simples à utiliser avec l’équipe de design."
+          },
+          "tech": []
+        },
+        {
+          "text": {
+            "en": "Tracked down and fixed application bugs.",
+            "fr": "J’ai repéré et corrigé des bugs dans les applications."
+          },
+          "tech": []
+        },
+        {
+          "text": {
+            "en": "Helped plan features and improve stability.",
+            "fr": "J’ai contribué à la planification des fonctionnalités et à l’amélioration de la stabilité."
+          },
+          "tech": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "items": [
+    {
+      "role": {
+        "en": "ALX Software Engineering Program",
+        "fr": "Programme de génie logiciel ALX"
+      },
+      "org": {
+        "en": "ALX Africa / Holberton School",
+        "fr": "ALX Africa / Holberton School"
+      },
+      "badge": "ALX",
+      "logo": "/images/logos/alx.webp",
+      "period": {
+        "en": "2023 — 2024",
+        "fr": "2023 — 2024"
+      },
+      "accent": "indigo"
+    },
+    {
+      "role": {
+        "en": "Professional Licence",
+        "fr": "Licence Professionnelle"
+      },
+      "org": {
+        "en": "Higher School of Technology — Essaouira",
+        "fr": "École Supérieure de Technologie — Essaouira"
+      },
+      "badge": "EST",
+      "logo": "/images/logos/est-essaouira.webp",
+      "period": {
+        "en": "2021 — 2022",
+        "fr": "2021 — 2022"
+      },
+      "place": {
+        "en": "Essaouira",
+        "fr": "Essaouira"
+      },
+      "accent": "sky",
+      "note": {
+        "en": "Computer Systems & Software Engineering · Mention Bien",
+        "fr": "Systèmes informatiques et génie logiciel · Mention Bien"
+      }
+    },
+    {
+      "role": {
+        "en": "University Diploma of Technology",
+        "fr": "Diplôme Universitaire de Technologie"
+      },
+      "org": {
+        "en": "ENS Marrakech — Université Cadi Ayyad",
+        "fr": "ENS Marrakech — Université Cadi Ayyad"
+      },
+      "badge": "ENS",
+      "logo": "/images/logos/ens-marrakech.webp",
+      "period": {
+        "en": "2019 — 2021",
+        "fr": "2019 — 2021"
+      },
+      "place": {
+        "en": "Marrakech",
+        "fr": "Marrakech"
+      },
+      "accent": "emerald",
+      "note": {
+        "en": "Software Engineering · Mention Bien",
+        "fr": "Génie logiciel · Mention Bien"
+      }
+    },
+    {
+      "role": {
+        "en": "Baccalaureate",
+        "fr": "Baccalauréat"
+      },
+      "org": {
+        "en": "Lycée Technique Mohamed VI — Azilal",
+        "fr": "Lycée Technique Mohamed VI — Azilal"
+      },
+      "badge": "BAC",
+      "logo": "/images/logos/bac-ministry.webp",
+      "period": {
+        "en": "2018",
+        "fr": "2018"
+      },
+      "place": {
+        "en": "Azilal",
+        "fr": "Azilal"
+      },
+      "accent": "amber",
+      "note": {
+        "en": "Physics & Chemistry",
+        "fr": "Physique-Chimie"
+      }
+    }
+  ]
+}

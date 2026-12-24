@@ -7,6 +7,8 @@
  * Components read brand colours from lib/accents.ts. Dark mode swaps the scales below, so nothing is styled twice.
  */
 @import 'tailwindcss';
+/* The admin page has its own stylesheet, so its classes stay out of the public one. */
+@source not './admin';
 
 /* Design tokens from the Stitch "Precision Engineering" system (DESIGN.md). */
 @theme {

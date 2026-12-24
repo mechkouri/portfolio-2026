@@ -70,7 +70,7 @@ export const ProjectCard = memo(function ProjectCard({ project }: { project: Pro
       {/* Full-page screenshot; scrolls to the bottom on hover/focus */}
       <div className="relative h-[340px] overflow-hidden bg-slate-100 sm:h-[380px]">
         <img
-          src={`${project.image}?v=${IMAGE_VERSION}`}
+          src={project.image.includes('?') ? project.image : `${project.image}?v=${IMAGE_VERSION}`} // preview uploads already carry a query
           alt={project.imageAlt}
           loading="lazy"
           decoding="async"

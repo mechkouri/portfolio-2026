@@ -1,0 +1,64 @@
+{
+  "stack": [
+    "React",
+    "Next.js",
+    "WordPress"
+  ],
+  "highlights": {
+    "en": [
+      "React & Next.js web apps",
+      "WordPress sites & landing pages",
+      "Technical SEO & Search Console",
+      "n8n & Make.com workflows"
+    ],
+    "fr": [
+      "Applications React & Next.js",
+      "Sites WordPress & landing pages",
+      "SEO technique & Search Console",
+      "Workflows n8n & Make.com"
+    ]
+  },
+  "tags": [
+    "React",
+    "Next.js",
+    "WordPress",
+    "SEO",
+    "n8n",
+    "Make.com"
+  ],
+  "introFacts": [
+    {
+      "title": {
+        "en": "Since 2021",
+        "fr": "Depuis 2021"
+      },
+      "label": {
+        "en": "Building for the web",
+        "fr": "Je construis pour le web"
+      },
+      "color": "text-indigo-600"
+    },
+    {
+      "title": {
+        "en": "5 roles",
+        "fr": "5 postes"
+      },
+      "label": {
+        "en": "Agencies & product teams",
+        "fr": "Agences & équipes produit"
+      },
+      "color": "text-indigo-600"
+    },
+    {
+      "title": {
+        "en": "UTC+1",
+        "fr": "UTC+1"
+      },
+      "label": {
+        "en": "Morocco",
+        "fr": "Maroc"
+      },
+      "color": "text-indigo-600"
+    }
+  ]
+}

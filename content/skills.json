@@ -1,0 +1,170 @@
+{
+  "items": [
+    {
+      "icon": "Palette",
+      "accent": "indigo",
+      "title": {
+        "en": "Frontend",
+        "fr": "Frontend"
+      },
+      "items": {
+        "en": [
+          "React",
+          "Next.js",
+          "TypeScript",
+          "JavaScript",
+          "HTML5",
+          "CSS3",
+          "Tailwind CSS",
+          "Framer Motion",
+          "Three.js / R3F"
+        ],
+        "fr": [
+          "React",
+          "Next.js",
+          "TypeScript",
+          "JavaScript",
+          "HTML5",
+          "CSS3",
+          "Tailwind CSS",
+          "Framer Motion",
+          "Three.js / R3F"
+        ]
+      }
+    },
+    {
+      "icon": "Database",
+      "accent": "amber",
+      "title": {
+        "en": "Backend & API",
+        "fr": "Backend & API"
+      },
+      "items": {
+        "en": [
+          "Node.js",
+          "PHP",
+          "REST APIs",
+          "PostgreSQL",
+          "MySQL",
+          "MongoDB",
+          "FastAPI",
+          "Authentication"
+        ],
+        "fr": [
+          "Node.js",
+          "PHP",
+          "APIs REST",
+          "PostgreSQL",
+          "MySQL",
+          "MongoDB",
+          "FastAPI",
+          "Authentification"
+        ]
+      }
+    },
+    {
+      "icon": "AppWindow",
+      "accent": "sky",
+      "title": {
+        "en": "WordPress & Web",
+        "fr": "WordPress & Web"
+      },
+      "items": {
+        "en": [
+          "WordPress",
+          "WooCommerce",
+          "Elementor",
+          "ClickFunnels",
+          "System.io"
+        ],
+        "fr": [
+          "WordPress",
+          "WooCommerce",
+          "Elementor",
+          "ClickFunnels",
+          "System.io"
+        ]
+      }
+    },
+    {
+      "icon": "Bot",
+      "accent": "emerald",
+      "title": {
+        "en": "Automation & AI",
+        "fr": "Automatisation & IA"
+      },
+      "items": {
+        "en": [
+          "n8n",
+          "Make.com",
+          "Webhooks",
+          "AI Agents",
+          "API Integrations",
+          "AI-assisted Development",
+          "Claude Code",
+          "Cursor",
+          "MCP"
+        ],
+        "fr": [
+          "n8n",
+          "Make.com",
+          "Webhooks",
+          "Agents IA",
+          "Intégrations d’API",
+          "Développement assisté par IA",
+          "Claude Code",
+          "Cursor",
+          "MCP"
+        ]
+      }
+    },
+    {
+      "icon": "Cloud",
+      "accent": "indigo",
+      "title": {
+        "en": "Cloud & DevOps",
+        "fr": "Cloud & DevOps"
+      },
+      "items": {
+        "en": [
+          "Vercel",
+          "GitHub Actions",
+          "Cloudflare",
+          "CI/CD"
+        ],
+        "fr": [
+          "Vercel",
+          "GitHub Actions",
+          "Cloudflare",
+          "CI/CD"
+        ]
+      }
+    },
+    {
+      "icon": "PenTool",
+      "accent": "sky",
+      "title": {
+        "en": "Design & Workflow",
+        "fr": "Design & méthode"
+      },
+      "items": {
+        "en": [
+          "Figma",
+          "Git",
+          "GitHub",
+          "Responsive Design",
+          "UI/UX",
+          "Web Performance"
+        ],
+        "fr": [
+          "Figma",
+          "Git",
+          "GitHub",
+          "Design responsive",
+          "UI/UX",
+          "Performance web"
+        ]
+      }
+    }
+  ]
+}
