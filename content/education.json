@@ -2,23 +2,6 @@
   "items": [
     {
       "role": {
-        "en": "ALX Software Engineering Program",
-        "fr": "Programme de génie logiciel ALX"
-      },
-      "org": {
-        "en": "ALX Africa / Holberton School",
-        "fr": "ALX Africa / Holberton School"
-      },
-      "badge": "ALX",
-      "logo": "/images/logos/alx.webp",
-      "period": {
-        "en": "2023 — 2024",
-        "fr": "2023 — 2024"
-      },
-      "accent": "indigo"
-    },
-    {
-      "role": {
         "en": "Professional Licence",
         "fr": "Licence Professionnelle"
       },
@@ -91,6 +74,23 @@
         "en": "Physics & Chemistry",
         "fr": "Physique-Chimie"
       }
+    },
+    {
+      "role": {
+        "en": "ALX Software Engineering Program",
+        "fr": "Programme de génie logiciel ALX"
+      },
+      "org": {
+        "en": "ALX Africa / Holberton School",
+        "fr": "ALX Africa / Holberton School"
+      },
+      "badge": "ALX",
+      "logo": "/images/logos/alx.webp",
+      "period": {
+        "en": "2023 — 2024",
+        "fr": "2023 — 2024"
+      },
+      "accent": "indigo"
     }
   ]
 }
