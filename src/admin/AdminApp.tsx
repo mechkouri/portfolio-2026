@@ -180,26 +180,54 @@ export function AdminApp() {
   );
 }
 
+/** Google sends you back with the result after "#". It is read once, then removed from the address bar. */
+const returned = new URLSearchParams(location.hash.slice(1));
+if (returned.has('access_token') || returned.has('error')) history.replaceState(null, '', location.pathname);
+let pending = returned.get('access_token');
+
 function Login({ onDone }: { onDone: () => void }) {
   const [password, setPassword] = useState('');
-  const [error, setError] = useState('');
+  const [error, setError] = useState(returned.get('error_description') ?? '');
+  const [busy, setBusy] = useState(false);
+
+  const signIn = useCallback(
+    (body: object) => {
+      setError('');
+      setBusy(true);
+      api('login', body).then(onDone, (err: Error) => {
+        setError(err.message);
+        setBusy(false);
+      });
+    },
+    [onDone],
+  );
+
+  useEffect(() => {
+    if (!pending) return;
+    signIn({ token: pending });
+    pending = null;
+  }, [signIn]);
+
   return (
-    <form
-      className="mx-auto mt-24 w-80 space-y-3 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
-      onSubmit={(e) => {
-        e.preventDefault();
-        setError('');
-        api('login', { password }).then(onDone, (err: Error) => setError(err.message));
-      }}
-    >
+    <div className="mx-auto mt-24 w-80 space-y-3 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
       <h1 className="text-lg font-bold">Portfolio admin</h1>
-      <input type="text" name="username" autoComplete="username" value="admin" readOnly hidden />
-      <label className="block text-sm font-medium">
-        Password
-        <input className="input mt-1" type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} />
-      </label>
+      <a className="btn btn-primary w-full justify-center" href="/.netlify/identity/authorize?provider=google">
+        {busy ? 'Signing in…' : 'Sign in with Google'}
+      </a>
       {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
-      <button className="btn btn-primary w-full justify-center">Sign in</button>
-    </form>
+      {import.meta.env.DEV && (
+        <form
+          className="space-y-2 border-t border-slate-200 pt-3"
+          onSubmit={(e) => {
+            e.preventDefault();
+            signIn({ password });
+          }}
+        >
+          <p className="text-xs text-slate-500">Google does not work on localhost. Local test password:</p>
+          <input className="input" type="password" required value={password} onChange={(e) => setPassword(e.target.value)} aria-label="Local test password" />
+          <button className="btn w-full justify-center">Sign in locally</button>
+        </form>
+      )}
+    </div>
   );
 }

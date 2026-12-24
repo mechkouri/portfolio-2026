@@ -33,7 +33,7 @@ function versionFile(): Plugin {
   };
 }
 
-/** Local dev only: the admin API working on your own files. The password is "local-admin-test". */
+/** Local dev only: the admin API working on your own files. Google sign-in cannot run here; the password is "local-admin-test". */
 function adminApi(): Plugin {
   return {
     name: 'local-admin-api',
@@ -47,9 +47,9 @@ function adminApi(): Plugin {
             const { createAdminHandler } = await server.ssrLoadModule('/netlify/lib/admin/handler.mts');
             const { localStore } = await server.ssrLoadModule('/netlify/lib/admin/store-local.mts');
             const { hashPassword } = await server.ssrLoadModule('/netlify/lib/admin/auth.mts');
-            const passwordHash = hashPassword('local-admin-test');
+            const devPasswordHash = hashPassword('local-admin-test');
             const store = localStore(server.config.root);
-            handle = createAdminHandler(() => ({ passwordHash, secret: 'local-development-only', store }));
+            handle = createAdminHandler(() => ({ devPasswordHash, secret: 'local-development-only', email: 'local', store }));
           }
           const chunks: any[] = [];
           for await (const chunk of req) chunks.push(chunk);

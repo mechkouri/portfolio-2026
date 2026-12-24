@@ -10,8 +10,7 @@
     "images": "node scripts/optimize-images.mjs",
     "capture": "node scripts/capture-screenshots.mjs",
     "cv": "node scripts/build-cv.mjs",
-    "deploy:zip": "npm run build && python scripts/zip-dist.py",
-    "admin:setup": "node scripts/admin-setup.mjs"
+    "deploy:zip": "npm run build && python scripts/zip-dist.py"
   },
   "type": "module",
   "private": "true",

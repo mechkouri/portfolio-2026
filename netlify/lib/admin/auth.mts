@@ -1,4 +1,4 @@
-// Password check and signed session cookie. No database: the cookie carries its own expiry and signature.
+// Signed session cookie (no database: it carries its own expiry and signature) and the local-only password.
 import { createHmac, randomBytes, scryptSync, timingSafeEqual } from 'node:crypto';
 
 export const COOKIE = 'admin_session';
@@ -16,18 +16,18 @@ export function verifyPassword(password: string, stored: string): boolean {
   return kind === 'scrypt' && !!salt && equal(hashPassword(password, salt), value);
 }
 
-// The password hash is part of the key, so changing the password signs everyone out.
-const sign = (expires: number, secret: string, hash: string) => createHmac('sha256', `${secret}.${hash}`).update(String(expires)).digest('hex');
+// The allowed account is part of the key, so changing it signs everyone out.
+const sign = (expires: number, secret: string, account: string) => createHmac('sha256', `${secret}.${account}`).update(String(expires)).digest('hex');
 
-export function createSession(secret: string, hash: string, now = Date.now()): string {
+export function createSession(secret: string, account: string, now = Date.now()): string {
   const expires = now + SESSION_SECONDS * 1000;
-  return `${expires}.${sign(expires, secret, hash)}`;
+  return `${expires}.${sign(expires, secret, account)}`;
 }
 
-export function hasSession(req: Request, secret: string, hash: string, now = Date.now()): boolean {
+export function hasSession(req: Request, secret: string, account: string, now = Date.now()): boolean {
   const value = new RegExp(`(?:^|;\\s*)${COOKIE}=([^;]+)`).exec(req.headers.get('cookie') ?? '')?.[1];
   const [expires, signature] = value?.split('.') ?? [];
-  return !!signature && Number(expires) > now && equal(signature, sign(Number(expires), secret, hash));
+  return !!signature && Number(expires) > now && equal(signature, sign(Number(expires), secret, account));
 }
 
 export function sessionCookie(req: Request, value: string, maxAge = SESSION_SECONDS): string {

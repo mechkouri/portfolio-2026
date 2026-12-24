@@ -3,13 +3,12 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createServer } from 'vite';
 
-let vite, createAdminHandler, hashPassword, githubStore, Conflict, validateFile, FILES;
+let vite, createAdminHandler, githubStore, Conflict, validateFile, FILES;
 const load = (name) => JSON.parse(readFileSync(`content/${name}.json`, 'utf8'));
 
 before(async () => {
   vite = await createServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'error' });
   ({ createAdminHandler } = await vite.ssrLoadModule('/netlify/lib/admin/handler.mts'));
-  ({ hashPassword } = await vite.ssrLoadModule('/netlify/lib/admin/auth.mts'));
   ({ githubStore, Conflict, FILES } = await vite.ssrLoadModule('/netlify/lib/admin/store.mts'));
   ({ validateFile } = await vite.ssrLoadModule('/src/admin/validate.ts'));
 });
@@ -23,11 +22,14 @@ const store = {
   publish: async (change) => (published.push(change), 'c'.repeat(40)),
   history: async () => [],
 };
-const PASSWORD = 'test-only-password';
-const app = () => {
-  const passwordHash = hashPassword(PASSWORD);
-  return createAdminHandler(() => ({ passwordHash, secret: 'test-secret', store }));
+const OWNER = 'owner@example.com';
+// Stands in for Netlify Identity: which user each token belongs to.
+const users = {
+  owner: { email: OWNER, confirmed_at: '2026-01-01' },
+  stranger: { email: 'someone@example.com', confirmed_at: '2026-01-01' },
+  unconfirmed: { email: OWNER },
 };
+const app = () => createAdminHandler(() => ({ secret: 'test-secret', email: OWNER, identify: async (t) => users[t] ?? null, store }));
 const call = (handle, route, { body, cookie, origin = 'https://site.test' } = {}) =>
   handle(
     new Request(`https://site.test/api/admin/${route}`, {
@@ -37,7 +39,7 @@ const call = (handle, route, { body, cookie, origin = 'https://site.test' } = {}
     }),
     '1.2.3.4',
   );
-const signIn = async (handle) => (await call(handle, 'login', { body: { password: PASSWORD } })).headers.get('set-cookie').split(';')[0];
+const signIn = async (handle) => (await call(handle, 'login', { body: { token: 'owner' } })).headers.get('set-cookie').split(';')[0];
 
 test('the content shipped with the site passes its own validation', () => {
   for (const name of FILES) assert.deepEqual(validateFile(name, load(name), load(name)), [], name);
@@ -51,17 +53,22 @@ test('is closed until configured and until signed in', async () => {
   assert.equal((await call(handle, 'content', { cookie: `admin_session=${Date.now() + 1e6}.forged` })).status, 401);
 });
 
-test('sign-in sets a locked-down cookie and stops guessing', async () => {
+test('only the owner gets a locked-down session cookie', async () => {
   const handle = app();
-  const ok = await call(handle, 'login', { body: { password: PASSWORD } });
+  const ok = await call(handle, 'login', { body: { token: 'owner' } });
   assert.match(ok.headers.get('set-cookie'), /HttpOnly; SameSite=Strict.*Secure/);
   assert.equal((await call(handle, 'content', { cookie: ok.headers.get('set-cookie').split(';')[0] })).status, 200);
-  for (let i = 0; i < 5; i++) assert.equal((await call(handle, 'login', { body: { password: 'nope' } })).status, 401);
-  assert.equal((await call(handle, 'login', { body: { password: PASSWORD } })).status, 429);
+  assert.equal((await call(handle, 'login', { body: { token: 'stranger' } })).status, 403);
+  assert.equal((await call(handle, 'login', { body: { token: 'unconfirmed' } })).status, 403);
+  assert.equal((await call(handle, 'login', { body: { token: 'forged' } })).status, 401);
+  // Passwords are a local-development feature only: without one configured, none works.
+  assert.equal((await call(handle, 'login', { body: { password: 'anything' } })).status, 401);
+  assert.equal((await call(handle, 'login', { body: {} })).status, 401);
+  assert.equal((await call(handle, 'login', { body: { token: 'owner' } })).status, 429);
 });
 
 test('refuses requests from another site', async () => {
-  const res = await call(app(), 'login', { body: { password: PASSWORD }, origin: 'https://evil.test' });
+  const res = await call(app(), 'login', { body: { token: 'owner' }, origin: 'https://evil.test' });
   assert.equal(res.status, 403);
 });
 

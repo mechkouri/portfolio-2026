@@ -11,6 +11,10 @@
     <meta name="author" content="Said Mechkouri" />
     <meta name="theme-color" content="#f8fafc" />
     <meta name="color-scheme" content="light dark" />
+    <!-- Google sign-in for /admin comes back to the home page: hand the result over to the admin. -->
+    <script>
+      if (/^#(access_token|error)=/.test(location.hash)) location.replace('/admin/' + location.hash);
+    </script>
     <!-- Light is the default; apply a saved dark choice before first paint so the page does not flash. -->
     <script>
       try {

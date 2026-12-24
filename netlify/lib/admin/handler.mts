@@ -1,4 +1,5 @@
 // The admin API. All routes are under /api/admin/ and, except login, need a session cookie.
+// You sign in with Google through Netlify Identity; only one email address is let in.
 import { createHash } from 'node:crypto';
 import interfaceReference from '../../../content/interface.json';
 import settingsReference from '../../../content/settings.json';
@@ -7,9 +8,14 @@ import { createSession, hasSession, sessionCookie, verifyPassword } from './auth
 import { Conflict, FILES, type FileName, type Files, type Store, type Upload } from './store.mts';
 
 export interface AdminConfig {
-  passwordHash?: string;
   secret?: string;
   store?: Store;
+  /** The only account allowed in. */
+  email?: string;
+  /** Asks Netlify Identity who a Google sign-in token belongs to. */
+  identify?: (token: string, origin: string) => Promise<{ email?: string; confirmed_at?: string } | null>;
+  /** Local development only, where Google sign-in cannot run. */
+  devPasswordHash?: string;
 }
 
 const MAX_FILE = 3 * 1024 * 1024;
@@ -48,8 +54,8 @@ export function createAdminHandler(config: () => AdminConfig, now: () => number 
   return async function handle(req: Request, ip = 'unknown'): Promise<Response> {
     const url = new URL(req.url);
     const route = `${req.method} ${url.pathname.replace(/^\/api\/admin\/?/, '')}`;
-    const { passwordHash, secret, store } = config();
-    if (!passwordHash || !secret) return reply(503, { error: 'Admin is not set up yet: ADMIN_PASSWORD_HASH and ADMIN_SESSION_SECRET are missing in Netlify.' });
+    const { secret, store, email, identify, devPasswordHash } = config();
+    if (!secret || !email) return reply(503, { error: 'Admin is not set up yet: ADMIN_SESSION_SECRET is missing in Netlify.' });
 
     let body: any;
     if (req.method === 'POST') {
@@ -68,16 +74,24 @@ export function createAdminHandler(config: () => AdminConfig, now: () => number 
     if (route === 'POST login') {
       const recent = (attempts.get(ip) ?? []).filter((at) => now() - at < 15 * 60_000);
       if (recent.length >= 5) return reply(429, { error: 'Too many attempts. Wait 15 minutes.' });
-      if (typeof body?.password !== 'string' || body.password.length > 200 || !verifyPassword(body.password, passwordHash)) {
+      const refuse = (status: number, error: string) => {
         if (attempts.size > 1000) attempts.clear();
         attempts.set(ip, [...recent, now()]);
-        return reply(401, { error: 'Wrong password' });
+        return reply(status, { error });
+      };
+      if (typeof body?.token === 'string' && body.token.length < 4000 && identify) {
+        const user = await identify(body.token, url.origin).catch(() => null);
+        if (!user) return refuse(401, 'Google sign-in failed. Try again.');
+        // Identity only confirms an address after Google (or its own email link) has proved it.
+        if (user.email?.toLowerCase() !== email.toLowerCase() || !user.confirmed_at) return refuse(403, 'This Google account is not allowed here.');
+      } else if (!devPasswordHash || typeof body?.password !== 'string' || !verifyPassword(body.password, devPasswordHash)) {
+        return refuse(401, 'Sign-in failed');
       }
       attempts.delete(ip);
-      return reply(200, { ok: true }, { 'Set-Cookie': sessionCookie(req, createSession(secret, passwordHash, now())) });
+      return reply(200, { ok: true }, { 'Set-Cookie': sessionCookie(req, createSession(secret, email, now())) });
     }
     if (route === 'POST logout') return reply(200, { ok: true }, { 'Set-Cookie': sessionCookie(req, '', 0) });
-    if (!hasSession(req, secret, passwordHash, now())) return reply(401, { error: 'Please sign in' });
+    if (!hasSession(req, secret, email, now())) return reply(401, { error: 'Please sign in' });
     if (!store) return reply(503, { error: 'GITHUB_TOKEN is missing in Netlify.' });
 
     try {
