@@ -11,8 +11,9 @@ export function hashPassword(password: string, salt = randomBytes(16).toString('
 const equal = (a: string, b: string) => a.length === b.length && timingSafeEqual(Buffer.from(a), Buffer.from(b));
 
 export function verifyPassword(password: string, stored: string): boolean {
-  const [kind, salt] = stored.split(':');
-  return kind === 'scrypt' && !!salt && equal(hashPassword(password, salt), stored);
+  const value = stored.trim(); // a space or line break often comes along when pasting
+  const [kind, salt] = value.split(':');
+  return kind === 'scrypt' && !!salt && equal(hashPassword(password, salt), value);
 }
 
 // The password hash is part of the key, so changing the password signs everyone out.
