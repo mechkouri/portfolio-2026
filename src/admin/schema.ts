@@ -67,7 +67,10 @@ export const pages: Page[] = [
           { type: 'image', key: 'portraitOffice', label: 'Portrait (about)' },
         ],
       },
-      { type: 'pdf', key: 'cv', label: 'CV (PDF)' },
+      {
+        type: 'group', key: 'cv', label: 'Resume / CV to download',
+        fields: [{ type: 'pdf', key: 'en', label: 'English resume (PDF)' }, { type: 'pdf', key: 'fr', label: 'French CV (PDF)' }],
+      },
       { type: 'area', key: 'chatbotFacts', label: 'Extra facts for the chatbot', max: 20000, hint: 'Only true information. Update it when you change your CV.' },
       loc('homeLabel', 'Menu label for the top of the page'),
       {

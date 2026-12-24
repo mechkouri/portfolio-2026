@@ -140,6 +140,10 @@
       "en": "AI writes code fast. I make sure it’s the right code. Websites, web apps, and automations built on real engineering: React and Next.js, WordPress, n8n and Make.com.",
       "fr": "L’IA écrit du code vite. Je m’assure que c’est le bon code. Sites, applications web et automatisations bâtis sur de vraies bases d’ingénierie : React et Next.js, WordPress, n8n et Make.com."
     },
+    "downloadCv": {
+      "en": "Download Resume",
+      "fr": "Télécharger le CV"
+    },
     "viewProjects": {
       "en": "View Projects",
       "fr": "Voir les projets"

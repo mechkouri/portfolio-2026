@@ -32,7 +32,8 @@ Open to: ${t.contact.openToItems.join(', ')}. ${t.contact.intro}
 - LinkedIn: ${site.linkedin}
 - GitHub: ${site.github}
 - Portfolio: ${site.portfolio}
-- CV (PDF, written in French): ${site.portfolio}${c.cv}
+- Resume (CV) in English (PDF): ${site.portfolio}${c.cv}
+- CV in French (PDF): ${site.portfolio}${getContent('fr').cv}
 - Contact form: ${site.portfolio}/#contact
 
 ${c.chatbotFacts}

@@ -1,7 +1,8 @@
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
 import { motion } from 'motion/react';
 import { ArrowUp, FileText, Mail, RotateCcw, Square, Trash2, X } from 'lucide-react';
-import { cv, site } from '../../data/content';
+import { site } from '../../data/content';
+import { getContent } from '../../i18n/content';
 import { RichText } from './richText';
 import { Robot } from './Robot';
 import { CHAT_LANGS, chatStrings, type ChatLang } from './strings';
@@ -10,7 +11,6 @@ import { VOICE_LOCALES } from './voice/strings';
 import { useSpeechRecognition } from './voice/useSpeechRecognition';
 import { VoiceControls, VoiceStatusLine } from './voice/VoiceControls';
 
-const CV_URL = cv;
 const PHONE_QUERY = '(max-width: 639px)';
 
 const chip =
@@ -70,6 +70,8 @@ interface Props {
 export default function ChatPanel({ lang, onLangChange, onClose }: Props) {
   const s = chatStrings[lang];
   const rtl = lang === 'ar';
+  // There is no Arabic CV: Arabic readers get the French one.
+  const cvUrl = getContent(lang === 'en' ? 'en' : 'fr').cv;
   const { messages, pending, error, send, retry, stop, clear } = useChat(lang);
   const [draft, setDraft] = useState('');
   const box = usePhoneViewport();
@@ -200,8 +202,8 @@ export default function ChatPanel({ lang, onLangChange, onClose }: Props) {
 
       <div className="flex shrink-0 items-center justify-between gap-2 border-b border-slate-200 px-3 py-2">
         <nav aria-label={s.linksLabel} className="flex flex-wrap gap-1.5">
-          <a href={CV_URL} target="_blank" rel="noopener noreferrer" className={chip} title={s.cv}>
-            <FileText aria-hidden="true" size={13} className="text-indigo-600" /> CV
+          <a href={cvUrl} target="_blank" rel="noopener noreferrer" className={chip} title={s.cv}>
+            <FileText aria-hidden="true" size={13} className="text-indigo-600" /> {lang === 'en' ? 'Resume' : 'CV'}
           </a>
           <a href={site.linkedin} target="_blank" rel="noopener noreferrer" className={chip}>
             LinkedIn

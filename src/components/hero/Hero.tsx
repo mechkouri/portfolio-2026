@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { motion, type Variants } from 'motion/react';
-import { CalendarClock, Play, Terminal } from 'lucide-react';
+import { CalendarClock, Download, Play, Terminal } from 'lucide-react';
 import { useLang } from '../../i18n/LangProvider';
 import { useScrollTimeline } from '../../hooks/useScrollTimeline';
 import { HeroBackdrop } from '../three/HeroBackdrop';
@@ -19,7 +19,7 @@ const item: Variants = {
 export function Hero() {
   const root = useRef<HTMLElement>(null);
   const { t, content } = useLang();
-  const { site, heroHighlights, heroStack, heroTags } = content;
+  const { site, cv, heroHighlights, heroStack, heroTags } = content;
   const positioningParts = site.positioning.split(' · ');
 
   // Cinematic scroll-out: watermark drifts, content lifts and the card trails behind.
@@ -116,6 +116,14 @@ export function Hero() {
               >
                 <CalendarClock aria-hidden="true" size={14} className="text-indigo-600" />
                 <span>{t.hero.contactMe}</span>
+              </a>
+              <a
+                href={cv}
+                download
+                className="group/cv flex items-center gap-2 rounded-xl border border-indigo-200 bg-indigo-100 px-8 py-3.5 font-mono text-xs font-bold tracking-wider text-indigo-700 uppercase shadow-sm transition-all duration-300 hover:scale-105 active:scale-95"
+              >
+                <Download aria-hidden="true" size={14} strokeWidth={2.5} className="transition-transform group-hover/cv:translate-y-0.5" />
+                <span>{t.hero.downloadCv}</span>
               </a>
             </motion.div>
           </div>

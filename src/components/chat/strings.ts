@@ -28,7 +28,7 @@ const en = {
     'How do I contact him?',
   ],
   linksLabel: 'Said’s links',
-  cv: 'CV (PDF, French)',
+  cv: 'Resume (PDF)',
   email: 'Email',
   placeholder: 'Ask a question…',
   input: 'Your message',

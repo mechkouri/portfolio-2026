@@ -17,3 +17,12 @@ createRoot(document.getElementById('root')!).render(
     </ThemeProvider>
   </StrictMode>,
 );
+
+// Fade the loader out once the page is drawn. It stays at least 0.7 s from navigation so it never just flickers.
+const loader = document.getElementById('loader');
+if (loader) {
+  setTimeout(() => {
+    loader.classList.add('done');
+    setTimeout(() => loader.remove(), 600);
+  }, Math.max(0, 700 - performance.now()));
+}
